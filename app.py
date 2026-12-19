@@ -1,4 +1,12 @@
 import os
+import re
+import time
+import secrets
+import string
+import smtplib
+from email.message import EmailMessage
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 from datetime import datetime, date
 from decimal import Decimal
 import bcrypt
@@ -173,6 +181,7 @@ class User(Base):
     user_id = Column(Integer, primary_key=True)
     full_name = Column(String(150), nullable=False)
     email = Column(String(150), unique=True, nullable=False)
+    phone = Column(String(20), unique=True)
     password_hash = Column(Text, nullable=False)
     user_role = Column(String(20), nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
@@ -312,6 +321,8 @@ with engine.begin() as conn:
         "ALTER TABLE incubators ADD COLUMN IF NOT EXISTS "
         "user_id INTEGER UNIQUE REFERENCES users(user_id)"
     ))
+    conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS phone VARCHAR(20)"))
+    conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS ix_users_phone_unique ON users(phone) WHERE phone IS NOT NULL"))
 
 def db():
     return SessionLocal()
@@ -423,6 +434,73 @@ def role_selection_page():
         </section>
         """, unsafe_allow_html=True)
 
+def password_is_valid(value):
+    return (
+        8 <= len(value) <= 32
+        and re.fullmatch(r"[A-Za-z0-9\-_#@&]+", value) is not None
+    )
+
+def make_captcha():
+    return "".join(secrets.choice("ABCDEFGHJKLMNPQRSTUVWXYZ23456789") for _ in range(6))
+
+def deliver_otp(destination, code, channel):
+    if channel == "Email":
+        host = os.getenv("SMTP_HOST")
+        port = int(os.getenv("SMTP_PORT", "587"))
+        username = os.getenv("SMTP_USERNAME")
+        password = os.getenv("SMTP_PASSWORD")
+        sender = os.getenv("SMTP_FROM", username or "")
+        if not all([host, username, password, sender]):
+            return False, "Email OTP is not configured. Add SMTP_HOST, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD and SMTP_FROM in Streamlit secrets."
+        msg = EmailMessage()
+        msg["Subject"] = "Your StartupSetu AI verification code"
+        msg["From"] = sender
+        msg["To"] = destination
+        msg.set_content(f"Your StartupSetu AI OTP is {code}. It expires in 5 minutes. Do not share it.")
+        with smtplib.SMTP(host, port, timeout=20) as server:
+            server.starttls()
+            server.login(username, password)
+            server.send_message(msg)
+        return True, "OTP sent to your email address."
+    sid = os.getenv("TWILIO_ACCOUNT_SID")
+    token = os.getenv("TWILIO_AUTH_TOKEN")
+    from_number = os.getenv("TWILIO_PHONE_NUMBER")
+    if not all([sid, token, from_number]):
+        return False, "SMS OTP is not configured. Add TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_PHONE_NUMBER in Streamlit secrets."
+    import base64
+    body = urlencode({"To": destination, "From": from_number, "Body": f"Your StartupSetu AI OTP is {code}. It expires in 5 minutes."}).encode()
+    auth = base64.b64encode(f"{sid}:{token}".encode()).decode()
+    req = Request(
+        f"https://api.twilio.com/2010-04-01/Accounts/{sid}/Messages.json",
+        data=body, headers={"Authorization": f"Basic {auth}", "Content-Type": "application/x-www-form-urlencoded"}
+    )
+    with urlopen(req, timeout=20) as response:
+        if response.status not in (200, 201):
+            return False, "SMS provider could not send the OTP."
+    return True, "OTP sent to your mobile number."
+
+def issue_otp(destination, channel, state_key):
+    normalized = destination.strip()
+    if channel == "Email" and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", normalized):
+        st.error("Enter a valid email address first.")
+        return
+    if channel == "Mobile" and not re.fullmatch(r"\+[1-9]\d{7,14}", normalized):
+        st.error("Enter a mobile number with country code, for example +919876543210.")
+        return
+    code = f"{secrets.randbelow(1000000):06d}"
+    try:
+        ok, message = deliver_otp(normalized, code, "Email" if channel == "Email" else "Mobile")
+        if ok:
+            st.session_state[state_key] = {
+                "destination": normalized.lower() if channel == "Email" else normalized,
+                "code": code, "expires": time.time() + 300, "verified": False
+            }
+            st.success(message + " It is valid for 5 minutes.")
+        else:
+            st.error(message)
+    except Exception:
+        st.error("OTP delivery failed. Check your email/SMS provider settings and try again.")
+
 def account_access_page(account_role):
     role_title = account_role.title()
     st.markdown(f"""
@@ -433,45 +511,164 @@ def account_access_page(account_role):
       </nav>
       <div class="site-kicker">STARTUPSETU AI · PRAGYAN AI</div>
       <h1>{role_title} Workspace</h1>
-      <p>Log in to your {account_role} account or create a new one to get started.</p>
+      <p>Securely access your {account_role} account or create a new one.</p>
     </div>
     """, unsafe_allow_html=True)
-    tab1, tab2 = st.tabs(["Login", "Create account"])
-    with tab1:
-        with st.form(f"{account_role}_login"):
-            email = st.text_input("Email")
-            password = st.text_input("Password", type="password")
-            go = st.form_submit_button("Login", use_container_width=True)
-        if go:
-            with db() as s:
-                u = s.query(User).filter_by(email=email.strip().lower(), user_role=account_role).first()
-                if u and verify_password(password, u.password_hash):
-                    st.session_state.user = {"id":u.user_id,"name":u.full_name,"email":u.email,"role":u.user_role}
-                    st.query_params.clear()
-                    st.rerun()
-                st.error(f"Incorrect {account_role} email or password.")
-    with tab2:
-        with st.form(f"{account_role}_register"):
-            name = st.text_input("Full name")
-            new_email = st.text_input("Email address")
-            p1 = st.text_input("Password", type="password")
-            p2 = st.text_input("Confirm password", type="password")
-            create = st.form_submit_button("Create account", use_container_width=True)
+    st.markdown("""
+    <style>
+    .account-top{max-width:900px;margin:2rem auto 1.2rem;padding:26px 30px;background:linear-gradient(120deg,#10234b,#174d88 65%,#087f91);border:1px solid #ffffff40;border-radius:22px;box-shadow:0 16px 36px #102a5630}
+    .account-top h1{font-family:'Manrope',sans-serif;font-size:2.1rem!important;font-weight:800;letter-spacing:-.04em}
+    .account-nav{display:flex;justify-content:space-between;gap:12px;margin-bottom:22px}
+    .account-back{padding:9px 14px;border-radius:10px;background:#ffffff16;border:1px solid #ffffff55;color:#fff!important;font-weight:700;text-decoration:none!important}
+    .account-back:hover{background:#ffffff2c;color:#fff!important}
+    [data-testid="stMain"] [data-testid="stTabs"]{max-width:900px;margin:0 auto}
+    [data-testid="stMain"] [data-testid="stTabs"] [data-testid="stForm"]{max-width:900px;margin:0 auto;background:#fff;border:1px solid #dce5f1;border-radius:18px;padding:22px;box-shadow:0 14px 32px #102a5612}
+    [data-testid="stMain"] [data-testid="stTabs"] button{font-family:'Manrope',sans-serif;font-weight:800!important;font-size:1rem!important}
+    [data-testid="stMain"] input{min-height:44px!important;border-radius:10px!important}
+    .auth-help{font-size:.83rem;color:#64748b;margin-top:-7px;margin-bottom:10px}
+    .auth-rule{padding:10px 13px;border-radius:10px;background:#eff6ff;border:1px solid #d6e6ff;color:#25466f;font-size:.84rem;margin:8px 0 14px}
+    .captcha-code{display:inline-block;padding:10px 18px;border:1px dashed #7795c2;border-radius:10px;background:repeating-linear-gradient(135deg,#e8f1ff,#e8f1ff 7px,#f7faff 7px,#f7faff 14px);font:900 1.35rem 'Manrope',sans-serif;letter-spacing:.22em;color:#183b70;text-decoration:line-through}
+    @media(max-width:600px){.account-top{margin:1rem auto;padding:19px}.account-nav{gap:7px}.account-back{font-size:.78rem;padding:8px}}
+    </style>
+    """, unsafe_allow_html=True)
+
+    tab_login, tab_register = st.tabs(["Login", "Create Account"])
+
+    with tab_login:
+        st.markdown("#### Welcome back")
+        st.caption("Use your password or request a one-time verification code.")
+        with st.form(f"{account_role}_login_form"):
+            identifier = st.text_input("Email / Mobile Number", placeholder="name@example.com or +919876543210")
+            method = st.radio("Sign in using", ["Password", "Email OTP", "Mobile OTP"], horizontal=True)
+            secret_value = st.text_input(
+                "Password" if method == "Password" else "Email OTP" if method == "Email OTP" else "Mobile OTP",
+                type="password" if method == "Password" else "default",
+                placeholder="Enter your password or 6-digit OTP"
+            )
+            captcha_key = f"{account_role}_login_captcha"
+            if captcha_key not in st.session_state:
+                st.session_state[captcha_key] = make_captcha()
+            c1, c2 = st.columns([1, 2])
+            with c1:
+                st.markdown(f'<div class="captcha-code">{st.session_state[captcha_key]}</div>', unsafe_allow_html=True)
+            with c2:
+                captcha_answer = st.text_input("Confirmation CAPTCHA", placeholder="Type the code shown")
+            login_submit = st.form_submit_button("Login securely", use_container_width=True)
+        refresh_col, send_col = st.columns([1, 2])
+        with refresh_col:
+            if st.button("↻ Refresh CAPTCHA", key=f"{account_role}_login_refresh"):
+                st.session_state[captcha_key] = make_captcha()
+                st.rerun()
+        if method in ("Email OTP", "Mobile OTP"):
+            with send_col:
+                if st.button("Send OTP", key=f"{account_role}_login_send_otp", use_container_width=True):
+                    channel = "Email" if method == "Email OTP" else "Mobile"
+                    issue_otp(identifier, channel, f"{account_role}_login_otp")
+        if login_submit:
+            if captcha_answer.strip().upper() != st.session_state[captcha_key]:
+                st.error("CAPTCHA does not match. Please try again.")
+            elif not identifier.strip():
+                st.error("Enter your email address or mobile number.")
+            else:
+                with db() as s:
+                    user = None
+                    if method == "Password":
+                        if not password_is_valid(secret_value):
+                            st.error("Password must be 8-32 characters and use only A-Z, a-z, 0-9, - _ # @ &.")
+                        else:
+                            query = s.query(User).filter(User.user_role == account_role)
+                            if "@" in identifier:
+                                user = query.filter(User.email == identifier.strip().lower()).first()
+                            else:
+                                user = query.filter(User.phone == identifier.strip()).first()
+                            if user and verify_password(secret_value, user.password_hash):
+                                st.session_state.user = {"id":user.user_id,"name":user.full_name,"email":user.email,"role":user.user_role}
+                                st.query_params.clear()
+                                st.rerun()
+                            st.error(f"Incorrect {account_role} login details.")
+                    else:
+                        channel = "Email" if method == "Email OTP" else "Mobile"
+                        pending = st.session_state.get(f"{account_role}_login_otp", {})
+                        normalized = identifier.strip().lower() if channel == "Email" else identifier.strip()
+                        if not pending or pending.get("destination") != normalized or time.time() > pending.get("expires", 0):
+                            st.error("Request a new OTP. The previous code is missing or expired.")
+                        elif not secrets.compare_digest(secret_value.strip(), pending["code"]):
+                            st.error("Incorrect OTP.")
+                        else:
+                            user_query = s.query(User).filter(User.user_role == account_role)
+                            user = (user_query.filter(User.email == normalized).first() if channel == "Email"
+                                    else user_query.filter(User.phone == normalized).first())
+                            if user:
+                                st.session_state.user = {"id":user.user_id,"name":user.full_name,"email":user.email,"role":user.user_role}
+                                st.session_state.pop(f"{account_role}_login_otp", None)
+                                st.query_params.clear()
+                                st.rerun()
+                            else:
+                                st.error("No account found for this email/mobile number.")
+
+    with tab_register:
+        st.markdown("#### Create your account")
+        st.caption("Register with your details, verify your contact, and set a secure password.")
+        with st.form(f"{account_role}_register_form"):
+            name = st.text_input("Full Name", placeholder="Enter your full name")
+            new_email = st.text_input("Email Address", placeholder="name@example.com")
+            new_phone = st.text_input("Mobile Number", placeholder="+919876543210")
+            otp_channel = st.radio("Verify contact using", ["Email", "Mobile"], horizontal=True, key=f"{account_role}_register_channel")
+            otp_value = st.text_input("Verification OTP", placeholder="Enter 6-digit OTP")
+            p1 = st.text_input("Create Password", type="password")
+            p2 = st.text_input("Confirm Password", type="password")
+            reg_captcha_key = f"{account_role}_register_captcha"
+            if reg_captcha_key not in st.session_state:
+                st.session_state[reg_captcha_key] = make_captcha()
+            rc1, rc2 = st.columns([1, 2])
+            with rc1:
+                st.markdown(f'<div class="captcha-code">{st.session_state[reg_captcha_key]}</div>', unsafe_allow_html=True)
+            with rc2:
+                reg_captcha = st.text_input("Confirmation CAPTCHA", placeholder="Type the code shown")
+            create = st.form_submit_button("Create Account", use_container_width=True)
+        reg_send_col, reg_refresh_col = st.columns(2)
+        with reg_send_col:
+            if st.button("Send Verification OTP", key=f"{account_role}_register_send_otp", use_container_width=True):
+                destination = new_email if otp_channel == "Email" else new_phone
+                issue_otp(destination, otp_channel, f"{account_role}_register_otp")
+        with reg_refresh_col:
+            if st.button("↻ Refresh CAPTCHA", key=f"{account_role}_register_refresh", use_container_width=True):
+                st.session_state[reg_captcha_key] = make_captcha()
+                st.rerun()
+        st.markdown('<div class="auth-rule">Password rules: 8-32 characters, using only A-Z, a-z, 0-9, hyphen (-), underscore (_), #, @ or &.</div>', unsafe_allow_html=True)
         if create:
-            if not name.strip() or not new_email.strip() or len(p1) < 8:
-                st.error("Enter your name and email. Password must be at least 8 characters.")
+            if reg_captcha.strip().upper() != st.session_state[reg_captcha_key]:
+                st.error("CAPTCHA does not match.")
+            elif not name.strip() or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", new_email.strip()):
+                st.error("Enter your full name and a valid email address.")
+            elif not re.fullmatch(r"\+[1-9]\d{7,14}", new_phone.strip()):
+                st.error("Enter a valid mobile number with country code, e.g. +919876543210.")
+            elif not password_is_valid(p1):
+                st.error("Password must be 8-32 characters and use only A-Z, a-z, 0-9, - _ # @ &.")
             elif p1 != p2:
                 st.error("Passwords do not match.")
             else:
-                with db() as s:
-                    if s.query(User).filter_by(email=new_email.strip().lower()).first():
-                        st.error("This email is already registered.")
-                    else:
-                        u = User(full_name=name.strip(), email=new_email.strip().lower(),
-                                 password_hash=hash_password(p1), user_role=account_role)
-                        s.add(u)
-                        s.commit()
-                        st.success("Account created successfully. Please log in.")
+                pending = st.session_state.get(f"{account_role}_register_otp", {})
+                destination = new_email.strip().lower() if otp_channel == "Email" else new_phone.strip()
+                if not pending or pending.get("destination") != destination or time.time() > pending.get("expires", 0):
+                    st.error("Send a new OTP to your selected contact method first.")
+                elif not secrets.compare_digest(otp_value.strip(), pending["code"]):
+                    st.error("Incorrect verification OTP.")
+                else:
+                    with db() as s:
+                        exists = s.query(User).filter(
+                            (User.email == new_email.strip().lower()) | (User.phone == new_phone.strip())
+                        ).first()
+                        if exists:
+                            st.error("This email address or mobile number is already registered.")
+                        else:
+                            user = User(full_name=name.strip(), email=new_email.strip().lower(),
+                                        phone=new_phone.strip(), password_hash=hash_password(p1),
+                                        user_role=account_role)
+                            s.add(user)
+                            s.commit()
+                            st.session_state.pop(f"{account_role}_register_otp", None)
+                            st.success("Account created successfully. You can now log in.")
 
 def login_page():
     auth_page = st.query_params.get("auth")
