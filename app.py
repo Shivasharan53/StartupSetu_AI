@@ -550,34 +550,42 @@ def account_access_page(account_role):
       padding:clamp(18px,2.5vw,34px)!important;box-shadow:0 18px 44px #102a5614!important;
     }
     .auth-brand-panel{min-height:600px!important;height:auto!important}
-    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stMarkdownContainer"] p{
+    /* Keep all text on the dark brand panel bright and readable. */
+    .auth-brand-panel .auth-brand-logo,
+    .auth-brand-panel .auth-brand-copy h2,
+    .auth-brand-panel .auth-feature strong{color:#ffffff!important;opacity:1!important}
+    .auth-brand-panel .auth-brand-copy p{color:#e4efff!important;opacity:1!important;line-height:1.8!important}
+    .auth-brand-panel .auth-feature small{color:#d6e5ff!important;opacity:1!important}
+    .auth-brand-panel .auth-brand-foot{color:#c0d2ef!important;opacity:1!important}
+    /* Apply dark text styles only to the white form column. */
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2) [data-testid="stMarkdownContainer"] p{
       color:#40536d!important;opacity:1!important;line-height:1.65!important
     }
-    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) h1,
-    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) h2,
-    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) h3,
-    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) h4{
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2) h1,
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2) h2,
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2) h3,
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2) h4{
       color:#142b4c!important;opacity:1!important
     }
-    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) label,
-    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) label p{
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2) label,
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2) label p{
       color:#263b58!important;opacity:1!important;font-weight:700!important
     }
-    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) input{
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2) input{
       min-height:48px!important;background:#fff!important;color:#172b4d!important;
       -webkit-text-fill-color:#172b4d!important;border:1.5px solid #b9c8dc!important;
       opacity:1!important;font-size:1rem!important
     }
-    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) input::placeholder{
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2) input::placeholder{
       color:#718096!important;-webkit-text-fill-color:#718096!important;opacity:1!important
     }
-    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stForm"]{
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2) [data-testid="stForm"]{
       padding:clamp(14px,2vw,22px)!important;margin-top:10px!important;background:#fff!important
     }
-    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stTabs"] button{
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2) [data-testid="stTabs"] button{
       color:#24466f!important;opacity:1!important;font-weight:800!important
     }
-    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stTabs"] button[aria-selected="true"]{
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2) [data-testid="stTabs"] button[aria-selected="true"]{
       color:#1558bd!important;border-bottom:3px solid #2463eb!important
     }
     .captcha-code{color:#12366b!important;background-color:#edf4ff!important;font-size:1.25rem!important}
