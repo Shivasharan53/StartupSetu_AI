@@ -290,81 +290,146 @@ def get_incubator(s, uid):
     return s.query(Incubator).filter_by(user_id=uid).first()
 
 def login_page():
-    pages = ["Home", "About", "Platform", "Startups", "Incubators", "Login"]
-    if "public_view" not in st.session_state:
-        st.session_state.public_view = "Home"
+    # One-page public website: navigation scrolls to sections instead of replacing the page.
+    st.markdown("""
+    <style>
+    .site-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:14px 18px;background:#fff;border:1px solid #e3eaf3;border-radius:12px;
+      box-shadow:0 5px 18px #102a560b;margin-bottom:18px;position:sticky;top:0;z-index:99}
+    .site-logo{font-family:'Manrope',sans-serif;font-size:1.15rem;font-weight:800;
+      color:#12366b!important;white-space:nowrap}
+    .site-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:17px}
+    .site-links a{font-size:.78rem;font-weight:700;color:#344761!important;text-decoration:none}
+    .site-links a:hover{color:#168caa!important}
+    .site-hero{min-height:330px;border-radius:16px;padding:58px 48px;margin:12px 0 22px;
+      color:white;background:linear-gradient(110deg,#071d3b 0%,#123e69 58%,#087e91 100%);
+      display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .site-hero h1{color:#fff!important;font-size:2.45rem!important;max-width:680px;line-height:1.15}
+    .site-hero p{color:#e4f4fa!important;font-size:1.02rem;max-width:650px}
+    .site-hero-mark{font-size:6rem;line-height:1;opacity:.9}
+    .site-section{padding:18px 0 12px}
+    .site-kicker{font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#07869a}
+    .site-card{height:100%;padding:20px;background:#fff;border:1px solid #e3eaf3;border-radius:14px}
+    .site-card h3{margin-top:0}
+    @media(max-width:800px){.site-nav{align-items:flex-start;flex-direction:column}
+      .site-links{justify-content:flex-start;gap:12px}.site-hero{padding:30px 22px;min-height:260px}
+      .site-hero h1{font-size:1.8rem!important}.site-hero-mark{font-size:3.5rem}}
+    </style>
+    <div class="site-nav">
+      <div class="site-logo">P&nbsp; PRAGYAN AI</div>
+      <nav class="site-links">
+        <a href="#home">HOME</a><a href="#about">ABOUT</a>
+        <a href="#programs">PROGRAMS</a><a href="#funding">FUNDING</a>
+        <a href="#portfolio">PORTFOLIO</a><a href="#partners">PARTNERS</a>
+        <a href="#login">LOGIN</a>
+      </nav>
+    </div>
+    <div id="home"></div>
+    <section class="site-hero">
+      <div><div class="site-kicker" style="color:#8ee6e8">STARTUPSETU AI</div>
+        <h1>Transforming startup ideas into scalable ventures.</h1>
+        <p>Connect with incubators, discover funding opportunities and build the support network your startup needs.</p>
+      </div><div class="site-hero-mark">🚀</div>
+    </section>
+    """, unsafe_allow_html=True)
 
-    # First-step landing header: Pragyan AI brand mark on the left, navigation on the right.
-    brand_col, nav_col = st.columns([1.25, 4])
-    with brand_col:
-        st.markdown(
-            '<div class="public-brand"><span class="public-brand-icon">P</span>'
-            '<div><div class="public-brand-name">Pragyan AI</div>'
-            '<div class="public-brand-tag">Startup ecosystem platform</div></div></div>',
-            unsafe_allow_html=True
-        )
-    with nav_col:
-        nav_cols = st.columns(6)
-        for i, page in enumerate(pages):
-            if nav_cols[i].button(page, key=f"public_nav_{i}", use_container_width=True):
-                st.session_state.public_view = page
-                st.rerun()
+    st.markdown('<div id="about" class="site-section"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="site-kicker">ABOUT US</div>', unsafe_allow_html=True)
+    st.header("A connected ecosystem for startups")
+    st.write("StartupSetu AI brings startups and incubators together through one platform, helping founders present their ideas and find relevant support.")
+    st.markdown('<div id="programs" class="site-section"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="site-kicker">WHAT WE OFFER</div>', unsafe_allow_html=True)
+    st.header("Explore the platform")
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        st.markdown('<div class="site-card"><h3>🚀 Startup support</h3><p>Create your company profile, submit pitches and track incubator applications.</p></div>', unsafe_allow_html=True)
+    with c2:
+        st.markdown('<div class="site-card"><h3>🏢 Incubation</h3><p>Discover programmes, connect with mentors and manage startup applications.</p></div>', unsafe_allow_html=True)
+    with c3:
+        st.markdown('<div class="site-card"><h3>🤝 Ecosystem</h3><p>Find investor connections, resources, partners and opportunities.</p></div>', unsafe_allow_html=True)
 
-    view = st.session_state.public_view
-    if view == "Home":
-        st.header("Connect. Grow. Get Funded.")
-        st.write("StartupSetu AI brings startups and incubators together through one platform.")
-        st.subheader("Your startup journey starts here")
-        st.write("Discover incubators, present your startup, explore funding opportunities and connect with the right support.")
-    elif view == "About":
-        st.header("About StartupSetu AI")
-        st.write("StartupSetu AI is a platform that connects startups with incubators and startup-support opportunities.")
-    elif view == "Platform":
-        st.header("Platform")
-        st.write("Explore startup profiles, pitch submissions, incubator applications, onboarding documents, grants, investors, mentors and job opportunities.")
-    elif view == "Startups":
-        st.header("For Startups")
-        st.write("Build your startup profile, submit your pitch, discover incubators and track your applications.")
-    elif view == "Incubators":
-        st.header("For Incubators")
-        st.write("Publish programs, review startup applications, connect mentors and investors, and manage startup resources.")
-    elif view == "Login":
-        tab1, tab2 = st.tabs(["Login", "Create account"])
-        with tab1:
-            with st.form("login"):
-                email = st.text_input("Email")
-                password = st.text_input("Password", type="password")
-                go = st.form_submit_button("Login", use_container_width=True)
-            if go:
+    st.markdown('<div id="funding" class="site-section"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="site-kicker">FUNDING OPPORTUNITIES</div>', unsafe_allow_html=True)
+    st.header("Discover funding and support")
+    with db() as s:
+        grants = s.query(Grant).filter_by(grant_status="Active").order_by(Grant.created_at.desc()).limit(3).all()
+        if grants:
+            grant_cols = st.columns(min(3, len(grants)))
+            for i, grant in enumerate(grants):
+                with grant_cols[i]:
+                    with st.container(border=True):
+                        st.subheader(grant.grant_name)
+                        st.caption(grant.department or "Funding programme")
+                        st.write((grant.description or "Details will be shared by the programme administrator.")[:220])
+                        if grant.application_link:
+                            st.link_button("View programme", grant.application_link)
+        else:
+            st.info("Funding opportunities will appear here when verified grant details are added.")
+
+    st.markdown('<div id="portfolio" class="site-section"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="site-kicker">STARTUP PORTFOLIO</div>', unsafe_allow_html=True)
+    st.header("Startups and incubators")
+    with db() as s:
+        startup_count = s.query(StartupProfile).count()
+        incubator_count = s.query(Incubator).count()
+        program_count = s.query(IncubatorProgram).count()
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Registered startups", startup_count)
+    m2.metric("Incubators", incubator_count)
+    m3.metric("Programmes", program_count)
+
+    st.markdown('<div id="partners" class="site-section"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="site-kicker">ECOSYSTEM</div>', unsafe_allow_html=True)
+    st.header("Built for founders and ecosystem partners")
+    p1, p2 = st.columns(2)
+    with p1:
+        with st.container(border=True):
+            st.subheader("For startups")
+            st.write("Create a profile, share your pitch, apply to incubators and follow your application progress.")
+    with p2:
+        with st.container(border=True):
+            st.subheader("For incubators")
+            st.write("Publish programmes, review applications, onboard mentors and support startup growth.")
+
+    st.markdown('<div id="login" class="site-section"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="site-kicker">GET STARTED</div>', unsafe_allow_html=True)
+    st.header("Login or create your account")
+    tab1, tab2 = st.tabs(["Login", "Create account"])
+    with tab1:
+        with st.form("login"):
+            email = st.text_input("Email")
+            password = st.text_input("Password", type="password")
+            go = st.form_submit_button("Login", use_container_width=True)
+        if go:
+            with db() as s:
+                u = s.query(User).filter_by(email=email.strip().lower()).first()
+                if u and verify_password(password, u.password_hash):
+                    st.session_state.user = {"id":u.user_id,"name":u.full_name,"email":u.email,"role":u.user_role}
+                    st.rerun()
+                st.error("Incorrect email or password.")
+    with tab2:
+        with st.form("register"):
+            name = st.text_input("Full name")
+            new_email = st.text_input("Email address")
+            role = st.selectbox("Account type", ["Startup", "Incubator"])
+            p1 = st.text_input("Password", type="password")
+            p2 = st.text_input("Confirm password", type="password")
+            create = st.form_submit_button("Register", use_container_width=True)
+        if create:
+            if not name.strip() or not new_email.strip() or len(p1) < 8:
+                st.error("Enter your name and email. Password must be at least 8 characters.")
+            elif p1 != p2:
+                st.error("Passwords do not match.")
+            else:
                 with db() as s:
-                    u = s.query(User).filter_by(email=email.strip().lower()).first()
-                    if u and verify_password(password, u.password_hash):
-                        st.session_state.user = {"id":u.user_id,"name":u.full_name,"email":u.email,"role":u.user_role}
-                        st.rerun()
-                    st.error("Incorrect email or password.")
-        with tab2:
-            with st.form("register"):
-                name = st.text_input("Full name")
-                new_email = st.text_input("Email address")
-                role = st.selectbox("Account type", ["Startup", "Incubator"])
-                p1 = st.text_input("Password", type="password")
-                p2 = st.text_input("Confirm password", type="password")
-                create = st.form_submit_button("Register", use_container_width=True)
-            if create:
-                if not name.strip() or not new_email.strip() or len(p1) < 8:
-                    st.error("Enter your name and email. Password must be at least 8 characters.")
-                elif p1 != p2:
-                    st.error("Passwords do not match.")
-                else:
-                    with db() as s:
-                        if s.query(User).filter_by(email=new_email.strip().lower()).first():
-                            st.error("This email is already registered.")
-                        else:
-                            u = User(full_name=name.strip(), email=new_email.strip().lower(),
-                                     password_hash=hash_password(p1), user_role=role.lower())
-                            s.add(u)
-                            s.commit()
-                            st.success("Account created. Please log in.")
+                    if s.query(User).filter_by(email=new_email.strip().lower()).first():
+                        st.error("This email is already registered.")
+                    else:
+                        u = User(full_name=name.strip(), email=new_email.strip().lower(),
+                                 password_hash=hash_password(p1), user_role=role.lower())
+                        s.add(u)
+                        s.commit()
+                        st.success("Account created. Please log in.")
 
 def startup_dashboard(s, u):
     profile = get_startup(s, u["id"])
