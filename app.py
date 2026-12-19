@@ -297,34 +297,58 @@ def get_startup(s, uid):
 def get_incubator(s, uid):
     return s.query(Incubator).filter_by(user_id=uid).first()
 
-def account_access_page():
+def role_selection_page():
     st.markdown("""
     <div class="account-top">
-      <a href="./" target="_self" class="account-back">← Back to home</a>
       <div class="site-kicker">STARTUPSETU AI · PRAGYAN AI</div>
-      <h1>Welcome to StartupSetu AI</h1>
-      <p>Sign in to your workspace or create an account to get started.</p>
+      <h1>Choose your workspace</h1>
+      <p>Select how you want to access StartupSetu AI.</p>
+    </div>
+    """, unsafe_allow_html=True)
+    left, right = st.columns(2, gap="large")
+    with left:
+        with st.container(border=True):
+            st.markdown("## 🚀 Startup")
+            st.write("Register your startup account or log in to continue to your dashboard.")
+            if st.button("Continue as Startup", key="choose_startup", use_container_width=True):
+                st.query_params["auth"] = "startup"
+                st.rerun()
+    with right:
+        with st.container(border=True):
+            st.markdown("## 🏢 Incubator")
+            st.write("Register your incubator account or log in to manage your ecosystem.")
+            if st.button("Continue as Incubator", key="choose_incubator", use_container_width=True):
+                st.query_params["auth"] = "incubator"
+                st.rerun()
+
+def account_access_page(account_role):
+    role_title = account_role.title()
+    st.markdown(f"""
+    <div class="account-top">
+      <a href="?auth=start" target="_self" class="account-back">← Back to account selection</a>
+      <div class="site-kicker">STARTUPSETU AI · PRAGYAN AI</div>
+      <h1>{role_title} Workspace</h1>
+      <p>Log in to your {account_role} account or create a new one to get started.</p>
     </div>
     """, unsafe_allow_html=True)
     tab1, tab2 = st.tabs(["Login", "Create account"])
     with tab1:
-        with st.form("login"):
+        with st.form(f"{account_role}_login"):
             email = st.text_input("Email")
             password = st.text_input("Password", type="password")
             go = st.form_submit_button("Login", use_container_width=True)
         if go:
             with db() as s:
-                u = s.query(User).filter_by(email=email.strip().lower()).first()
+                u = s.query(User).filter_by(email=email.strip().lower(), user_role=account_role).first()
                 if u and verify_password(password, u.password_hash):
                     st.session_state.user = {"id":u.user_id,"name":u.full_name,"email":u.email,"role":u.user_role}
                     st.query_params.clear()
                     st.rerun()
-                st.error("Incorrect email or password.")
+                st.error(f"Incorrect {account_role} email or password.")
     with tab2:
-        with st.form("register"):
+        with st.form(f"{account_role}_register"):
             name = st.text_input("Full name")
             new_email = st.text_input("Email address")
-            role = st.selectbox("Account type", ["Startup", "Incubator"])
             p1 = st.text_input("Password", type="password")
             p2 = st.text_input("Confirm password", type="password")
             create = st.form_submit_button("Create account", use_container_width=True)
@@ -339,14 +363,18 @@ def account_access_page():
                         st.error("This email is already registered.")
                     else:
                         u = User(full_name=name.strip(), email=new_email.strip().lower(),
-                                 password_hash=hash_password(p1), user_role=role.lower())
+                                 password_hash=hash_password(p1), user_role=account_role)
                         s.add(u)
                         s.commit()
-                        st.success("Account created. Please log in.")
+                        st.success("Account created successfully. Please log in.")
 
 def login_page():
-    if st.query_params.get("auth") == "login":
-        account_access_page()
+    auth_page = st.query_params.get("auth")
+    if auth_page == "start":
+        role_selection_page()
+        return
+    if auth_page in ("startup", "incubator"):
+        account_access_page(auth_page)
         return
     # Public landing page inspired by DERBI Foundation's section flow, with original StartupSetu AI content.
     st.markdown("""
@@ -746,7 +774,7 @@ def login_page():
         <a href="#home">HOME</a><a href="#about">ABOUT</a>
         <a href="#programs">PROGRAMS</a><a href="#funding">FUNDING</a>
         <a href="#portfolio">PORTFOLIO</a><a href="#partners">PARTNERS</a>
-        <a href="#pitch">PITCH TO US</a><a href="?auth=login" target="_self">LOGIN</a>
+        <a href="#pitch">PITCH TO US</a><a href="?auth=start" target="_self">LOGIN</a>
       </nav>
     </div>
     <section id="about" class="about-page">
