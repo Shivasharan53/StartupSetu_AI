@@ -424,6 +424,9 @@ def login_page():
     .about-hero-copy{position:relative;z-index:1;max-width:700px;color:#fff}
     .about-hero-kicker{font-size:.82rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#79e4e4;margin:0 0 14px}
     .about-hero h1{font-size:clamp(2.8rem,5vw,4.6rem)!important;line-height:1.05!important;font-weight:850!important;color:#fff!important;margin:0 0 14px;text-shadow:0 3px 18px #0007}
+    .about-hero h1{display:inline-block;transform-origin:left center;animation:about-title-motion 2.8s ease-in-out infinite alternate}
+    @keyframes about-title-motion{from{transform:translateX(-10px)}to{transform:translateX(18px)}}
+    @media(prefers-reduced-motion:reduce){.about-hero h1{animation:none}}
     .about-hero p{font-size:1.08rem;line-height:1.7;color:#f2f7ff!important;max-width:650px;margin:0}
     @media(max-width:700px){.about-hero{min-height:260px;padding:38px 7%;background-position:center}.about-hero h1{font-size:2.5rem!important}.about-hero p{font-size:.98rem}}
 
