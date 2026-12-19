@@ -322,6 +322,10 @@ def login_page():
     .impact-card{background:linear-gradient(145deg,#fff,#eaf1ff);border:1px solid #fff;border-radius:16px;padding:18px 12px;text-align:center;min-height:105px;box-shadow:0 12px 24px #102a5618,inset 0 1px 0 #fff;transform:perspective(700px) rotateX(5deg)}
     .impact-card strong{display:block;font-size:1.35rem;color:#153b70;font-family:'Manrope',sans-serif}
     .impact-card span{font-size:.76rem;font-weight:700;color:#64748b}
+    .empty-state{display:flex;align-items:center;gap:18px;width:100%;box-sizing:border-box;padding:24px 26px;margin:18px 0 30px;border:1px solid #dce7f5;border-radius:18px;background:linear-gradient(135deg,#f7faff 0%,#edf4ff 55%,#f9fbff 100%);box-shadow:0 12px 28px #102a5614,inset 0 1px 0 #fff;color:#193454!important}
+    .empty-state strong{display:block;color:#17365d!important;font-size:1rem;font-weight:800;margin-bottom:6px}
+    .empty-state p{color:#526780!important;font-size:.92rem;line-height:1.6;margin:0}
+    .empty-state-icon{display:flex;align-items:center;justify-content:center;flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#173b70,#087f91);color:#fff;font-size:1.45rem;box-shadow:0 7px 16px #123b7040}
     .scheme-card{border-top:4px solid #ef4b16}
     .quote-card{background:#f0f5fb;border-radius:22px;padding:22px;height:100%;box-shadow:0 14px 28px #102a5618}
     .site-footer{background:linear-gradient(130deg,#0d1235,#123e70);color:#e8effa;padding:30px;border-radius:20px;margin-top:28px;box-shadow:0 20px 42px #102a562b,inset 0 1px 0 #ffffff35}
@@ -402,7 +406,7 @@ def login_page():
                 st.markdown(f'<div class="site-card scheme-card"><h3>{g.grant_name}</h3><p>{(g.description or "Funding information and eligibility details will be shared here.")[:220]}</p></div>',unsafe_allow_html=True)
                 if g.application_link: st.link_button("View scheme",g.application_link)
     else:
-        st.info("Verified government grants and funding schemes will be listed here as they are added by the platform administrator.")
+        st.markdown('<div class="empty-state"><span class="empty-state-icon">✦</span><div><strong>Funding opportunities coming soon</strong><p>Verified government grants and funding schemes will appear here as they are added by the platform administrator.</p></div></div>', unsafe_allow_html=True)
 
     st.markdown('<div id="portfolio" class="site-section"></div>', unsafe_allow_html=True)
     st.markdown('<div class="site-kicker">STARTUP PORTFOLIO</div>', unsafe_allow_html=True)
@@ -413,7 +417,7 @@ def login_page():
             with cols[i%3]:
                 st.markdown(f'<div class="site-card"><h3>{p.company_name}</h3><p>{p.domain or "Startup"} · {p.business_model or "Business model not specified"}</p><p>{(p.about or "Startup profile")[:150]}</p></div>',unsafe_allow_html=True)
     else:
-        st.info("Startup profiles will appear here as founders join StartupSetu AI.")
+        st.markdown('<div class="empty-state"><span class="empty-state-icon">✧</span><div><strong>Your startup ecosystem starts here</strong><p>Startup profiles will appear here as founders join StartupSetu AI.</p></div></div>', unsafe_allow_html=True)
 
     st.markdown('<div id="partners" class="site-section"></div>', unsafe_allow_html=True)
     st.markdown('<div class="site-kicker">PARTNERS & ECOSYSTEM</div>', unsafe_allow_html=True)
