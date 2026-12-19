@@ -293,12 +293,16 @@ def login_page():
     # Public landing page inspired by DERBI Foundation's section flow, with original StartupSetu AI content.
     st.markdown("""
     <style>
-    .site-nav{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:flex-start;gap:34px;padding:12px 24px;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border:1px solid #ffffff;border-radius:18px;box-shadow:0 12px 30px #091c3d18,0 3px 7px #091c3d0b;margin-bottom:22px}
-    .site-logo{display:flex;align-items:center;min-width:190px;flex:0 0 205px}
-    .site-logo img{width:205px;height:auto;max-height:72px;object-fit:contain;display:block}
-    .site-links{display:flex;align-items:center;justify-content:space-between;flex:1;flex-wrap:nowrap;gap:clamp(12px,1.5vw,23px)}
-    .site-links a{white-space:nowrap;font-size:clamp(.86rem,.95vw,1rem);font-weight:850;letter-spacing:.015em;color:#26364b!important;text-decoration:none;transition:color .2s,transform .2s}
+    .site-nav{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 22px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border:1px solid #ffffff;border-radius:18px;box-shadow:0 12px 30px #091c3d18,0 3px 7px #091c3d0b;margin-bottom:22px}
+    .site-logo{display:flex;align-items:center;min-width:0;flex:0 0 190px}
+    .site-logo img{width:190px;height:auto;max-height:68px;object-fit:contain;display:block}
+    .site-links{display:flex;align-items:center;justify-content:space-between;flex:1;flex-wrap:nowrap;gap:clamp(10px,1vw,16px);min-width:0}
+    .site-links a{white-space:nowrap;font-size:clamp(.82rem,.88vw,.96rem);font-weight:850;letter-spacing:.01em;color:#26364b!important;text-decoration:none;transition:color .2s,transform .2s;padding:9px 2px}
     .site-links a:hover{color:#ef4b16!important;transform:translateY(-2px)}
+    .site-links a:last-child{background:linear-gradient(135deg,#ff7a24,#f04416);color:#fff!important;padding:12px 22px;border-radius:11px;box-shadow:0 7px 16px #f0441640;font-weight:900}
+    .site-links a:last-child:hover{color:#fff!important;transform:translateY(-2px);box-shadow:0 10px 20px #f0441655}
+    @media(max-width:1050px){.site-nav{gap:12px;padding:10px 14px}.site-logo{flex-basis:155px}.site-logo img{width:155px}.site-links{gap:8px}.site-links a{font-size:.78rem}}
+    @media(max-width:760px){.site-nav{align-items:flex-start;flex-direction:column}.site-links{width:100%;overflow-x:auto;padding:6px 2px 10px;justify-content:flex-start;gap:20px}.site-links a{font-size:.86rem}}
     .site-hero{position:relative;isolation:isolate;overflow:hidden;min-height:480px;padding:66px 5.5%;border-radius:26px;margin:12px 0 34px;color:#fff;background:radial-gradient(circle at 78% 20%,#ff5a24 0,transparent 19%),radial-gradient(circle at 85% 85%,#0bb6c5 0,transparent 25%),linear-gradient(120deg,#10072f 0%,#142d61 54%,#087b91 100%);display:flex;align-items:center;box-shadow:0 30px 65px #101d4933,inset 0 1px 0 #ffffff55;transform-style:preserve-3d}
     .site-hero:before{content:"";position:absolute;z-index:-1;width:390px;height:390px;right:8%;top:30px;border-radius:50%;background:linear-gradient(145deg,#ffffff38,#ffffff05);border:1px solid #ffffff45;box-shadow:inset -25px -30px 55px #050d3c55,0 35px 80px #020a2b66;transform:rotateX(58deg) rotateZ(-28deg);filter:blur(.2px)}
     .site-hero:after{content:"";position:absolute;z-index:-1;width:230px;height:230px;right:19%;top:105px;border-radius:35%;background:linear-gradient(135deg,#ff6b35,#ff3d16 55%,#b6255d);box-shadow:18px 24px 0 #07183a55,0 28px 55px #0008,inset 8px 8px 18px #ffffff55;transform:rotate(28deg) rotateX(18deg)}
