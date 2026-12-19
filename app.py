@@ -348,7 +348,7 @@ def login_page():
     with c3:
         st.markdown('<div class="feature-card"><div class="landing-label">Connected workflow</div><h3>Clear collaboration</h3><p>Startup applications and review decisions are linked through the platform, so both sides can follow the same application journey.</p></div>', unsafe_allow_html=True)
 
-    st.markdown('<div id="access" class="landing-section"><div class="landing-label">Get started</div><h2>Welcome to StartupSetu AI</h2><p>Sign in to your workspace or create a new account.</p></div>', unsafe_allow_html=True)
+    st.markdown('<div id="access" class="landing-section"><div class="landing-label">Get started</div><p>Sign in to your workspace or create a new account.</p></div>', unsafe_allow_html=True)
     with st.container(border=True):
         tab1, tab2 = st.tabs(["Sign in", "Create account"])
         with tab1:
