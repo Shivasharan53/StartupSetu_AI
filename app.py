@@ -525,7 +525,6 @@ def account_access_page(account_role):
     [data-testid="stMain"] [data-testid="stTabs"] [data-testid="stForm"]{max-width:900px;margin:0 auto;background:#fff;border:1px solid #dce5f1;border-radius:18px;padding:22px;box-shadow:0 14px 32px #102a5612}
     [data-testid="stMain"] [data-testid="stTabs"] button{font-family:'Manrope',sans-serif;font-weight:800!important;font-size:1rem!important}
     [data-testid="stMain"] input{min-height:44px!important;border-radius:10px!important}
-    .auth-help{font-size:.83rem;color:#64748b;margin-top:-7px;margin-bottom:10px}
     .auth-rule{padding:10px 13px;border-radius:10px;background:#eff6ff;border:1px solid #d6e6ff;color:#25466f;font-size:.84rem;margin:8px 0 14px}
     .captcha-code{display:inline-block;padding:10px 18px;border:1px dashed #7795c2;border-radius:10px;background:repeating-linear-gradient(135deg,#e8f1ff,#e8f1ff 7px,#f7faff 7px,#f7faff 14px);font:900 1.35rem 'Manrope',sans-serif;letter-spacing:.22em;color:#183b70;text-decoration:line-through}
     @media(max-width:600px){.account-top{margin:1rem auto;padding:19px}.account-nav{gap:7px}.account-back{font-size:.78rem;padding:8px}}
@@ -537,9 +536,15 @@ def account_access_page(account_role):
     with tab_login:
         st.markdown("#### Welcome back")
         st.caption("Use your password or request a one-time verification code.")
+        identifier = st.text_input("Email / Mobile Number", key=f"{account_role}_login_identifier",
+                                   placeholder="name@example.com or +919876543210")
+        method = st.radio("Sign in using", ["Password", "Email OTP", "Mobile OTP"],
+                          horizontal=True, key=f"{account_role}_login_method")
+        if method != "Password":
+            send_channel = "Email" if method == "Email OTP" else "Mobile"
+            if st.button("✉ Send OTP", key=f"{account_role}_login_send_otp", use_container_width=True):
+                issue_otp(identifier, send_channel, f"{account_role}_login_otp")
         with st.form(f"{account_role}_login_form"):
-            identifier = st.text_input("Email / Mobile Number", placeholder="name@example.com or +919876543210")
-            method = st.radio("Sign in using", ["Password", "Email OTP", "Mobile OTP"], horizontal=True)
             secret_value = st.text_input(
                 "Password" if method == "Password" else "Email OTP" if method == "Email OTP" else "Mobile OTP",
                 type="password" if method == "Password" else "default",
@@ -554,16 +559,9 @@ def account_access_page(account_role):
             with c2:
                 captcha_answer = st.text_input("Confirmation CAPTCHA", placeholder="Type the code shown")
             login_submit = st.form_submit_button("Login securely", use_container_width=True)
-        refresh_col, send_col = st.columns([1, 2])
-        with refresh_col:
-            if st.button("↻ Refresh CAPTCHA", key=f"{account_role}_login_refresh"):
-                st.session_state[captcha_key] = make_captcha()
-                st.rerun()
-        if method in ("Email OTP", "Mobile OTP"):
-            with send_col:
-                if st.button("Send OTP", key=f"{account_role}_login_send_otp", use_container_width=True):
-                    channel = "Email" if method == "Email OTP" else "Mobile"
-                    issue_otp(identifier, channel, f"{account_role}_login_otp")
+        if st.button("↻ Refresh CAPTCHA", key=f"{account_role}_login_refresh"):
+            st.session_state[captcha_key] = make_captcha()
+            st.rerun()
         if login_submit:
             if captcha_answer.strip().upper() != st.session_state[captcha_key]:
                 st.error("CAPTCHA does not match. Please try again.")
@@ -577,10 +575,8 @@ def account_access_page(account_role):
                             st.error("Password must be 8-32 characters and use only A-Z, a-z, 0-9, - _ # @ &.")
                         else:
                             query = s.query(User).filter(User.user_role == account_role)
-                            if "@" in identifier:
-                                user = query.filter(User.email == identifier.strip().lower()).first()
-                            else:
-                                user = query.filter(User.phone == identifier.strip()).first()
+                            user = (query.filter(User.email == identifier.strip().lower()).first()
+                                    if "@" in identifier else query.filter(User.phone == identifier.strip()).first())
                             if user and verify_password(secret_value, user.password_hash):
                                 st.session_state.user = {"id":user.user_id,"name":user.full_name,"email":user.email,"role":user.user_role}
                                 st.query_params.clear()
@@ -603,17 +599,20 @@ def account_access_page(account_role):
                                 st.session_state.pop(f"{account_role}_login_otp", None)
                                 st.query_params.clear()
                                 st.rerun()
-                            else:
-                                st.error("No account found for this email/mobile number.")
+                            st.error("No account found for this email/mobile number.")
 
     with tab_register:
         st.markdown("#### Create your account")
         st.caption("Register with your details, verify your contact, and set a secure password.")
+        name = st.text_input("Full Name", key=f"{account_role}_register_name", placeholder="Enter your full name")
+        new_email = st.text_input("Email Address", key=f"{account_role}_register_email", placeholder="name@example.com")
+        new_phone = st.text_input("Mobile Number", key=f"{account_role}_register_phone", placeholder="+919876543210")
+        otp_channel = st.radio("Verify contact using", ["Email", "Mobile"], horizontal=True,
+                               key=f"{account_role}_register_channel")
+        if st.button("✉ Send Verification OTP", key=f"{account_role}_register_send_otp", use_container_width=True):
+            destination = new_email if otp_channel == "Email" else new_phone
+            issue_otp(destination, otp_channel, f"{account_role}_register_otp")
         with st.form(f"{account_role}_register_form"):
-            name = st.text_input("Full Name", placeholder="Enter your full name")
-            new_email = st.text_input("Email Address", placeholder="name@example.com")
-            new_phone = st.text_input("Mobile Number", placeholder="+919876543210")
-            otp_channel = st.radio("Verify contact using", ["Email", "Mobile"], horizontal=True, key=f"{account_role}_register_channel")
             otp_value = st.text_input("Verification OTP", placeholder="Enter 6-digit OTP")
             p1 = st.text_input("Create Password", type="password")
             p2 = st.text_input("Confirm Password", type="password")
@@ -626,15 +625,9 @@ def account_access_page(account_role):
             with rc2:
                 reg_captcha = st.text_input("Confirmation CAPTCHA", placeholder="Type the code shown")
             create = st.form_submit_button("Create Account", use_container_width=True)
-        reg_send_col, reg_refresh_col = st.columns(2)
-        with reg_send_col:
-            if st.button("Send Verification OTP", key=f"{account_role}_register_send_otp", use_container_width=True):
-                destination = new_email if otp_channel == "Email" else new_phone
-                issue_otp(destination, otp_channel, f"{account_role}_register_otp")
-        with reg_refresh_col:
-            if st.button("↻ Refresh CAPTCHA", key=f"{account_role}_register_refresh", use_container_width=True):
-                st.session_state[reg_captcha_key] = make_captcha()
-                st.rerun()
+        if st.button("↻ Refresh CAPTCHA", key=f"{account_role}_register_refresh"):
+            st.session_state[reg_captcha_key] = make_captcha()
+            st.rerun()
         st.markdown('<div class="auth-rule">Password rules: 8-32 characters, using only A-Z, a-z, 0-9, hyphen (-), underscore (_), #, @ or &.</div>', unsafe_allow_html=True)
         if create:
             if reg_captcha.strip().upper() != st.session_state[reg_captcha_key]:
