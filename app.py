@@ -377,6 +377,39 @@ def login_page():
     .stAlert{background:#eef4ff!important;border:1px solid #d5e2f5!important;border-radius:14px!important;box-shadow:0 8px 20px #102a560c!important}
     .stAlert p,.stAlert div{color:#233957!important}
     [data-testid="stAlert"]{background:#eef4ff!important}
+    /* About section navigation and content panels */
+    .about-page{display:none}
+    .about-page:target{display:block}
+    body:has(#about-company:target) .about-page,
+    body:has(#about-vision:target) .about-page,
+    body:has(#about-team:target) .about-page,
+    body:has(#about-members:target) .about-page,
+    body:has(#about-links:target) .about-page{display:block}
+    body:has(#about:target) .site-hero,
+    body:has(#about-company:target) .site-hero,
+    body:has(#about-vision:target) .site-hero,
+    body:has(#about-team:target) .site-hero,
+    body:has(#about-members:target) .site-hero,
+    body:has(#about-links:target) .site-hero,
+    body:has(#about:target) .home-intro,
+    body:has(#about-company:target) .home-intro,
+    body:has(#about-vision:target) .home-intro,
+    body:has(#about-team:target) .home-intro,
+    body:has(#about-members:target) .home-intro,
+    body:has(#about-links:target) .home-intro{display:none}
+    .about-subnav{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start;padding:18px;background:#fff;border:1px solid #e3eaf3;border-radius:16px;margin:18px 0 26px}
+    .about-subnav a{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border-radius:10px;background:#edf3fb;color:#19365d!important;text-decoration:none;font-weight:800;font-size:.92rem}
+    .about-subnav a:hover{background:#173d78;color:#fff!important}
+    .about-content{display:none;padding:26px 28px;margin:18px 0;background:#fff;border:1px solid #e3eaf3;border-radius:18px;box-shadow:0 12px 28px #102a560d}
+    .about-content:target{display:block}
+    .about-content h2{font-size:1.65rem!important;color:#17365d!important;margin:0 0 14px}
+    .about-content h3{font-size:1.12rem!important;color:#17365d!important;margin:18px 0 8px}
+    .about-content p,.about-content li{color:#526780;line-height:1.75}
+    .about-content .about-back{display:inline-block;margin-top:12px;color:#ef4b16!important;font-weight:800;text-decoration:none}
+    .about-team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+    .about-team-card{padding:20px;border:1px solid #e4ebf5;border-radius:14px;background:#f7faff}
+    .about-team-card strong{display:block;color:#17365d;margin-bottom:6px}
+    @media(max-width:800px){.about-team-grid{grid-template-columns:1fr}.about-content{padding:20px}}
     /* About opens as a submenu; content appears only after a submenu item is selected */
     .about-page{display:none;padding:18px 2% 42px}
     .about-page:target{display:block}
@@ -511,6 +544,59 @@ def login_page():
         <a href="#pitch">PITCH TO US</a><a href="?auth=login" target="_self">LOGIN</a>
       </nav>
     </div>
+    <section id="about" class="about-page">
+      <div class="about-heading">
+        <div class="site-kicker">ABOUT STARTUPSETU AI</div>
+        <h2>Building connections that help startups grow.</h2>
+        <p>Explore our platform, purpose, people and official online presence.</p>
+      </div>
+      <nav class="about-subnav" aria-label="About navigation">
+        <a href="#about-company">Company Profile</a>
+        <a href="#about-vision">Vision &amp; Mission</a>
+        <a href="#about-team">Founding Team</a>
+        <a href="#about-members">Other Team Members</a>
+        <a href="#about-links">Website &amp; Social Media</a>
+      </nav>
+      <section id="about-company" class="about-content">
+        <h2>Company Profile</h2>
+        <h3>About StartupSetu AI</h3>
+        <p>StartupSetu AI is an AI-enabled digital facilitation platform powered by Pragyan AI. It is designed to connect startups with incubators, programs, mentors, investors, funding opportunities and ecosystem support through one connected platform.</p>
+        <a class="about-back" href="#about">← Back to About navigation</a>
+      </section>
+      <section id="about-vision" class="about-content">
+        <h2>Vision &amp; Mission</h2>
+        <h3>Our Vision</h3>
+        <p>To build a connected and accessible startup ecosystem where every promising idea can find the guidance, opportunities and support needed to grow.</p>
+        <h3>Our Mission</h3>
+        <p>To simplify startup discovery and incubation by bringing founders, incubators, mentors, investors and support resources together on one digital platform.</p>
+        <a class="about-back" href="#about">← Back to About navigation</a>
+      </section>
+      <section id="about-team" class="about-content">
+        <h2>Founding Team</h2>
+        <p>The founding team leads the platform's vision, strategy and development. Verified names, roles and biographies can be published here once the organization confirms the details.</p>
+        <div class="about-team-grid">
+          <div class="about-team-card"><strong>Founder</strong><span>Profile details to be added.</span></div>
+          <div class="about-team-card"><strong>Co-Founder</strong><span>Profile details to be added.</span></div>
+          <div class="about-team-card"><strong>Leadership</strong><span>Profile details to be added.</span></div>
+        </div>
+        <a class="about-back" href="#about">← Back to About navigation</a>
+      </section>
+      <section id="about-members" class="about-content">
+        <h2>Other Team Members</h2>
+        <p>Meet the people supporting platform operations, technology, startup engagement and ecosystem partnerships. Team names, designations and profile information can be added here after confirmation.</p>
+        <div class="about-team-grid">
+          <div class="about-team-card"><strong>Technology Team</strong><span>Team profiles to be added.</span></div>
+          <div class="about-team-card"><strong>Startup Support Team</strong><span>Team profiles to be added.</span></div>
+          <div class="about-team-card"><strong>Operations &amp; Partnerships</strong><span>Team profiles to be added.</span></div>
+        </div>
+        <a class="about-back" href="#about">← Back to About navigation</a>
+      </section>
+      <section id="about-links" class="about-content">
+        <h2>Website &amp; Social Media Links</h2>
+        <p>Official website and verified social media links will be displayed here. Add the organization's confirmed URLs before publishing this section.</p>
+        <a class="about-back" href="#about">← Back to About navigation</a>
+      </section>
+    </section>
     <div id="home"></div>
     <section class="site-hero"><div class="site-hero-inner">
       <div class="site-kicker">STARTUPSETU AI · PRAGYAN AI</div>
