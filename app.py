@@ -443,13 +443,22 @@ def password_is_valid(value):
 def make_captcha():
     return "".join(secrets.choice("ABCDEFGHJKLMNPQRSTUVWXYZ23456789") for _ in range(6))
 
+def config_value(key, default=None):
+    try:
+        value = st.secrets.get(key, None)
+        if value not in (None, ""):
+            return value
+    except Exception:
+        pass
+    return os.getenv(key, default)
+
 def deliver_otp(destination, code, channel):
     if channel == "Email":
-        host = os.getenv("SMTP_HOST")
-        port = int(os.getenv("SMTP_PORT", "587"))
-        username = os.getenv("SMTP_USERNAME")
-        password = os.getenv("SMTP_PASSWORD")
-        sender = os.getenv("SMTP_FROM", username or "")
+        host = config_value("SMTP_HOST")
+        port = int(config_value("SMTP_PORT", "587"))
+        username = config_value("SMTP_USERNAME")
+        password = config_value("SMTP_PASSWORD")
+        sender = config_value("SMTP_FROM", username or "")
         if not all([host, username, password, sender]):
             return False, "Email OTP is not configured. Add SMTP_HOST, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD and SMTP_FROM in Streamlit secrets."
         msg = EmailMessage()
@@ -462,9 +471,9 @@ def deliver_otp(destination, code, channel):
             server.login(username, password)
             server.send_message(msg)
         return True, "OTP sent to your email address."
-    sid = os.getenv("TWILIO_ACCOUNT_SID")
-    token = os.getenv("TWILIO_AUTH_TOKEN")
-    from_number = os.getenv("TWILIO_PHONE_NUMBER")
+    sid = config_value("TWILIO_ACCOUNT_SID")
+    token = config_value("TWILIO_AUTH_TOKEN")
+    from_number = config_value("TWILIO_PHONE_NUMBER")
     if not all([sid, token, from_number]):
         return False, "SMS OTP is not configured. Add TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_PHONE_NUMBER in Streamlit secrets."
     import base64
