@@ -300,7 +300,7 @@ def get_incubator(s, uid):
 def account_access_page():
     st.markdown("""
     <div class="account-top">
-      <a href="./" class="account-back">← Back to home</a>
+      <a href="./" target="_self" class="account-back">← Back to home</a>
       <div class="site-kicker">STARTUPSETU AI · PRAGYAN AI</div>
       <h1>Welcome to StartupSetu AI</h1>
       <p>Sign in to your workspace or create an account to get started.</p>
@@ -508,7 +508,7 @@ def login_page():
         <a href="#home">HOME</a><a href="#about">ABOUT</a>
         <a href="#programs">PROGRAMS</a><a href="#funding">FUNDING</a>
         <a href="#portfolio">PORTFOLIO</a><a href="#partners">PARTNERS</a>
-        <a href="#pitch">PITCH TO US</a><a href="?auth=login">LOGIN</a>
+        <a href="#pitch">PITCH TO US</a><a href="?auth=login" target="_self">LOGIN</a>
       </nav>
     </div>
     <div id="home"></div>
