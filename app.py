@@ -371,6 +371,17 @@ def login_page():
     .site-footer p{color:#d5dfef!important}
     @media(max-width:1050px){.site-nav{gap:18px;padding:12px 16px}.site-logo{flex-basis:170px;min-width:160px}.site-logo img{width:170px}.site-links{gap:12px}.site-links a{font-size:.82rem}}\n    @media(max-width:850px){.site-nav{align-items:flex-start;flex-direction:column}.site-logo img{width:180px}.site-links{justify-content:flex-start;flex-wrap:wrap;gap:14px}.site-links a{font-size:.9rem}.site-hero{padding:38px 25px;min-height:350px}.site-hero:before{right:-12%;top:55%;width:250px;height:250px}.site-hero:after{right:9%;top:58%;width:125px;height:125px}.site-hero h1{font-size:2.15rem!important}.site-section{padding-top:20px}}
 
+    .home-intro{
+      margin:26px 0 12px;
+      padding:30px 38px;
+      border:1px solid rgba(26,45,83,.08);
+      border-radius:22px;
+      background:linear-gradient(135deg,#ffffff 0%,#f1f6fb 100%);
+      box-shadow:0 12px 32px rgba(18,35,75,.07);
+    }
+    .home-intro-copy{max-width:900px;margin:0 auto;text-align:center}
+    .home-intro h2{font-size:clamp(25px,3vw,34px);line-height:1.2;color:#172554;margin:10px 0 12px;font-weight:800}
+    .home-intro p{font-size:16px;line-height:1.75;color:#526176;margin:0 auto;max-width:780px}
     /* Final desktop navigation alignment: compact logo-to-menu spacing and no trailing blank area. */
     .site-nav{
       justify-content:flex-start!important;
@@ -448,30 +459,13 @@ def login_page():
       <h1>Transforming startup ideas into scalable ventures.</h1>
       <p>Connect with the right incubators, discover funding opportunities, meet mentors and build the support network your startup needs, all in one place.</p>
     </div></section>
-    <div id="about" class="about-page">
-      <nav class="about-subnav">
-        <a href="#about-us">ABOUT US</a>
-        <a href="#leadership-message">LEADERSHIP MESSAGE</a>
-        <a href="#governing-council">GOVERNING COUNCIL</a>
-        <a href="#our-team">TEAM</a>
-        <a href="#our-mentors">MENTORS</a>
-      </nav>
-      <section id="about-us" class="about-content about-us-content">
-        <div class="about-us-hero">
-          <div class="about-us-hero-copy"><span>ABOUT PRAGYAN AI</span><h2>About Us</h2><p>StartupSetu AI brings founders, incubators, mentors and ecosystem partners together to turn promising ideas into growing ventures.</p></div>
-          <div class="about-us-orbit"><div class="about-us-orbit-core">PS</div><i></i><b></b></div>
+      <section class="home-intro">
+        <div class="home-intro-copy">
+          <div class="site-kicker">WELCOME TO STARTUPSETU AI</div>
+          <h2>One platform. Every step of your startup journey.</h2>
+          <p>StartupSetu AI connects founders with incubators, mentors and opportunities. Discover the right support, share your startup journey and track your progress in one place.</p>
         </div>
-        <div class="about-purpose-grid">
-          <article class="about-purpose-card"><span>OUR MISSION</span><h3>Empowering founders</h3><p>To make startup support easier to discover and access by connecting entrepreneurs with relevant incubation programmes, mentors, funding opportunities and partners.</p></article>
-          <article class="about-purpose-card"><span>OUR VISION</span><h3>A connected startup ecosystem</h3><p>To build an inclusive and collaborative ecosystem where startups can find the guidance, resources and connections they need to grow.</p></article>
-        </div>
-        <div class="about-strategy"><div><span>OUR APPROACH</span><h3>Strategic Imperatives</h3><p>Practical support across the startup journey.</p></div><ol><li>Connect startups with relevant incubators and programmes.</li><li>Improve access to mentors, investors and funding opportunities.</li><li>Support onboarding, progress tracking and startup growth.</li><li>Build collaboration among incubators and ecosystem partners.</li></ol></div>
       </section>
-      <section id="leadership-message" class="about-content"><h3>Leadership Message</h3><p>Leadership message and profile details can be added here.</p></section>
-      <section id="governing-council" class="about-content"><h3>Governing Council</h3><p>Governing council and advisor details can be added here.</p></section>
-      <section id="our-team" class="about-content"><h3>Our Team</h3><p>Team profiles and responsibilities can be added here.</p></section>
-      <section id="our-mentors" class="about-content"><h3>Mentors</h3><p>Mentor profiles and areas of expertise can be added here.</p></section>
-    </div>
     """, unsafe_allow_html=True)
 
     with db() as s:
@@ -491,77 +485,8 @@ def login_page():
         with col:
             st.markdown(f'<div class="impact-card"><strong>{value}</strong><span>{label}</span></div>',unsafe_allow_html=True)
 
-    st.markdown('<div id="programs" class="site-section"></div>', unsafe_allow_html=True)
-    st.markdown('<div class="site-kicker">FLAGSHIP PROGRAMS</div>', unsafe_allow_html=True)
-    st.header("Explore the StartupSetu AI journey")
-    program_data = [
-      ("01 · DISCOVER","Incubator Discovery","Find incubators by focus area, location and the support they offer."),
-      ("02 · APPLY","Startup Programs","Explore incubation opportunities and submit your startup application."),
-      ("03 · CONNECT","Mentorship & Investor Connect","Build relationships with mentors, investors and ecosystem partners."),
-      ("04 · GROW","Startup Growth Support","Track funding, traction, milestones and onboarding in one workspace.")
-    ]
-    cols=st.columns(4)
-    for col,(tag,title,desc) in zip(cols,program_data):
-        with col:
-            st.markdown(f'<div class="site-card"><div class="site-kicker">{tag}</div><h3>{title}</h3><p>{desc}</p></div>',unsafe_allow_html=True)
-
-    st.markdown('<div class="site-section"></div>',unsafe_allow_html=True)
-    st.markdown('<div class="site-kicker">OUR OFFERINGS</div>',unsafe_allow_html=True)
-    st.header("Support at every stage")
-    offerings=[
-      ("Mentorship and coaching","Connect with domain experts and experienced mentors."),
-      ("Incubation programs","Discover structured pre-incubation and incubation opportunities."),
-      ("Funding connections","Explore grants, funding schemes and investor connections."),
-      ("Business development","Access partners, collaboration and market connections."),
-      ("Startup onboarding","Manage documents, applications and programme requirements."),
-      ("Progress tracking","Follow funding, revenue, traction and growth milestones.")
-    ]
-    cols=st.columns(3)
-    for i,(title,desc) in enumerate(offerings):
-        with cols[i%3]:
-            st.markdown(f'<div class="site-card"><h3>{title}</h3><p>{desc}</p></div>',unsafe_allow_html=True)
-
-    st.markdown('<div id="funding" class="site-section"></div>', unsafe_allow_html=True)
-    st.markdown('<div class="site-kicker">FUNDING SCHEMES</div>', unsafe_allow_html=True)
-    st.header("Discover funding opportunities")
-    if grants:
-        cols=st.columns(min(3,len(grants)))
-        for i,g in enumerate(grants):
-            with cols[i]:
-                st.markdown(f'<div class="site-card scheme-card"><h3>{g.grant_name}</h3><p>{(g.description or "Funding information and eligibility details will be shared here.")[:220]}</p></div>',unsafe_allow_html=True)
-                if g.application_link: st.link_button("View scheme",g.application_link)
-    else:
-        st.markdown('<div class="empty-state"><span class="empty-state-icon">✦</span><div><strong>Funding opportunities coming soon</strong><p>Verified government grants and funding schemes will appear here as they are added by the platform administrator.</p></div></div>', unsafe_allow_html=True)
-
-    st.markdown('<div id="portfolio" class="site-section"></div>', unsafe_allow_html=True)
-    st.markdown('<div class="site-kicker">STARTUP PORTFOLIO</div>', unsafe_allow_html=True)
-    st.header("Discover the growing startup ecosystem")
-    if portfolio:
-        cols=st.columns(min(3,len(portfolio)))
-        for i,p in enumerate(portfolio):
-            with cols[i%3]:
-                st.markdown(f'<div class="site-card"><h3>{p.company_name}</h3><p>{p.domain or "Startup"} · {p.business_model or "Business model not specified"}</p><p>{(p.about or "Startup profile")[:150]}</p></div>',unsafe_allow_html=True)
-    else:
-        st.markdown('<div class="empty-state"><span class="empty-state-icon">✧</span><div><strong>Your startup ecosystem starts here</strong><p>Startup profiles will appear here as founders join StartupSetu AI.</p></div></div>', unsafe_allow_html=True)
-
-    st.markdown('<div id="partners" class="site-section"></div>', unsafe_allow_html=True)
-    st.markdown('<div class="site-kicker">PARTNERS & ECOSYSTEM</div>', unsafe_allow_html=True)
-    st.header("Built for founders, incubators and partners")
-    c1,c2,c3=st.columns(3)
-    partner_cards=[
-      ("For startups","Build your company profile, submit pitches, apply to incubators and track every application."),
-      ("For incubators","Publish programmes, review startup applications, manage cohorts and coordinate mentors."),
-      ("For ecosystem partners","Collaborate with incubators and connect with startups through a shared platform.")
-    ]
-    for col,(title,desc) in zip((c1,c2,c3),partner_cards):
-        with col: st.markdown(f'<div class="site-card"><h3>{title}</h3><p>{desc}</p></div>',unsafe_allow_html=True)
-
-    st.markdown('<div id="pitch" class="site-section"></div><div id="login"></div>',unsafe_allow_html=True)
-    st.markdown('<div class="site-kicker">PITCH TO US</div>',unsafe_allow_html=True)
-    st.header("Ready to take your startup forward?")
-    st.write("Create your StartupSetu AI account to share your pitch, discover incubators and explore support opportunities.")
-    st.markdown('<div class="site-kicker">GET STARTED</div>',unsafe_allow_html=True)
-    st.header("Login or create your account")
+    st.markdown('<div id="login"></div>', unsafe_allow_html=True)
+    st.header("Access your StartupSetu AI account")
     tab1, tab2 = st.tabs(["Login", "Create account"])
     with tab1:
         with st.form("login"):
