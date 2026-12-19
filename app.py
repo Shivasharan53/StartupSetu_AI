@@ -284,9 +284,17 @@ def get_incubator(s, uid):
 
 def login_page():
     show_login = st.query_params.get("page") == "login"
+    show_about = st.query_params.get("page") == "about"
     if show_login:
         st.title("🔐 StartupSetu AI Login")
         st.caption("Choose your workspace and sign in, or create an account.")
+        if st.button("← Back to Home"):
+            st.query_params.clear()
+            st.rerun()
+    elif show_about:
+        st.title("About Pragyan AI")
+        st.subheader("Technology that connects people, ideas and opportunities.")
+        st.write("Pragyan AI is the brand featured on this portal. StartupSetu AI is its startup and incubator facilitation platform. We help startups present their ideas and connect with incubators through one connected workspace.")
         if st.button("← Back to Home"):
             st.query_params.clear()
             st.rerun()
@@ -324,7 +332,7 @@ def login_page():
         <div class="site-nav">
           <div class="site-brand">✦ PRAGYAN <span>AI</span></div>
           <div class="site-links">
-            <a href="#home">Home</a><a href="#about">About</a><a href="#platform">Platform</a>
+            <a href="#home">Home</a><a href="?page=about">About</a><a href="#platform">Platform</a>
             <a href="#startups">Startups</a><a href="#incubators">Incubators</a><a href="?page=login">Login</a>
           </div>
         </div>
@@ -335,13 +343,6 @@ def login_page():
           present their pitch and connect with incubators, while incubators manage applications
           and support founders.</p>
             </div>
-        <div id="about" class="landing-section">
-          <div class="landing-label">About Pragyan AI</div>
-          <h2>Technology that connects people, ideas and opportunities.</h2>
-          <p>Pragyan AI is the brand featured on this portal. StartupSetu AI is its startup and
-          incubator facilitation platform. This page introduces the platform and guides each
-          visitor to the correct workspace.</p>
-        </div>
         <div id="platform" class="landing-section">
           <div class="landing-label">The platform</div>
           <h2>One platform. Two connected workspaces.</h2>
