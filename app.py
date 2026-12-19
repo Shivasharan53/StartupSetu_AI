@@ -315,12 +315,15 @@ def login_page():
     .stAlert{background:#eef4ff!important;border:1px solid #d5e2f5!important;border-radius:14px!important;box-shadow:0 8px 20px #102a560c!important}
     .stAlert p,.stAlert div{color:#233957!important}
     [data-testid="stAlert"]{background:#eef4ff!important}
-    /* About is a separate navigation view, not part of the home page */
-    .about-page{display:none}
-    .about-page:target,.about-page:has(.about-us-page:target),.about-page:has(.about-content:target){display:block}
-    .about-us-page,.about-content{display:none}
-    .about-us-page:target,.about-content:target{display:block}
-    body:has(.about-page:target) .site-hero,body:has(.about-page:has(.about-us-page:target)) .site-hero,body:has(.about-page:has(.about-content:target)) .site-hero{display:none}
+    /* About opens as a submenu; content appears only after a submenu item is selected */
+    .about-page{display:none;padding:18px 2% 42px}
+    .about-page:target{display:block}
+    .about-subnav{display:flex;align-items:center;justify-content:space-around;gap:10px;flex-wrap:wrap;padding:22px 16px;margin:0 0 26px;background:#fff;border:1px solid #e3eaf3;border-radius:16px;box-shadow:0 10px 26px #102a5612}
+    .about-subnav a{color:#26364b!important;text-decoration:none;font-weight:850;font-size:1rem;padding:13px 18px;border-radius:9px;white-space:nowrap}
+    .about-subnav a:hover{background:#eaf2ff;color:#ef4b16!important}
+    .about-content{display:none;scroll-margin-top:110px;margin:0;padding:26px 10px;background:transparent;border:0;box-shadow:none}
+    .about-content:target{display:block}
+    body:has(#about:target) .site-hero{display:none}
     .about-page{padding:34px 2% 48px;margin:30px 0 36px;background:linear-gradient(145deg,#f8fbff,#edf3fa);border:1px solid #e4ebf5;border-radius:24px;box-shadow:0 18px 38px #102a5612}
     .about-heading{padding:12px 14px 24px}
     .about-heading .site-kicker{color:#087f91}
@@ -380,11 +383,6 @@ def login_page():
       <p>Connect with the right incubators, discover funding opportunities, meet mentors and build the support network your startup needs, all in one place.</p>
     </div></section>
     <div id="about" class="about-page">
-      <div class="about-heading">
-        <div class="site-kicker">ABOUT PRAGYAN AI</div>
-        <h2>Building a connected startup ecosystem</h2>
-        <p>Learn about StartupSetu AI, the people behind the platform, and the mentors and partners who help founders move forward.</p>
-      </div>
       <nav class="about-subnav">
         <a href="#about-us">ABOUT US</a>
         <a href="#leadership-message">LEADERSHIP MESSAGE</a>
@@ -392,7 +390,7 @@ def login_page():
         <a href="#our-team">TEAM</a>
         <a href="#our-mentors">MENTORS</a>
       </nav>
-      <section id="about-us" class="about-us-page">
+      <section id="about-us" class="about-content about-us-content">
         <div class="about-us-hero">
           <div class="about-us-hero-copy"><span>ABOUT PRAGYAN AI</span><h2>About Us</h2><p>StartupSetu AI brings founders, incubators, mentors and ecosystem partners together to turn promising ideas into growing ventures.</p></div>
           <div class="about-us-orbit"><div class="about-us-orbit-core">PS</div><i></i><b></b></div>
@@ -401,15 +399,12 @@ def login_page():
           <article class="about-purpose-card"><span>OUR MISSION</span><h3>Empowering founders</h3><p>To make startup support easier to discover and access by connecting entrepreneurs with relevant incubation programmes, mentors, funding opportunities and partners.</p></article>
           <article class="about-purpose-card"><span>OUR VISION</span><h3>A connected startup ecosystem</h3><p>To build an inclusive and collaborative ecosystem where startups can find the guidance, resources and connections they need to grow.</p></article>
         </div>
-        <div class="about-strategy">
-          <div><span>OUR APPROACH</span><h3>Strategic Imperatives</h3><p>Practical support across the startup journey.</p></div>
-          <ol><li>Connect startups with relevant incubators and programmes.</li><li>Improve access to mentors, investors and funding opportunities.</li><li>Support onboarding, progress tracking and startup growth.</li><li>Build collaboration among incubators and ecosystem partners.</li></ol>
-        </div>
-        <section id="leadership-message" class="about-content"><h3>Leadership Message</h3><p>Leadership message and profile details can be added here.</p></section>
-        <section id="governing-council" class="about-content"><h3>Governing Council</h3><p>Governing council and advisor details can be added here.</p></section>
-        <section id="our-team" class="about-content"><h3>Our Team</h3><p>Team profiles and responsibilities can be added here.</p></section>
-        <section id="our-mentors" class="about-content"><h3>Mentors</h3><p>Mentor profiles and areas of expertise can be added here.</p></section>
+        <div class="about-strategy"><div><span>OUR APPROACH</span><h3>Strategic Imperatives</h3><p>Practical support across the startup journey.</p></div><ol><li>Connect startups with relevant incubators and programmes.</li><li>Improve access to mentors, investors and funding opportunities.</li><li>Support onboarding, progress tracking and startup growth.</li><li>Build collaboration among incubators and ecosystem partners.</li></ol></div>
       </section>
+      <section id="leadership-message" class="about-content"><h3>Leadership Message</h3><p>Leadership message and profile details can be added here.</p></section>
+      <section id="governing-council" class="about-content"><h3>Governing Council</h3><p>Governing council and advisor details can be added here.</p></section>
+      <section id="our-team" class="about-content"><h3>Our Team</h3><p>Team profiles and responsibilities can be added here.</p></section>
+      <section id="our-mentors" class="about-content"><h3>Mentors</h3><p>Mentor profiles and areas of expertise can be added here.</p></section>
     </div>
     """, unsafe_allow_html=True)
 
