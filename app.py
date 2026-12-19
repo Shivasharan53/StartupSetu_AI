@@ -420,6 +420,13 @@ def login_page():
     .about-content:target{display:block}
     body:has(#about:target) .site-hero{display:none}
     .about-page{padding:34px 2% 48px;margin:30px 0 36px;background:linear-gradient(145deg,#f8fbff,#edf3fa);border:1px solid #e4ebf5;border-radius:24px;box-shadow:0 18px 38px #102a5612}
+    .about-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:330px;overflow:hidden;margin:0 0 28px;padding:56px 6%;border-radius:20px;background:linear-gradient(90deg,rgba(7,20,43,.82),rgba(7,20,43,.42),rgba(7,20,43,.12)),url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85") center 42%/cover no-repeat;box-shadow:0 18px 38px #102a5628}
+    .about-hero-copy{position:relative;z-index:1;max-width:700px;color:#fff}
+    .about-hero-kicker{font-size:.82rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#79e4e4;margin:0 0 14px}
+    .about-hero h1{font-size:clamp(2.8rem,5vw,4.6rem)!important;line-height:1.05!important;font-weight:850!important;color:#fff!important;margin:0 0 14px;text-shadow:0 3px 18px #0007}
+    .about-hero p{font-size:1.08rem;line-height:1.7;color:#f2f7ff!important;max-width:650px;margin:0}
+    @media(max-width:700px){.about-hero{min-height:260px;padding:38px 7%;background-position:center}.about-hero h1{font-size:2.5rem!important}.about-hero p{font-size:.98rem}}
+
     .about-heading{padding:12px 14px 24px}
     .about-heading .site-kicker{color:#087f91}
     .about-heading h2{font-size:2rem!important;color:#172e50;margin:8px 0}
@@ -669,11 +676,12 @@ def login_page():
       </nav>
     </div>
     <section id="about" class="about-page">
-      <div class="about-heading">
-        <div class="site-kicker about-main-kicker">ABOUT STARTUPSETU AI</div>
-        <h2>Building connections that help startups grow.</h2>
-        <p>Explore our platform, purpose, people and official online presence.</p>
-        
+      <div class="about-hero">
+        <div class="about-hero-copy">
+          <div class="about-hero-kicker">STARTUPSETU AI · PRAGYAN AI</div>
+          <h1>About Us</h1>
+          <p>Building connections that help startups grow through incubation, mentorship, funding and a stronger innovation ecosystem.</p>
+        </div>
       </div>
       <nav class="about-subnav" aria-label="About navigation">
         <a href="#about-company">Company Profile</a>
