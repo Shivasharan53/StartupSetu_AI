@@ -335,25 +335,32 @@ def get_incubator(s, uid):
 def role_selection_page():
     st.markdown("""
     <style>
-    .workspace-wrap{width:100%;max-width:900px;margin:2.2rem auto 3rem}
+    .workspace-wrap{width:100%;max-width:1080px;margin:2.2rem auto 3rem;perspective:1200px}
     .workspace-hero{box-sizing:border-box;width:100%;padding:30px 34px;border-radius:24px;color:#fff;
       background:linear-gradient(125deg,#102a56 0%,#1559a5 58%,#0b8790 100%);
       box-shadow:0 12px 0 #0b2447,0 22px 34px rgba(12,39,78,.20);
-      border:1px solid rgba(255,255,255,.35);margin-bottom:34px}
+      border:1px solid rgba(255,255,255,.35);margin-bottom:30px}
     .workspace-hero .eyebrow{font-size:.72rem;letter-spacing:.16em;font-weight:800;color:#b9f5f0}
     .workspace-hero h1{color:#fff!important;font-size:2.2rem!important;margin:12px 0 8px}
     .workspace-hero p{color:#e6f1ff!important;margin:0}
-    .workspace-card{box-sizing:border-box;width:100%;max-width:900px;min-height:158px;
-      padding:25px 28px;border-radius:20px;background:linear-gradient(145deg,#fff,#edf4ff);
-      border:1px solid #c9d9ee;box-shadow:0 7px 0 #c5d5e8,0 15px 25px rgba(22,53,91,.12);
-      margin:0 auto 22px}
-    .workspace-card.startup{border-left:8px solid #2475dc}
-    .workspace-card.incubator{border-left:8px solid #0c9b91;background:linear-gradient(145deg,#fff,#e9faf7)}
+    .workspace-card{box-sizing:border-box;width:100%;max-width:none;min-height:176px;
+      padding:28px 32px;border-radius:22px;background:linear-gradient(135deg,#ffffff 0%,#eaf2ff 100%);
+      border:1px solid #c9d9ee;border-left:9px solid #2475dc;
+      box-shadow:0 9px 0 #b9cce5,0 20px 34px rgba(22,53,91,.16);
+      margin:0 auto 22px;transform-style:preserve-3d;
+      animation:workspaceFloat 4.8s ease-in-out infinite;
+      transition:transform .35s ease,box-shadow .35s ease}
+    .workspace-card.startup{border-left-color:#2475dc;background:linear-gradient(135deg,#ffffff 0%,#e8f1ff 100%);animation-delay:0s}
+    .workspace-card.incubator{border-left-color:#0c9b91;background:linear-gradient(135deg,#ffffff 0%,#e4faf5 100%);animation-delay:1.2s}
+    .workspace-card:hover{transform:translateY(-10px) rotateX(3deg) rotateY(-1deg) scale(1.012);
+      box-shadow:0 15px 0 #b9cce5,0 30px 42px rgba(22,53,91,.22)}
     .workspace-card .step{font-size:.72rem;letter-spacing:.13em;font-weight:800;color:#58708f}
     .workspace-card h2{font-size:1.5rem!important;margin:8px 0;color:#142b4c!important}
     .workspace-card p{margin:0;color:#52647d!important;line-height:1.6}
-    .workspace-icon{font-size:2rem;float:right}
-    @media(max-width:650px){.workspace-wrap{margin:1rem auto}.workspace-hero{padding:23px}.workspace-hero h1{font-size:1.7rem!important}.workspace-card{padding:21px;min-height:145px}}
+    .workspace-icon{font-size:2.2rem;float:right;filter:drop-shadow(0 5px 5px #102a5630)}
+    @keyframes workspaceFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+    @media(prefers-reduced-motion:reduce){.workspace-card{animation:none;transition:none}}
+    @media(max-width:650px){.workspace-wrap{margin:1rem auto}.workspace-hero{padding:23px}.workspace-hero h1{font-size:1.7rem!important}.workspace-card{padding:21px;min-height:155px}}
     </style>
     <div class="workspace-wrap">
       <section class="workspace-hero">
