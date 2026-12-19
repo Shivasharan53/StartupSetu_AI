@@ -91,6 +91,14 @@ hr{border-color:var(--line)}
 [data-testid="stMain"] .hero .eyebrow{color:#ffffff!important}
 [data-testid="stMain"] .hero .eyebrow{opacity:.92}
 [data-testid="stMain"] .hero p{line-height:1.6}
+.account-top{max-width:760px;margin:4.5rem auto 1.5rem;padding:30px 34px;background:linear-gradient(120deg,#102a56,#174b83);border-radius:20px;color:#fff;box-shadow:0 18px 42px #102a5625}
+.account-top h1{color:#fff!important;font-size:2rem!important;margin:12px 0 8px}
+.account-top p{color:#e5efff!important;font-size:1rem}
+.account-top .site-kicker{color:#8ce4dc!important}
+.account-back{display:inline-block;color:#fff!important;text-decoration:none;font-weight:700;margin-bottom:24px}
+.account-back:hover{color:#ffb078!important}
+[data-testid="stMain"] [data-testid="stTabs"]{max-width:760px;margin:0 auto}
+[data-testid="stMain"] [data-testid="stTabs"] [data-testid="stForm"]{max-width:760px;margin:0 auto}
 .login-card{color:#172b4d!important}
 .login-card h1,.login-card h2,.login-card h3{color:#142b4c!important}
 [data-testid="stMain"] [data-testid="stTabs"] button{color:#24466f!important;font-weight:700!important}
@@ -289,7 +297,57 @@ def get_startup(s, uid):
 def get_incubator(s, uid):
     return s.query(Incubator).filter_by(user_id=uid).first()
 
+def account_access_page():
+    st.markdown("""
+    <div class="account-top">
+      <a href="./" class="account-back">← Back to home</a>
+      <div class="site-kicker">STARTUPSETU AI · PRAGYAN AI</div>
+      <h1>Welcome to StartupSetu AI</h1>
+      <p>Sign in to your workspace or create an account to get started.</p>
+    </div>
+    """, unsafe_allow_html=True)
+    tab1, tab2 = st.tabs(["Login", "Create account"])
+    with tab1:
+        with st.form("login"):
+            email = st.text_input("Email")
+            password = st.text_input("Password", type="password")
+            go = st.form_submit_button("Login", use_container_width=True)
+        if go:
+            with db() as s:
+                u = s.query(User).filter_by(email=email.strip().lower()).first()
+                if u and verify_password(password, u.password_hash):
+                    st.session_state.user = {"id":u.user_id,"name":u.full_name,"email":u.email,"role":u.user_role}
+                    st.query_params.clear()
+                    st.rerun()
+                st.error("Incorrect email or password.")
+    with tab2:
+        with st.form("register"):
+            name = st.text_input("Full name")
+            new_email = st.text_input("Email address")
+            role = st.selectbox("Account type", ["Startup", "Incubator"])
+            p1 = st.text_input("Password", type="password")
+            p2 = st.text_input("Confirm password", type="password")
+            create = st.form_submit_button("Create account", use_container_width=True)
+        if create:
+            if not name.strip() or not new_email.strip() or len(p1) < 8:
+                st.error("Enter your name and email. Password must be at least 8 characters.")
+            elif p1 != p2:
+                st.error("Passwords do not match.")
+            else:
+                with db() as s:
+                    if s.query(User).filter_by(email=new_email.strip().lower()).first():
+                        st.error("This email is already registered.")
+                    else:
+                        u = User(full_name=name.strip(), email=new_email.strip().lower(),
+                                 password_hash=hash_password(p1), user_role=role.lower())
+                        s.add(u)
+                        s.commit()
+                        st.success("Account created. Please log in.")
+
 def login_page():
+    if st.query_params.get("auth") == "login":
+        account_access_page()
+        return
     # Public landing page inspired by DERBI Foundation's section flow, with original StartupSetu AI content.
     st.markdown("""
     <style>
@@ -450,7 +508,7 @@ def login_page():
         <a href="#home">HOME</a><a href="#about">ABOUT</a>
         <a href="#programs">PROGRAMS</a><a href="#funding">FUNDING</a>
         <a href="#portfolio">PORTFOLIO</a><a href="#partners">PARTNERS</a>
-        <a href="#pitch">PITCH TO US</a><a href="#login">LOGIN</a>
+        <a href="#pitch">PITCH TO US</a><a href="?auth=login">LOGIN</a>
       </nav>
     </div>
     <div id="home"></div>
@@ -485,46 +543,8 @@ def login_page():
         with col:
             st.markdown(f'<div class="impact-card"><strong>{value}</strong><span>{label}</span></div>',unsafe_allow_html=True)
 
-    st.markdown('<div id="login"></div>', unsafe_allow_html=True)
-    st.header("Access your StartupSetu AI account")
-    tab1, tab2 = st.tabs(["Login", "Create account"])
-    with tab1:
-        with st.form("login"):
-            email = st.text_input("Email")
-            password = st.text_input("Password", type="password")
-            go = st.form_submit_button("Login", use_container_width=True)
-        if go:
-            with db() as s:
-                u = s.query(User).filter_by(email=email.strip().lower()).first()
-                if u and verify_password(password, u.password_hash):
-                    st.session_state.user = {"id":u.user_id,"name":u.full_name,"email":u.email,"role":u.user_role}
-                    st.rerun()
-                st.error("Incorrect email or password.")
-    with tab2:
-        with st.form("register"):
-            name = st.text_input("Full name")
-            new_email = st.text_input("Email address")
-            role = st.selectbox("Account type", ["Startup", "Incubator"])
-            p1 = st.text_input("Password", type="password")
-            p2 = st.text_input("Confirm password", type="password")
-            create = st.form_submit_button("Register", use_container_width=True)
-        if create:
-            if not name.strip() or not new_email.strip() or len(p1) < 8:
-                st.error("Enter your name and email. Password must be at least 8 characters.")
-            elif p1 != p2:
-                st.error("Passwords do not match.")
-            else:
-                with db() as s:
-                    if s.query(User).filter_by(email=new_email.strip().lower()).first():
-                        st.error("This email is already registered.")
-                    else:
-                        u = User(full_name=name.strip(), email=new_email.strip().lower(),
-                                 password_hash=hash_password(p1), user_role=role.lower())
-                        s.add(u)
-                        s.commit()
-                        st.success("Account created. Please log in.")
 
-    st.markdown('<div class="site-footer"><strong>StartupSetu AI · Powered by Pragyan AI</strong><p>One connected platform for startup discovery, incubation and growth.</p><p>Use the navigation above to explore each section or sign in to your workspace.</p></div>',unsafe_allow_html=True)
+    st.markdown('<div class="site-footer"><strong>StartupSetu AI · Powered by Pragyan AI</strong><p>One connected platform for startup discovery, incubation and growth.</p><p>Explore the platform using the navigation above.</p></div>',unsafe_allow_html=True)
 
 def startup_dashboard(s, u):
     profile = get_startup(s, u["id"])
