@@ -39,8 +39,16 @@ p,.stCaption{color:var(--muted)}
 [data-testid="stMetricValue"]{color:#16345f;font-family:'Manrope',sans-serif;font-weight:800}
 [data-testid="stMetricDelta"]{font-size:.8rem}
 [data-testid="stVerticalBlockBorderWrapper"]{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
-.stButton>button,.stFormSubmitButton>button{border-radius:9px;border:0;background:#2463eb;color:white;font-weight:700;padding:.55rem 1rem}
-.stButton>button:hover,.stFormSubmitButton>button:hover{background:#164cbe;color:white;border:0}
+.stButton>button,.stFormSubmitButton>button{border-radius:9px!important;border:1px solid #1d56c7!important;background:#2463eb!important;color:#fff!important;font-weight:800!important;padding:.55rem 1rem}
+.stButton>button *, .stFormSubmitButton>button *{color:#fff!important;opacity:1!important}
+.stButton>button:hover,.stFormSubmitButton>button:hover{background:#164cbe!important;color:#fff!important;border:1px solid #164cbe!important}
+.stButton>button:focus,.stFormSubmitButton>button:focus{color:#fff!important;box-shadow:0 0 0 .2rem #2463eb35!important}
+/* Workspace selection: keep both action labels clearly readable on every theme. */
+[data-testid="stMain"] [data-testid="stButton"] button,
+[data-testid="stMain"] [data-testid="stButton"] button p,
+[data-testid="stMain"] [data-testid="stButton"] button span{color:#fff!important;opacity:1!important}
+[data-testid="stMain"] [data-testid="stButton"] button{background:linear-gradient(110deg,#1768d8,#174b91)!important;border:1px solid #347ce0!important;min-height:44px!important}
+[data-testid="stMain"] [data-testid="stButton"] button:hover{background:linear-gradient(110deg,#0f55b8,#123b70)!important}
 .stTextInput input,.stTextArea textarea,.stSelectbox [data-baseweb="select"],.stNumberInput input{border-radius:9px}
 [data-testid="stDataFrame"]{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 hr{border-color:var(--line)}
