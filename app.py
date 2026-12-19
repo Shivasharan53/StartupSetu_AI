@@ -295,7 +295,7 @@ def login_page():
         st.session_state.public_view = "Home"
 
     # First-step landing header: Pragyan AI brand mark on the left, navigation on the right.
-    brand_col, nav_col = st.columns([1.25, 4], vertical_alignment="center")
+    brand_col, nav_col = st.columns([1.25, 4])
     with brand_col:
         st.markdown(
             '<div class="public-brand"><span class="public-brand-icon">P</span>'
