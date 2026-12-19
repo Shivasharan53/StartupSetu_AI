@@ -314,7 +314,7 @@ def login_page():
         st.header("For Incubators")
         st.write("Publish programs, review startup applications, connect mentors and investors, and manage startup resources.")
     elif view == "Login":
-    tab1, tab2 = st.tabs(["Login", "Create account"])
+        tab1, tab2 = st.tabs(["Login", "Create account"])
         with tab1:
             with st.form("login"):
                 email = st.text_input("Email")
