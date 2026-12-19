@@ -85,6 +85,17 @@ hr{border-color:var(--line)}
 [data-testid="stSidebar"] .stButton>button{background:#2463eb!important;color:#fff!important;border:1px solid #5b8cff!important}
 [data-testid="stSidebar"] .stButton>button:hover{background:#3978f6!important}
 .hero{box-shadow:0 12px 30px #102a561c}
+/* Keep hero text white: the general page-heading rule must not override it. */
+[data-testid="stMain"] .hero h2,
+[data-testid="stMain"] .hero p,
+[data-testid="stMain"] .hero .eyebrow{color:#ffffff!important}
+[data-testid="stMain"] .hero .eyebrow{opacity:.92}
+[data-testid="stMain"] .hero p{line-height:1.6}
+.login-card{color:#172b4d!important}
+.login-card h1,.login-card h2,.login-card h3{color:#142b4c!important}
+[data-testid="stMain"] [data-testid="stTabs"] button{color:#24466f!important;font-weight:700!important}
+[data-testid="stMain"] [data-testid="stTabs"] button[aria-selected="true"]{color:#1d5ed8!important;border-bottom-color:#2463eb!important}
+
 .section-kicker{color:#526985!important}
 .status{background:#e6f0ff!important;color:#174b91!important}
 .login-card{background:#fff;border:1px solid #e1e8f2;border-radius:20px;padding:24px;box-shadow:0 16px 40px #18345b12}
