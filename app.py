@@ -103,8 +103,10 @@ hr{border-color:var(--line)}
 .account-top h1{color:#fff!important;font-size:2rem!important;margin:12px 0 8px}
 .account-top p{color:#e5efff!important;font-size:1rem}
 .account-top .site-kicker{color:#8ce4dc!important}
-.account-back{display:inline-block;color:#fff!important;text-decoration:none;font-weight:700;margin-bottom:24px}
-.account-back:hover{color:#ffb078!important}
+.account-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;margin-bottom:24px}
+.account-back{display:inline-flex;align-items:center;color:#fff!important;text-decoration:none!important;font-weight:800;margin:0;padding:9px 13px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff12;transition:background .2s,transform .2s}
+.account-back:hover{color:#fff!important;background:#ffffff25;transform:translateY(-2px)}
+@media(max-width:520px){.account-nav{gap:8px}.account-back{font-size:.82rem;padding:8px 9px}}
 [data-testid="stMain"] [data-testid="stTabs"]{max-width:760px;margin:0 auto}
 [data-testid="stMain"] [data-testid="stTabs"] [data-testid="stForm"]{max-width:760px;margin:0 auto}
 .login-card{color:#172b4d!important}
@@ -425,8 +427,10 @@ def account_access_page(account_role):
     role_title = account_role.title()
     st.markdown(f"""
     <div class="account-top">
-      <a href="/" target="_self" class="account-back">⌂ Back to Home</a>
-      <a href="?auth=start" target="_self" class="account-back">← Back to workspace selection</a>
+      <nav class="account-nav" aria-label="Account navigation">
+        <a href="?auth=start" target="_self" class="account-back">← Back to Workspace</a>
+        <a href="/" target="_self" class="account-back">⌂ Back to Home</a>
+      </nav>
       <div class="site-kicker">STARTUPSETU AI · PRAGYAN AI</div>
       <h1>{role_title} Workspace</h1>
       <p>Log in to your {account_role} account or create a new one to get started.</p>
