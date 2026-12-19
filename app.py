@@ -2,6 +2,8 @@ import os
 from datetime import datetime, date
 from decimal import Decimal
 import bcrypt
+import pandas as pd
+import plotly.express as px
 import streamlit as st
 from dotenv import load_dotenv
 from sqlalchemy import (
@@ -11,7 +13,46 @@ from sqlalchemy import (
 from sqlalchemy.orm import declarative_base, relationship, sessionmaker
 
 load_dotenv(override=True)
-st.set_page_config(page_title="StartupSetu AI", page_icon="🚀", layout="wide")
+st.set_page_config(page_title="StartupSetu AI", page_icon="🚀", layout="wide",
+                   initial_sidebar_state="expanded")
+
+# Visual identity: inspired by polished public innovation portals, not a copy.
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--navy:#102a56;--blue:#2463eb;--cyan:#4ca6d9;--ink:#192b45;--muted:#718096;--line:#e6ecf4;--canvas:#f4f7fb}
+html,body,[class*="css"]{font-family:'DM Sans',sans-serif;color:var(--ink)}
+.stApp{background:var(--canvas)}
+.block-container{max-width:1500px;padding:1.5rem 2.2rem 3rem}
+[data-testid="stSidebar"]{background:linear-gradient(180deg,#102a56 0%,#173d72 100%);border-right:0}
+[data-testid="stSidebar"] *{color:#eef5ff}
+[data-testid="stSidebar"] [data-testid="stRadio"] label{padding:.42rem .65rem;border-radius:9px}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover{background:#ffffff18}
+[data-testid="stSidebar"] hr{border-color:#ffffff24}
+h1,h2,h3{font-family:'Manrope',sans-serif;letter-spacing:-.035em;color:#142b4c}
+h1{font-size:2rem!important;font-weight:800!important}
+h2{font-size:1.25rem!important;font-weight:750!important}
+h3{font-size:1.02rem!important;font-weight:700!important}
+p,.stCaption{color:var(--muted)}
+[data-testid="stMetric"]{background:#fff;border:1px solid var(--line);padding:18px 18px 14px;border-radius:15px;box-shadow:0 5px 18px #17345d08}
+[data-testid="stMetricLabel"]{color:#718096;font-weight:600}
+[data-testid="stMetricValue"]{color:#16345f;font-family:'Manrope',sans-serif;font-weight:800}
+[data-testid="stMetricDelta"]{font-size:.8rem}
+[data-testid="stVerticalBlockBorderWrapper"]{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+.stButton>button,.stFormSubmitButton>button{border-radius:9px;border:0;background:#2463eb;color:white;font-weight:700;padding:.55rem 1rem}
+.stButton>button:hover,.stFormSubmitButton>button:hover{background:#164cbe;color:white;border:0}
+.stTextInput input,.stTextArea textarea,.stSelectbox [data-baseweb="select"],.stNumberInput input{border-radius:9px}
+[data-testid="stDataFrame"]{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+hr{border-color:var(--line)}
+.hero{background:linear-gradient(112deg,#102a56 0%,#1b4f91 66%,#277bb2 100%);padding:27px 30px;border-radius:18px;color:white;margin-bottom:18px}
+.hero h2{color:white!important;font-size:1.55rem!important;margin:0 0 6px}
+.hero p{color:#e0edff!important;margin:0;font-size:.96rem}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#bcd8ff;margin-bottom:9px}
+.section-kicker{color:#718096;text-transform:uppercase;letter-spacing:.11em;font-size:.7rem;font-weight:800;margin-bottom:5px}
+.status{display:inline-block;padding:4px 9px;border-radius:20px;background:#e9f2ff;color:#2459ae;font-size:.72rem;font-weight:700}
+</style>
+""", unsafe_allow_html=True)
+
 DB_URL = os.getenv("DATABASE_URL")
 if not DB_URL:
     st.error("DATABASE_URL is missing. Add it to your .env file.")
@@ -160,7 +201,6 @@ class FundingTraction(Base):
     growth_notes = Column(Text); updated_at = Column(DateTime, default=datetime.utcnow)
 
 Base.metadata.create_all(engine)
-# Add the account link to an older incubators table created before authentication.
 from sqlalchemy import text
 with engine.begin() as conn:
     conn.execute(text(
@@ -190,53 +230,112 @@ def get_incubator(s, uid):
     return s.query(Incubator).filter_by(user_id=uid).first()
 
 def login_page():
-    st.title("🚀 StartupSetu AI")
-    st.caption("AI-Enabled Startup & Incubator Facilitation Platform")
-    tab1, tab2 = st.tabs(["Login", "Create account"])
-    with tab1:
-        with st.form("login"):
-            email = st.text_input("Email")
-            password = st.text_input("Password", type="password")
-            go = st.form_submit_button("Login", use_container_width=True)
-        if go:
-            with db() as s:
-                u = s.query(User).filter_by(email=email.strip().lower()).first()
-                if u and verify_password(password, u.password_hash):
-                    st.session_state.user = {"id":u.user_id,"name":u.full_name,"email":u.email,"role":u.user_role}
-                    st.rerun()
-                st.error("Incorrect email or password.")
-    with tab2:
-        with st.form("register"):
-            name = st.text_input("Full name")
-            new_email = st.text_input("Email address")
-            role = st.selectbox("Account type", ["Startup", "Incubator"])
-            p1 = st.text_input("Password", type="password")
-            p2 = st.text_input("Confirm password", type="password")
-            create = st.form_submit_button("Register", use_container_width=True)
-        if create:
-            if not name.strip() or not new_email.strip() or len(p1) < 8:
-                st.error("Enter your name and email. Password must be at least 8 characters.")
-            elif p1 != p2:
-                st.error("Passwords do not match.")
-            else:
-                with db() as s:
-                    if s.query(User).filter_by(email=new_email.strip().lower()).first():
-                        st.error("This email is already registered.")
+    st.markdown('<div class="hero"><div class="eyebrow">STATE STARTUP ECOSYSTEM</div><h2>Build what comes next.</h2><p>One connected space for founders, incubators and innovation partners.</p></div>', unsafe_allow_html=True)
+    left, right = st.columns([1.15, .85], gap="large")
+    with left:
+        st.markdown("### Your startup journey, connected")
+        st.write("Discover incubators, apply to programs, share your pitch and track your progress from one workspace.")
+        st.markdown("**Explore · Apply · Grow · Connect**")
+    with right:
+        with st.container(border=True):
+            st.subheader("Welcome to StartupSetu AI")
+            tab1, tab2 = st.tabs(["Sign in", "Create account"])
+            with tab1:
+                with st.form("login"):
+                    email = st.text_input("Email")
+                    password = st.text_input("Password", type="password")
+                    go = st.form_submit_button("Sign in", use_container_width=True)
+                if go:
+                    with db() as s:
+                        u = s.query(User).filter_by(email=email.strip().lower()).first()
+                        if u and verify_password(password, u.password_hash):
+                            st.session_state.user = {"id":u.user_id,"name":u.full_name,"email":u.email,"role":u.user_role}
+                            st.rerun()
+                        st.error("Incorrect email or password.")
+            with tab2:
+                with st.form("register"):
+                    name = st.text_input("Full name")
+                    new_email = st.text_input("Email address")
+                    role = st.selectbox("Account type", ["Startup", "Incubator"])
+                    p1 = st.text_input("Password", type="password")
+                    p2 = st.text_input("Confirm password", type="password")
+                    create = st.form_submit_button("Create account", use_container_width=True)
+                if create:
+                    if not name.strip() or not new_email.strip() or len(p1) < 8:
+                        st.error("Enter your name and email. Password must be at least 8 characters.")
+                    elif p1 != p2:
+                        st.error("Passwords do not match.")
                     else:
-                        u = User(full_name=name.strip(), email=new_email.strip().lower(),
-                                 password_hash=hash_password(p1), user_role=role.lower())
-                        s.add(u); s.commit()
-                        st.success("Account created. Please log in.")
+                        with db() as s:
+                            if s.query(User).filter_by(email=new_email.strip().lower()).first():
+                                st.error("This email is already registered.")
+                            else:
+                                u = User(full_name=name.strip(), email=new_email.strip().lower(),
+                                         password_hash=hash_password(p1), user_role=role.lower())
+                                s.add(u); s.commit()
+                                st.success("Account created. Please sign in.")
+
+def page_header(title, subtitle):
+    st.markdown(f'<div class="section-kicker">STARTUPSETU AI / WORKSPACE</div>', unsafe_allow_html=True)
+    st.title(title)
+    st.caption(subtitle)
 
 def startup_dashboard(s, u):
     profile = get_startup(s, u["id"])
-    st.title("Startup Dashboard")
-    st.write(f"Welcome, **{u['name']}**")
-    c1,c2,c3 = st.columns(3)
-    c1.metric("Profile", "Complete" if profile else "Not created")
-    c2.metric("Incubator applications", s.query(Application).filter_by(startup_id=profile.startup_id).count() if profile else 0)
-    c3.metric("Available grants", s.query(Grant).filter_by(grant_status="Active").count())
-    st.info("Complete your company profile, pitch and incubation applications from the pages in the sidebar.")
+    applications = s.query(Application).filter_by(startup_id=profile.startup_id).all() if profile else []
+    docs = s.query(OnboardingDocument).filter_by(startup_id=profile.startup_id).all() if profile else []
+    active_grants = s.query(Grant).filter_by(grant_status="Active").count()
+    page_header("Founder dashboard", "A clear view of your startup profile, incubation applications and next steps.")
+    company = profile.company_name if profile else "Your startup"
+    st.markdown(f'<div class="hero"><div class="eyebrow">FOUNDER WORKSPACE</div><h2>Welcome back, {u["name"].split()[0]}.</h2><p>{company} · Keep your company information current and move your next opportunity forward.</p></div>', unsafe_allow_html=True)
+    c1,c2,c3,c4=st.columns(4)
+    c1.metric("Profile status","Ready" if profile else "Start here")
+    c2.metric("Applications",len(applications))
+    c3.metric("Shortlisted",sum(1 for a in applications if (a.application_status or "").lower()=="selected"))
+    c4.metric("Active grant listings",active_grants)
+    st.markdown("## Your progress")
+    left,right=st.columns([1.2,.8],gap="large")
+    with left:
+        with st.container(border=True):
+            st.subheader("Startup readiness checklist")
+            checks=[("Company profile",bool(profile)),("Short pitch",bool(profile and s.query(ShortPitch).filter_by(startup_id=profile.startup_id).first())),("Detailed pitch",bool(profile and s.query(DetailedPitch).filter_by(startup_id=profile.startup_id).first())),("Supporting documents",bool(docs))]
+            done=sum(1 for _,v in checks if v)
+            st.progress(done/len(checks),text=f"{done} of {len(checks)} key sections completed")
+            for label,ok in checks:
+                st.write(("✅ " if ok else "○  ")+label)
+    with right:
+        with st.container(border=True):
+            st.subheader("Application overview")
+            if applications:
+                counts={}
+                for a in applications: counts[a.application_status or "Pending"]=counts.get(a.application_status or "Pending",0)+1
+                df=pd.DataFrame({"Status":list(counts.keys()),"Applications":list(counts.values())})
+                st.plotly_chart(px.pie(df,names="Status",values="Applications",hole=.68),use_container_width=True,config={"displayModeBar":False})
+            else:
+                st.info("Your applications will appear here after you apply to an incubator.")
+    st.markdown("## Recent application activity")
+    if applications:
+        inc_map={i.incubator_id:i.incubator_name for i in s.query(Incubator).all()}
+        st.dataframe([{"Incubator":inc_map.get(a.incubator_id,"Incubator"),"Submitted":a.application_date.strftime("%d %b %Y") if a.application_date else "—","Status":a.application_status or "Pending","Remarks":a.remarks or "No remarks"} for a in sorted(applications,key=lambda x:x.application_date or datetime.min,reverse=True)],use_container_width=True,hide_index=True)
+    else:
+        st.info("No applications yet. Visit Incubator Discovery to explore available programs.")
+    st.markdown("## Continue your journey")
+    a,b,c=st.columns(3)
+    with a:
+        with st.container(border=True):
+            st.markdown("### 🏢 Company profile")
+            st.caption("Add your company story, team and business model.")
+            st.button("Open profile",key="dash_profile",on_click=lambda:st.session_state.update({"startup_nav":"Company Details"}))
+    with b:
+        with st.container(border=True):
+            st.markdown("### 🎯 Incubator discovery")
+            st.caption("Find an incubator aligned with your focus domain.")
+            st.button("Explore incubators",key="dash_incubators",on_click=lambda:st.session_state.update({"startup_nav":"Incubator Directory"}))
+    with c:
+        with st.container(border=True):
+            st.markdown("### 📄 Documents")
+            st.caption(f"{len(docs)} documents currently uploaded.")
+            st.button("Manage documents",key="dash_docs",on_click=lambda:st.session_state.update({"startup_nav":"Onboarding Documents"}))
 
 def startup_profile_page(s, u):
     st.title("Company Details")
@@ -304,7 +403,7 @@ def pitch_page(s,u):
             s.commit(); st.success("Detailed pitch saved.")
 
 def incubator_directory(s,u):
-    st.title("Incubator Directory")
+    page_header("Incubator discovery","Explore registered incubators and find the right ecosystem for your startup.")
     p=get_startup(s,u["id"])
     for inc in s.query(Incubator).all():
         with st.container(border=True):
@@ -507,21 +606,96 @@ def incubator_funding_page(s,inc):
     rows=s.query(FundingTraction).filter_by(incubator_id=inc.incubator_id).all()
     if rows: st.dataframe([{"Startup ID":x.startup_id,"Funding":x.funding_amount,"Revenue":x.revenue,"Growth":x.growth_notes} for x in rows],use_container_width=True)
 
+def incubator_dashboard(s, u, inc):
+    page_header("Incubator overview","Manage your startup pipeline, programmes and ecosystem relationships.")
+    if not inc:
+        st.markdown('<div class="hero"><div class="eyebrow">INCUBATOR WORKSPACE</div><h2>Your ecosystem starts here.</h2><p>Create your incubator profile to manage programmes, applications and startup support.</p></div>',unsafe_allow_html=True)
+        st.info("Complete your incubator profile to activate the workspace.")
+        return
+    applications=s.query(Application).filter_by(incubator_id=inc.incubator_id).all()
+    programs=s.query(IncubatorProgram).filter_by(incubator_id=inc.incubator_id).all()
+    mentors=s.query(Mentor).filter_by(incubator_id=inc.incubator_id).all()
+    docs=s.query(OnboardingDocument).filter_by(incubator_id=inc.incubator_id).all()
+    startups=s.query(StartupProfile).all()
+    st.markdown(f'<div class="hero"><div class="eyebrow">INCUBATOR WORKSPACE</div><h2>Welcome, {inc.incubator_name}.</h2><p>Track the pipeline, support founders and keep every programme moving.</p></div>',unsafe_allow_html=True)
+    c1,c2,c3,c4=st.columns(4)
+    c1.metric("Applications",len(applications))
+    c2.metric("Programmes",len(programs))
+    c3.metric("Mentors",len(mentors))
+    c4.metric("Documents",len(docs))
+    left,right=st.columns([1.15,.85],gap="large")
+    with left:
+        with st.container(border=True):
+            st.subheader("Application pipeline")
+            if applications:
+                counts={}
+                for a in applications: counts[a.application_status or "Pending"]=counts.get(a.application_status or "Pending",0)+1
+                df=pd.DataFrame({"Stage":list(counts.keys()),"Startups":list(counts.values())})
+                st.plotly_chart(px.bar(df,x="Stage",y="Startups",color="Stage",text="Startups"),use_container_width=True,config={"displayModeBar":False})
+            else: st.info("New applications will appear here when startups apply to your programmes.")
+    with right:
+        with st.container(border=True):
+            st.subheader("Portfolio snapshot")
+            selected=[a for a in applications if (a.application_status or "").lower()=="selected"]
+            st.metric("Selected startups",len(selected))
+            st.metric("Registered startup profiles",len(startups))
+            st.metric("Onboarding documents pending",sum(1 for d in docs if (d.document_status or "").lower() in ["pending","uploaded","under review"]))
+    st.markdown("## Recent applications")
+    if applications:
+        startup_map={p.startup_id:p.company_name for p in startups}
+        st.dataframe([{"Startup":startup_map.get(a.startup_id,"Startup"),"Applied":a.application_date.strftime("%d %b %Y") if a.application_date else "—","Status":a.application_status or "Pending","Remarks":a.remarks or "—"} for a in sorted(applications,key=lambda x:x.application_date or datetime.min,reverse=True)],use_container_width=True,hide_index=True)
+    else: st.info("No applications received yet.")
+    st.markdown("## Ecosystem operations")
+    a,b,c=st.columns(3)
+    with a:
+        with st.container(border=True):
+            st.markdown("### 📚 Programmes")
+            st.caption(f"{len(programs)} programmes configured.")
+            st.button("Manage programmes",key="inc_dash_programs",on_click=lambda:st.session_state.update({"incubator_nav":"Programs & Cohorts"}))
+    with b:
+        with st.container(border=True):
+            st.markdown("### 🧑‍🏫 Mentors")
+            st.caption(f"{len(mentors)} mentors onboarded.")
+            st.button("Open mentor tracker",key="inc_dash_mentors",on_click=lambda:st.session_state.update({"incubator_nav":"Mentor Connect"}))
+    with c:
+        with st.container(border=True):
+            st.markdown("### 📂 Applications")
+            st.caption("Review founder submissions and update decisions.")
+            st.button("Review applications",key="inc_dash_apps",on_click=lambda:st.session_state.update({"incubator_nav":"Startup Applications"}))
+
 def main():
     u=current_user()
     if not u:
         login_page(); return
+    role=u["role"].lower()
     with st.sidebar:
-        st.title("🚀 StartupSetu AI")
-        st.caption(f"{u['name']} | {u['role'].title()}")
-        if st.button("Logout"):
+        st.markdown("## 🚀 StartupSetu AI")
+        st.caption("STATE STARTUP ECOSYSTEM")
+        st.markdown("---")
+        st.caption("SIGNED IN AS")
+        st.markdown(f"**{u['name']}**")
+        st.markdown(f"<span class='status'>{role.title()} workspace</span>",unsafe_allow_html=True)
+        if role=="startup":
+            pages=["Dashboard","Company Details","Startup Pitch","Incubator Directory","My Applications","Onboarding Documents","Government Grants","Investors","Job Openings"]
+            default="Dashboard"
+            if "startup_nav" not in st.session_state: st.session_state.startup_nav=default
+            if st.session_state.startup_nav not in pages: st.session_state.startup_nav=default
+            choice=st.radio("NAVIGATION",pages,key="startup_nav")
+        elif role=="incubator":
+            pages=["Dashboard","Incubator Information","Programs & Cohorts","Startup Applications","Mentor Connect","Investor Connect","Partners & Documents","Funding & Traction"]
+            default="Dashboard"
+            if "incubator_nav" not in st.session_state: st.session_state.incubator_nav=default
+            if st.session_state.incubator_nav not in pages: st.session_state.incubator_nav=default
+            choice=st.radio("NAVIGATION",pages,key="incubator_nav")
+        else:
+            st.error("Unknown account role. Contact the system administrator.")
+            return
+        st.markdown("---")
+        if st.button("↩  Sign out",use_container_width=True):
             st.session_state.clear(); st.rerun()
     try:
         with db() as s:
-            if u["role"]=="startup":
-                p=get_startup(s,u["id"])
-                pages=["Dashboard","Company Details","Startup Pitch","Incubator Directory","My Applications","Onboarding Documents","Government Grants","Investors","Job Openings"]
-                choice=st.sidebar.radio("Startup Workspace",pages)
+            if role=="startup":
                 if choice=="Dashboard": startup_dashboard(s,u)
                 elif choice=="Company Details": startup_profile_page(s,u)
                 elif choice=="Startup Pitch": pitch_page(s,u)
@@ -531,19 +705,9 @@ def main():
                 elif choice=="Government Grants": grants_page(s)
                 elif choice=="Investors": investor_jobs_page(s,"Investors")
                 elif choice=="Job Openings": investor_jobs_page(s,"Jobs")
-            elif u["role"]=="incubator":
+            else:
                 inc=get_incubator(s,u["id"])
-                pages=["Dashboard","Incubator Information","Programs & Cohorts","Startup Applications","Mentor Connect","Investor Connect","Partners & Documents","Funding & Traction"]
-                choice=st.sidebar.radio("Incubator Workspace",pages)
-                if choice=="Dashboard":
-                    st.title("Incubator Dashboard")
-                    if inc:
-                        c1,c2,c3=st.columns(3)
-                        c1.metric("Programs",s.query(IncubatorProgram).filter_by(incubator_id=inc.incubator_id).count())
-                        c2.metric("Applications",s.query(Application).filter_by(incubator_id=inc.incubator_id).count())
-                        c3.metric("Mentors",s.query(Mentor).filter_by(incubator_id=inc.incubator_id).count())
-                        st.success(f"Welcome to {inc.incubator_name}")
-                    else: st.info("Create your incubator profile to activate the dashboard.")
+                if choice=="Dashboard": incubator_dashboard(s,u,inc)
                 elif choice=="Incubator Information": incubator_profile_page(s,u)
                 elif not inc: st.warning("Please create your incubator profile first.")
                 elif choice=="Programs & Cohorts": incubator_programs_page(s,inc)
@@ -552,11 +716,9 @@ def main():
                 elif choice=="Investor Connect": incubator_investor_page(s,inc)
                 elif choice=="Partners & Documents": incubator_resources_page(s,inc)
                 elif choice=="Funding & Traction": incubator_funding_page(s,inc)
-            else:
-                st.error("Unknown account role. Contact the system administrator.")
     except Exception as e:
         st.error("A database operation failed. Check the database connection and table permissions.")
         st.exception(e)
 
-if __name__ == "__main__":
+if __name__=="__main__":
     main()
