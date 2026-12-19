@@ -315,6 +315,12 @@ def login_page():
     .stAlert{background:#eef4ff!important;border:1px solid #d5e2f5!important;border-radius:14px!important;box-shadow:0 8px 20px #102a560c!important}
     .stAlert p,.stAlert div{color:#233957!important}
     [data-testid="stAlert"]{background:#eef4ff!important}
+    /* About is a separate navigation view, not part of the home page */
+    .about-page{display:none}
+    .about-page:target,.about-page:has(.about-us-page:target),.about-page:has(.about-content:target){display:block}
+    .about-us-page,.about-content{display:none}
+    .about-us-page:target,.about-content:target{display:block}
+    body:has(.about-page:target) .site-hero,body:has(.about-page:has(.about-us-page:target)) .site-hero,body:has(.about-page:has(.about-content:target)) .site-hero{display:none}
     .about-page{padding:34px 2% 48px;margin:30px 0 36px;background:linear-gradient(145deg,#f8fbff,#edf3fa);border:1px solid #e4ebf5;border-radius:24px;box-shadow:0 18px 38px #102a5612}
     .about-heading{padding:12px 14px 24px}
     .about-heading .site-kicker{color:#087f91}
