@@ -687,10 +687,6 @@ def login_page():
         <h2>Company Profile</h2>
         <h3>About StartupSetu AI</h3>
         <p>StartupSetu AI is an AI-enabled digital facilitation platform powered by Pragyan AI. It is designed to connect startups with incubators, programs, mentors, investors, funding opportunities and ecosystem support through one connected platform.</p>
-        <div class="about-actions">
-          <a class="about-back" href="#about">← Back to About navigation</a>
-          
-        </div>
       </section>
       <section id="about-vision" class="about-content">
         <h2>Vision &amp; Mission</h2>
@@ -698,10 +694,6 @@ def login_page():
         <p>To build a connected and accessible startup ecosystem where every promising idea can find the guidance, opportunities and support needed to grow.</p>
         <h3>Our Mission</h3>
         <p>To simplify startup discovery and incubation by bringing founders, incubators, mentors, investors and support resources together on one digital platform.</p>
-        <div class="about-actions">
-          <a class="about-back" href="#about">← Back to About navigation</a>
-          
-        </div>
       </section>
       <section id="about-team" class="about-content">
         <h2>Founding Team</h2>
@@ -710,10 +702,6 @@ def login_page():
           <div class="about-team-card"><strong>Founder</strong><span>Profile details to be added.</span></div>
           <div class="about-team-card"><strong>Co-Founder</strong><span>Profile details to be added.</span></div>
           <div class="about-team-card"><strong>Leadership</strong><span>Profile details to be added.</span></div>
-        </div>
-        <div class="about-actions">
-          <a class="about-back" href="#about">← Back to About navigation</a>
-          
         </div>
       </section>
       <section id="about-members" class="about-content">
@@ -724,18 +712,10 @@ def login_page():
           <div class="about-team-card"><strong>Startup Support Team</strong><span>Team profiles to be added.</span></div>
           <div class="about-team-card"><strong>Operations &amp; Partnerships</strong><span>Team profiles to be added.</span></div>
         </div>
-        <div class="about-actions">
-          <a class="about-back" href="#about">← Back to About navigation</a>
-          
-        </div>
       </section>
       <section id="about-links" class="about-content">
         <h2>Website &amp; Social Media Links</h2>
         <p>Official website and verified social media links will be displayed here. Add the organization's confirmed URLs before publishing this section.</p>
-        <div class="about-actions">
-          <a class="about-back" href="#about">← Back to About navigation</a>
-          
-        </div>
       </section>
     </section>
     <div id="home"></div>
