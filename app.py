@@ -283,65 +283,49 @@ def get_incubator(s, uid):
     return s.query(Incubator).filter_by(user_id=uid).first()
 
 def login_page():
-    # Public navigation uses session state, so every view stays in this app and URL.
-    if "public_view" not in st.session_state:
-        st.session_state.public_view = "Home"
-
     st.title("🚀 StartupSetu AI")
     st.caption("AI-Enabled Startup & Incubator Facilitation Platform")
 
-    nav_items = ["Home", "About", "Platform", "Startups", "Incubators", "Login"]
-    nav_cols = st.columns(len(nav_items))
-    for col, item in zip(nav_cols, nav_items):
-        with col:
-            if st.button(item, key=f"public_nav_{item}", use_container_width=True):
-                st.session_state.public_view = item
-                st.rerun()
+    # Keep navigation in the familiar Streamlit sidebar.
+    pages = ["Home", "About", "Platform", "Startups", "Incubators", "Login"]
+    if "public_view" not in st.session_state:
+        st.session_state.public_view = "Home"
 
-    st.divider()
-    view = st.session_state.public_view
+    with st.sidebar:
+        st.title("🚀 StartupSetu AI")
+        st.caption("Explore the platform")
+        view = st.radio(
+            "Navigation",
+            pages,
+            index=pages.index(st.session_state.public_view),
+            key="public_navigation"
+        )
+    st.session_state.public_view = view
 
     if view == "Home":
         st.header("Connect. Grow. Get Funded.")
         st.write("StartupSetu AI brings startups and incubators together through one platform.")
-        c1, c2, c3 = st.columns(3)
-        c1.subheader("For Startups")
-        c1.write("Build your company profile, share your pitch and connect with incubators.")
-        c2.subheader("For Incubators")
-        c2.write("Discover startup applications, manage programs and connect with founders.")
-        c3.subheader("Growth Support")
-        c3.write("Explore grants, investors, mentors, resources and job opportunities.")
-        if st.button("Explore the platform", key="home_explore"):
-            st.session_state.public_view = "Platform"
-            st.rerun()
-
+        st.subheader("Your startup journey starts here")
+        st.write("Discover incubators, present your startup, explore funding opportunities and connect with the right support.")
     elif view == "About":
         st.header("About StartupSetu AI")
         st.write("StartupSetu AI is a facilitation platform designed to connect startups and incubators.")
-        st.write("It helps founders present company information, share pitches and apply to incubators. Incubators can review applications, manage programs and support startup growth.")
-
+        st.write("It helps founders present their companies, share pitches and apply to incubators. Incubators can review applications, manage programs and support startup growth.")
     elif view == "Platform":
-        st.header("Platform Features")
-        st.write("A single workspace for startup and incubator activities.")
-        st.markdown("- Startup profiles and short or detailed pitches")
-        st.markdown("- Incubator directory and application tracking")
-        st.markdown("- Onboarding document submission")
-        st.markdown("- Government grant information")
-        st.markdown("- Investor and job directories")
-        st.markdown("- Incubator programs, mentors, investor meetings, resources and funding traction")
-
+        st.header("Platform")
+        st.write("One place for startup and incubator activities.")
+        st.markdown("- Startup profiles and pitch submissions")
+        st.markdown("- Incubator discovery and application tracking")
+        st.markdown("- Onboarding documents")
+        st.markdown("- Government grants and funding information")
+        st.markdown("- Investor, mentor, resource and job connections")
     elif view == "Startups":
-        st.header("Startup Workspace")
-        st.write("Startups can create a company profile, present their business pitch, find incubators and track applications.")
-        st.write("After creating an account, choose the Startup account type to access the workspace.")
-
+        st.header("For Startups")
+        st.write("Create a company profile, share your short and detailed pitch, discover incubators, submit applications and track your progress.")
     elif view == "Incubators":
-        st.header("Incubator Workspace")
-        st.write("Incubators can publish their profile and programs, review startup applications, connect mentors and investors, and track resources and funding.")
-        st.write("After creating an account, choose the Incubator account type to access the workspace.")
-
+        st.header("For Incubators")
+        st.write("Create an incubator profile, publish programs, review startup applications, connect mentors and investors, and manage resources.")
     elif view == "Login":
-        st.header("Welcome Back")
         tab1, tab2 = st.tabs(["Login", "Create account"])
         with tab1:
             with st.form("login"):
