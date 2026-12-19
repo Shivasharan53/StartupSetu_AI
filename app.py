@@ -349,6 +349,11 @@ def login_page():
         account_access_page()
         return
     # Public landing page inspired by DERBI Foundation's section flow, with original StartupSetu AI content.
+    with db() as s:
+        startup_count = s.query(StartupProfile).count()
+        incubator_count = s.query(Incubator).count()
+        program_count = s.query(IncubatorProgram).count()
+        grant_count = s.query(Grant).filter_by(grant_status="Active").count()
     st.markdown("""
     <style>
     .site-nav{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:10px 20px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border:1px solid #ffffff;border-radius:18px;box-shadow:0 12px 30px #091c3d18,0 3px 7px #091c3d0b;margin-bottom:22px}
@@ -728,6 +733,16 @@ def login_page():
     .about-home-wrap{display:flex!important;justify-content:center!important;align-items:center!important;margin:48px auto 10px!important}
     .about-home-button{display:inline-flex;align-items:center;justify-content:center;min-width:230px;padding:17px 32px;border-radius:999px;background:linear-gradient(110deg,#142e63,#5425a8)!important;color:#fff!important;text-decoration:none!important;font-size:1.05rem;font-weight:850;box-shadow:0 12px 26px #30206c40,0 4px 0 #f07824;transition:transform .2s ease,box-shadow .2s ease}
     .about-home-button:hover{transform:translateY(-4px);box-shadow:0 18px 32px #30206c55,0 4px 0 #f07824}
+    .about-impact{margin:56px 0 0;padding:42px clamp(20px,4vw,56px);border-radius:24px;background:linear-gradient(125deg,#102b59,#164b78 58%,#087f91);color:#fff;box-shadow:0 20px 44px #102a5630}
+    .about-impact .site-kicker,.about-impact h2{color:#fff!important}
+    .about-impact h2{font-size:clamp(1.7rem,3vw,2.4rem)!important;margin:10px 0 24px!important}
+    .about-impact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .about-impact .impact-card{min-height:112px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:18px;background:#ffffff18;border:1px solid #ffffff35;border-radius:17px;color:#fff;text-align:center;backdrop-filter:blur(8px)}
+    .about-impact .impact-card strong{font-size:2rem;color:#fff}
+    .about-impact .impact-card span{font-size:.92rem;color:#e7f5ff}
+    .about-impact .site-footer{margin-top:28px;padding:22px 0 0;border-top:1px solid #ffffff35;color:#e7f5ff}
+    @media(max-width:760px){.about-impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:430px){.about-impact-grid{grid-template-columns:1fr}}
     @media(max-width:760px){.about-content{width:94%!important;padding:22px!important;margin:20px auto!important}.about-subnav{justify-content:center!important}.about-subnav a{flex:1 1 135px!important}}
     </style>
     <div class="site-nav">
@@ -790,6 +805,17 @@ def login_page():
         <p>Official website and verified social media links will be displayed here. Add the organization's confirmed URLs before publishing this section.</p>
       </section>
       <div class="about-home-wrap"><a class="about-home-button" href="#home">⌂ &nbsp; Back to Home</a></div>
+      <section class="about-impact">
+        <div class="site-kicker">PLATFORM AT A GLANCE</div>
+        <h2>A growing startup ecosystem</h2>
+        <div class="about-impact-grid">
+          <div class="impact-card"><strong>__STARTUP_COUNT__</strong><span>Startups registered</span></div>
+          <div class="impact-card"><strong>__INCUBATOR_COUNT__</strong><span>Incubators connected</span></div>
+          <div class="impact-card"><strong>__PROGRAM_COUNT__</strong><span>Programmes listed</span></div>
+          <div class="impact-card"><strong>__GRANT_COUNT__</strong><span>Active funding schemes</span></div>
+        </div>
+        <div class="site-footer"><strong>StartupSetu AI · Powered by Pragyan AI</strong><p>One connected platform for startup discovery, incubation and growth.</p><p>Explore the platform using the navigation above.</p></div>
+      </section>
     </section>
     <div id="home"></div>
     <section class="site-hero"><div class="site-hero-inner">
@@ -804,27 +830,9 @@ def login_page():
           <p>StartupSetu AI connects founders with incubators, mentors and opportunities. Discover the right support, share your startup journey and track your progress in one place.</p>
         </div>
       </section>
-    """, unsafe_allow_html=True)
-
-    with db() as s:
-        startup_count = s.query(StartupProfile).count()
-        incubator_count = s.query(Incubator).count()
-        program_count = s.query(IncubatorProgram).count()
-        grant_count = s.query(Grant).filter_by(grant_status="Active").count()
-        grants = s.query(Grant).filter_by(grant_status="Active").order_by(Grant.created_at.desc()).limit(3).all()
-        portfolio = s.query(StartupProfile).order_by(StartupProfile.created_at.desc()).limit(6).all()
+    """.replace("__STARTUP_COUNT__", str(startup_count)).replace("__INCUBATOR_COUNT__", str(incubator_count)).replace("__PROGRAM_COUNT__", str(program_count)).replace("__GRANT_COUNT__", str(grant_count)), unsafe_allow_html=True)
 
     st.markdown('<div class="site-section"></div>', unsafe_allow_html=True)
-    st.markdown('<div class="site-kicker">PLATFORM AT A GLANCE</div>', unsafe_allow_html=True)
-    st.header("A growing startup ecosystem")
-    impact = [(startup_count,"Startups registered"),(incubator_count,"Incubators connected"),(program_count,"Programmes listed"),(grant_count,"Active funding schemes")]
-    cols = st.columns(4)
-    for col,(value,label) in zip(cols,impact):
-        with col:
-            st.markdown(f'<div class="impact-card"><strong>{value}</strong><span>{label}</span></div>',unsafe_allow_html=True)
-
-
-    st.markdown('<div class="site-footer"><strong>StartupSetu AI · Powered by Pragyan AI</strong><p>One connected platform for startup discovery, incubation and growth.</p><p>Explore the platform using the navigation above.</p></div>',unsafe_allow_html=True)
 
 def startup_dashboard(s, u):
     profile = get_startup(s, u["id"])
