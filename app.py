@@ -599,6 +599,35 @@ def account_access_page(account_role):
       .auth-nav a{justify-content:center!important}
       [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2){padding:14px!important}
     }
+    /* Final contrast pass: authentication copy, tabs and helper text. */
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) *{
+      opacity:1!important;
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) [data-testid="stMarkdownContainer"] p{
+      color:#334967!important;-webkit-text-fill-color:#334967!important;font-size:1rem!important;line-height:1.65!important;
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) [data-testid="stCaptionContainer"],
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) [data-testid="stCaptionContainer"] p{
+      color:#435875!important;-webkit-text-fill-color:#435875!important;font-size:.96rem!important;line-height:1.6!important;font-weight:500!important;
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) [data-testid="stTabs"] button,
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) [data-testid="stTabs"] button p{
+      color:#193b67!important;-webkit-text-fill-color:#193b67!important;opacity:1!important;font-size:1rem!important;font-weight:800!important;
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) [data-testid="stTabs"] button[aria-selected="true"],
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) [data-testid="stTabs"] button[aria-selected="true"] p{
+      color:#0758c7!important;-webkit-text-fill-color:#0758c7!important;border-bottom-color:#0758c7!important;
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) h1,
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) h2,
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) h3,
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) h4{
+      color:#102b50!important;-webkit-text-fill-color:#102b50!important;opacity:1!important;
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) label,
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) label p{
+      color:#263e5e!important;-webkit-text-fill-color:#263e5e!important;opacity:1!important;font-weight:750!important;
+    }
     </style>
     <nav class="auth-nav">
       <a href="?auth=start" target="_self">← Back to Workspace</a>
