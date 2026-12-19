@@ -126,6 +126,33 @@ hr{border-color:var(--line)}
 .brand-icon{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(135deg,#4f8cff,#1e56c7);color:#fff;font-size:20px}
 @media(max-width:800px){[data-testid="stMain"] .block-container{padding:1rem 1rem 2rem}.hero{padding:22px}.login-card{padding:16px}}
 
+
+/* Final high-specificity override for Streamlit form submit labels. */
+[data-testid="stMain"] [data-testid="stFormSubmitButton"] button,
+[data-testid="stMain"] [data-testid="stFormSubmitButton"] button *,
+[data-testid="stMain"] .stFormSubmitButton button,
+[data-testid="stMain"] .stFormSubmitButton button *,
+[data-testid="stMain"] button[kind="primary"],
+[data-testid="stMain"] button[kind="primary"] *{
+    background-color:#174f9b!important;
+    color:#ffffff!important;
+    -webkit-text-fill-color:#ffffff!important;
+    opacity:1!important;
+    font-weight:800!important;
+}
+[data-testid="stMain"] [data-testid="stFormSubmitButton"] button,
+[data-testid="stMain"] .stFormSubmitButton button,
+[data-testid="stMain"] button[kind="primary"]{
+    border:1px solid #174f9b!important;
+    border-radius:10px!important;
+    min-height:46px!important;
+}
+[data-testid="stMain"] [data-testid="stFormSubmitButton"] button:hover,
+[data-testid="stMain"] .stFormSubmitButton button:hover,
+[data-testid="stMain"] button[kind="primary"]:hover{
+    background:#103d79!important;
+    border-color:#103d79!important;
+}
 </style>
 """, unsafe_allow_html=True)
 
