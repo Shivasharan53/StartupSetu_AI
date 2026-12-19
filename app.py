@@ -310,8 +310,13 @@ def login_page():
     .site-section{padding:30px 0 22px;scroll-margin-top:100px}
     .site-section h2{font-size:1.8rem!important;margin:4px 0 15px}
     .site-lead{font-size:1rem;line-height:1.8;max-width:950px}
-    .site-card{height:100%;position:relative;background:linear-gradient(145deg,#ffffff,#f5f8ff);border:1px solid #ffffff;border-radius:19px;padding:23px;box-shadow:0 16px 30px #102a5614,0 5px 10px #102a560b,inset 0 1px 0 #fff;transform:perspective(900px) rotateX(2deg);transition:transform .25s ease,box-shadow .25s ease}
-    .site-card:hover{transform:perspective(900px) translateY(-8px) rotateX(4deg) rotateY(-2deg);box-shadow:0 25px 45px #102a5626,0 8px 15px #102a5612}
+    .site-card{height:100%;min-height:190px;position:relative;display:flow-root;box-sizing:border-box;margin-bottom:30px;background:linear-gradient(145deg,#ffffff,#f5f8ff);border:1px solid #ffffff;border-radius:19px;padding:23px;box-shadow:0 16px 30px #102a5614,0 5px 10px #102a560b,inset 0 1px 0 #fff;transform:perspective(900px) rotateX(2deg);transition:transform .25s ease,box-shadow .25s ease}
+    .site-card:hover{transform:perspective(900px) translateY(-5px) rotateX(3deg) rotateY(-1deg);box-shadow:0 25px 45px #102a5626,0 8px 15px #102a5612}
+    .stAlert{background:#eef4ff!important;border:1px solid #d5e2f5!important;border-radius:14px!important;box-shadow:0 8px 20px #102a560c!important}
+    .stAlert p,.stAlert div{color:#233957!important}
+    [data-testid="stAlert"]{background:#eef4ff!important}
+    .site-section{clear:both;padding:38px 0 28px;scroll-margin-top:100px}
+    @media(max-width:850px){.site-card{min-height:0;margin-bottom:22px}}
     .site-card h3{font-size:1.08rem;margin:0 0 9px;color:#172e50}
     .site-card p{line-height:1.65;margin-bottom:0}
     .impact-card{background:linear-gradient(145deg,#fff,#eaf1ff);border:1px solid #fff;border-radius:16px;padding:18px 12px;text-align:center;min-height:105px;box-shadow:0 12px 24px #102a5618,inset 0 1px 0 #fff;transform:perspective(700px) rotateX(5deg)}
