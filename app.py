@@ -335,58 +335,67 @@ def get_incubator(s, uid):
 def role_selection_page():
     st.markdown("""
     <style>
-    .block-container{max-width:100%!important;padding:2rem 4vw 3rem!important}
-    .workspace-wrap{width:100%;max-width:1280px;margin:2rem auto 3rem;perspective:1400px}
-    .workspace-hero{box-sizing:border-box;width:100%;min-height:230px;padding:48px 30px;
-      display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-      border-radius:30px;color:#fff;background:
-      radial-gradient(circle at 12% 15%,#285ce8 0,transparent 32%),
-      radial-gradient(circle at 88% 85%,#08a6a0 0,transparent 30%),
-      linear-gradient(125deg,#081b3d 0%,#123d7b 55%,#092b54 100%);
-      border:1px solid #ffffff35;box-shadow:0 16px 0 #06152f,0 30px 55px #071b3d35;margin-bottom:42px}
+    .block-container{max-width:100%!important;padding:1.6rem 3vw 3rem!important}
+    .workspace-shell{width:100%;max-width:1380px;margin:0 auto;perspective:1500px}
+    .workspace-topbar{display:flex;justify-content:flex-end;align-items:center;margin:0 auto 14px;max-width:1380px}
+    .workspace-home{display:inline-flex;align-items:center;gap:9px;padding:12px 21px;border:1px solid #9bbcff;
+      border-radius:999px;color:#fff!important;text-decoration:none!important;font-weight:800;
+      background:linear-gradient(135deg,#142d63,#071632);box-shadow:0 5px 0 #030c20,0 12px 25px #06163855;
+      transition:transform .25s,box-shadow .25s}
+    .workspace-home:hover{transform:translateY(-4px);box-shadow:0 9px 0 #030c20,0 18px 30px #06163877}
+    .workspace-hero{box-sizing:border-box;width:100%;min-height:210px;padding:40px 28px;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;text-align:center;border-radius:30px;color:#fff;
+      background:radial-gradient(circle at 12% 15%,#285ce8 0,transparent 32%),
+      radial-gradient(circle at 88% 85%,#08a6a0 0,transparent 30%),linear-gradient(125deg,#081b3d,#123d7b 55%,#092b54);
+      border:1px solid #ffffff35;box-shadow:0 13px 0 #06152f,0 28px 55px #071b3d35;margin-bottom:42px}
     .workspace-hero .eyebrow{font-size:.78rem;letter-spacing:.2em;font-weight:900;color:#9ff5ef}
-    .workspace-hero h1{color:#fff!important;font-size:clamp(2.4rem,5vw,4.2rem)!important;
-      line-height:1.08;margin:18px 0 12px!important;text-shadow:0 5px 22px #0005}
+    .workspace-hero h1{color:#fff!important;font-size:clamp(2.3rem,5vw,4rem)!important;line-height:1.08;
+      margin:17px 0 12px!important;text-shadow:0 5px 22px #0005}
     .workspace-hero p{color:#e6f1ff!important;font-size:1.08rem;margin:0}
-    .workspace-card{box-sizing:border-box;width:100%;min-height:330px;padding:30px 28px 24px;
-      border-radius:26px;border:1px solid #ffffffa8;display:flex;flex-direction:column;
-      justify-content:flex-start;text-align:center;transform-style:preserve-3d;
-      transition:transform .35s ease,box-shadow .35s ease;margin:0 auto 14px}
+    .workspace-card{box-sizing:border-box;width:100%;height:440px;padding:28px 28px 25px;border-radius:28px;
+      border:1px solid #ffffffa8;display:flex;flex-direction:column;align-items:center;text-align:center;
+      transform-style:preserve-3d;backface-visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s;
+      position:relative;overflow:hidden}
+    .workspace-card:before{content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(130deg,#ffffff28,transparent 35%,transparent 68%,#ffffff12)}
     .workspace-card.startup{background:linear-gradient(145deg,#102e68,#176bd0 62%,#08a8d8);
-      box-shadow:0 12px 0 #0b285b,0 25px 42px #155ac044}
+      box-shadow:0 13px 0 #0b285b,0 28px 45px #155ac044;animation:startupFloat 5s ease-in-out infinite}
     .workspace-card.incubator{background:linear-gradient(145deg,#073f48,#087e79 62%,#13b99b);
-      box-shadow:0 12px 0 #06383d,0 25px 42px #078d8044}
-    .workspace-card .step{font-size:.72rem;letter-spacing:.16em;font-weight:900;color:#c6f7f5}
-    .workspace-card .workspace-icon{font-size:3.2rem;display:block;margin:12px 0 4px;
-      filter:drop-shadow(0 8px 8px #001b3c77)}
-    .workspace-card h2{font-size:1.8rem!important;margin:5px 0 12px!important;color:#fff!important}
-    .workspace-card p{font-size:1rem;line-height:1.65;color:#edf7ff!important;margin:0 auto;max-width:440px}
-    div[data-testid="column"]:has(.workspace-card.startup) .stButton button,
-    div[data-testid="column"]:has(.workspace-card.incubator) .stButton button{
-      width:100%;min-height:52px;border:1px solid #ffffff9c;border-radius:15px;
-      color:#fff;background:linear-gradient(110deg,#087bfa,#1747a5);
-      font-weight:850;font-size:1rem;box-shadow:0 7px 0 #061c48,0 12px 24px #001b3c55;
-      transition:transform .25s ease,box-shadow .25s ease}
-    div[data-testid="column"]:has(.workspace-card.incubator) .stButton button{
-      background:linear-gradient(110deg,#04b99c,#087b70);box-shadow:0 7px 0 #06463f,0 12px 24px #001b3c55}
-    div[data-testid="column"]:has(.workspace-card.startup) .stButton button:hover,
-    div[data-testid="column"]:has(.workspace-card.incubator) .stButton button:hover{
-      transform:translateY(-4px);color:#fff;border-color:#fff;
-      box-shadow:0 10px 0 #061c48,0 18px 28px #001b3c66}
-    @media(max-width:760px){
-      .block-container{padding:1rem 1rem 2rem!important}
-      .workspace-hero{min-height:190px;padding:30px 18px;margin-bottom:26px}
-      .workspace-card{min-height:290px;padding:24px 18px}
-    }
-    @media(prefers-reduced-motion:reduce){.workspace-card, .stButton button{transition:none!important}}
+      box-shadow:0 13px 0 #06383d,0 28px 45px #078d8044;animation:incubatorFloat 5s ease-in-out infinite}
+    .workspace-card.startup:hover{transform:translateY(-12px) rotateX(5deg) rotateY(-2deg);
+      box-shadow:0 20px 0 #0b285b,0 42px 55px #155ac066}
+    .workspace-card.incubator:hover{transform:translateY(-12px) rotateX(5deg) rotateY(2deg);
+      box-shadow:0 20px 0 #06383d,0 42px 55px #078d8066}
+    .workspace-card .step{font-size:.72rem;letter-spacing:.16em;font-weight:900;color:#c6f7f5;position:relative}
+    .workspace-card .workspace-icon{font-size:4rem;display:block;margin:22px 0 12px;position:relative;
+      filter:drop-shadow(0 12px 10px #001b3c88);animation:iconFloat 3.2s ease-in-out infinite}
+    .workspace-card h2{font-size:1.85rem!important;margin:5px 0 14px!important;color:#fff!important;position:relative}
+    .workspace-card p{font-size:1rem;line-height:1.7;color:#edf7ff!important;margin:0 auto;max-width:450px;position:relative}
+    .workspace-login{display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,390px);
+      min-height:58px;margin:auto auto 0;padding:12px 20px;border-radius:999px;color:#fff!important;
+      text-decoration:none!important;font-size:1.04rem;font-weight:900;position:relative;
+      border:1px solid #ffffffa8;transform:translateZ(35px);transition:transform .25s,filter .25s,box-shadow .25s}
+    .startup .workspace-login{background:linear-gradient(110deg,#04bafa,#0754dd);
+      box-shadow:0 7px 0 #06317e,0 13px 25px #001b3c66}
+    .incubator .workspace-login{background:linear-gradient(110deg,#00d4a6,#078c78);
+      box-shadow:0 7px 0 #07564d,0 13px 25px #001b3c66}
+    .workspace-login:hover{transform:translateY(-5px) translateZ(40px);filter:brightness(1.12);
+      box-shadow:0 11px 0 #052b62,0 19px 30px #001b3c77}
+    @keyframes startupFloat{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-7px) rotateX(1deg)}}
+    @keyframes incubatorFloat{0%,100%{transform:translateY(-4px) rotateX(0)}50%{transform:translateY(3px) rotateX(-1deg)}}
+    @keyframes iconFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+    @media(max-width:760px){.block-container{padding:1rem!important}.workspace-hero{min-height:180px;padding:28px 18px;margin-bottom:28px}
+      .workspace-card{height:400px;padding:24px 18px}.workspace-home{padding:10px 16px}}
+    @media(prefers-reduced-motion:reduce){.workspace-card,.workspace-icon,.workspace-login{animation:none!important;transition:none!important}}
     </style>
-    <div class="workspace-wrap">
+    <div class="workspace-topbar"><a class="workspace-home" href="/" target="_self">⌂&nbsp; Back to Home</a></div>
+    <main class="workspace-shell">
       <section class="workspace-hero">
         <div class="eyebrow">STARTUPSETU AI · PRAGYAN AI</div>
         <h1>Choose Your Workspace</h1>
         <p>One platform. Two workspaces. Choose where you want to get started.</p>
       </section>
-    </div>
+    </main>
     """, unsafe_allow_html=True)
 
     startup_col, incubator_col = st.columns(2, gap="large")
@@ -397,11 +406,9 @@ def role_selection_page():
           <span class="workspace-icon">🚀</span>
           <h2>Startup Workspace</h2>
           <p>Create and manage your startup profile, pitch, incubator applications, funding opportunities and growth updates.</p>
+          <a class="workspace-login" href="?auth=startup" target="_self">♙&nbsp; Login to Startup &nbsp; →</a>
         </section>
         """, unsafe_allow_html=True)
-        if st.button("Login to Startup  →", key="choose_startup", use_container_width=True):
-            st.query_params["auth"] = "startup"
-            st.rerun()
 
     with incubator_col:
         st.markdown("""
@@ -410,17 +417,16 @@ def role_selection_page():
           <span class="workspace-icon">🏢</span>
           <h2>Incubator Workspace</h2>
           <p>Manage programs, review startup applications, build cohorts, connect mentors and investors, and track outcomes.</p>
+          <a class="workspace-login" href="?auth=incubator" target="_self">♙&nbsp; Login to Incubator &nbsp; →</a>
         </section>
         """, unsafe_allow_html=True)
-        if st.button("Login to Incubator  →", key="choose_incubator", use_container_width=True):
-            st.query_params["auth"] = "incubator"
-            st.rerun()
 
 def account_access_page(account_role):
     role_title = account_role.title()
     st.markdown(f"""
     <div class="account-top">
-      <a href="?auth=start" target="_self" class="account-back">← Back to account selection</a>
+      <a href="/" target="_self" class="account-back">⌂ Back to Home</a>
+      <a href="?auth=start" target="_self" class="account-back">← Back to workspace selection</a>
       <div class="site-kicker">STARTUPSETU AI · PRAGYAN AI</div>
       <h1>{role_title} Workspace</h1>
       <p>Log in to your {account_role} account or create a new one to get started.</p>
