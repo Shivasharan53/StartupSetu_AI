@@ -541,6 +541,56 @@ def account_access_page(account_role):
     .captcha-code{display:inline-block;padding:10px 18px;border:1px dashed #7795c2;border-radius:10px;background:repeating-linear-gradient(135deg,#e8f1ff,#e8f1ff 7px,#f7faff 7px,#f7faff 14px);font:900 1.35rem 'Manrope',sans-serif;letter-spacing:.22em;color:#183b70;text-decoration:line-through}
     @media(max-width:900px){.auth-layout{grid-template-columns:1fr}.auth-brand-panel{min-height:340px;padding:28px}.auth-brand-copy{margin:38px 0 22px}.auth-form-shell{min-height:0;padding:22px}}
     @media(max-width:560px){.auth-nav a{font-size:.8rem;padding:9px 11px}.auth-brand-panel{min-height:300px}.auth-brand-copy h2{font-size:2.1rem!important}}
+    /* Auth page visibility and responsive layout fixes */
+    [data-testid="stMain"] .block-container{overflow:visible!important}
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel){align-items:stretch!important;gap:clamp(16px,2.4vw,30px)!important}
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]{min-width:0!important}
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2){
+      background:#ffffff!important;border:1px solid #dce5f1!important;border-radius:24px!important;
+      padding:clamp(18px,2.5vw,34px)!important;box-shadow:0 18px 44px #102a5614!important;
+    }
+    .auth-brand-panel{min-height:600px!important;height:auto!important}
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stMarkdownContainer"] p{
+      color:#40536d!important;opacity:1!important;line-height:1.65!important
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) h1,
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) h2,
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) h3,
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) h4{
+      color:#142b4c!important;opacity:1!important
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) label,
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) label p{
+      color:#263b58!important;opacity:1!important;font-weight:700!important
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) input{
+      min-height:48px!important;background:#fff!important;color:#172b4d!important;
+      -webkit-text-fill-color:#172b4d!important;border:1.5px solid #b9c8dc!important;
+      opacity:1!important;font-size:1rem!important
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) input::placeholder{
+      color:#718096!important;-webkit-text-fill-color:#718096!important;opacity:1!important
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stForm"]{
+      padding:clamp(14px,2vw,22px)!important;margin-top:10px!important;background:#fff!important
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stTabs"] button{
+      color:#24466f!important;opacity:1!important;font-weight:800!important
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stTabs"] button[aria-selected="true"]{
+      color:#1558bd!important;border-bottom:3px solid #2463eb!important
+    }
+    .captcha-code{color:#12366b!important;background-color:#edf4ff!important;font-size:1.25rem!important}
+    @media(max-width:900px){
+      [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel){flex-direction:column!important}
+      [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2){padding:18px!important}
+      .auth-brand-panel{min-height:360px!important}
+    }
+    @media(max-width:560px){
+      .auth-nav{align-items:stretch!important;flex-direction:column!important}
+      .auth-nav a{justify-content:center!important}
+      [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2){padding:14px!important}
+    }
     </style>
     <nav class="auth-nav">
       <a href="?auth=start" target="_self">← Back to Workspace</a>
