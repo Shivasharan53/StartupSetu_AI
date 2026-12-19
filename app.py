@@ -283,51 +283,109 @@ def get_incubator(s, uid):
     return s.query(Incubator).filter_by(user_id=uid).first()
 
 def login_page():
-    st.markdown('<div class="hero"><div class="eyebrow">STATE STARTUP ECOSYSTEM</div><h2>Build what comes next.</h2><p>One connected space for founders, incubators and innovation partners.</p></div>', unsafe_allow_html=True)
-    left, right = st.columns([1.15, .85], gap="large")
-    with left:
-        st.markdown("### Your startup journey, connected")
-        st.write("Discover incubators, apply to programs, share your pitch and track your progress from one workspace.")
-        st.markdown("**Explore · Apply · Grow · Connect**")
-    with right:
-        with st.container(border=True):
-            st.subheader("Welcome to StartupSetu AI")
-            tab1, tab2 = st.tabs(["Sign in", "Create account"])
-            with tab1:
-                with st.form("login"):
-                    login_role = st.radio("Choose workspace", ["Startup", "Incubator"], horizontal=True)
-                    email = st.text_input("Email address")
-                    password = st.text_input("Password", type="password")
-                    go = st.form_submit_button("Sign in to workspace", use_container_width=True)
-                if go:
+    # Public-facing Pragyan AI landing page. Authentication remains connected
+    # to the existing users table and role-based workspaces.
+    st.markdown("""
+    <style>
+    .site-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;
+      padding:13px 20px;background:#fff;border:1px solid #e5ebf3;border-radius:14px;
+      margin-bottom:24px;box-shadow:0 5px 20px #102a5609}
+    .site-brand{font-family:Manrope,sans-serif;font-size:1.15rem;font-weight:800;color:#102a56}
+    .site-brand span{color:#2463eb}
+    .site-links{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+    .site-links a{color:#314966!important;text-decoration:none!important;font-size:.88rem;font-weight:700}
+    .site-links a:hover{color:#2463eb!important}
+    .landing-hero{background:linear-gradient(115deg,#0c2348 0%,#174b86 62%,#267eb0 100%);
+      border-radius:22px;padding:54px 48px;color:#fff;margin-bottom:24px;min-height:300px}
+    .landing-hero .tag{color:#b9d8ff;font-size:.75rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .landing-hero h1{color:#fff!important;font-family:Manrope,sans-serif;font-size:2.7rem!important;
+      line-height:1.15;margin:14px 0!important;max-width:760px}
+    .landing-hero p{color:#e2edfc!important;font-size:1.05rem;line-height:1.7;max-width:700px}
+    .landing-hero a{display:inline-block;margin-top:12px;padding:12px 20px;border-radius:9px;
+      background:#fff;color:#123b70!important;text-decoration:none!important;font-weight:800}
+    .landing-section{padding:18px 0 10px}
+    .landing-section h2{font-family:Manrope,sans-serif;color:#142b4c!important}
+    .feature-card{height:100%;background:#fff;border:1px solid #e2eaf4;border-radius:15px;
+      padding:20px;box-shadow:0 8px 24px #18345b08}
+    .feature-card h3{color:#173b6b!important;margin:8px 0}
+    .feature-card p{color:#64748b!important;line-height:1.6}
+    .landing-label{color:#2463eb;font-weight:800;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase}
+    @media(max-width:760px){.site-nav{align-items:flex-start;flex-direction:column}.site-links{gap:12px}
+      .landing-hero{padding:30px 22px;min-height:0}.landing-hero h1{font-size:2rem!important}}
+    </style>
+    <div class="site-nav">
+      <div class="site-brand">✦ PRAGYAN <span>AI</span></div>
+      <div class="site-links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#platform">Platform</a>
+        <a href="#startups">Startups</a><a href="#incubators">Incubators</a><a href="#access">Login</a>
+      </div>
+    </div>
+    <div id="home" class="landing-hero">
+      <div class="tag">Pragyan AI presents</div>
+      <h1>Ideas deserve the right ecosystem to grow.</h1>
+      <p>Meet StartupSetu AI, a connected workspace where startups can build their profile,
+      present their pitch and connect with incubators, while incubators manage applications
+      and support founders.</p>
+      <a href="#access">Enter StartupSetu AI&nbsp; →</a>
+    </div>
+    <div id="about" class="landing-section">
+      <div class="landing-label">About Pragyan AI</div>
+      <h2>Technology that connects people, ideas and opportunities.</h2>
+      <p>Pragyan AI is the brand featured on this portal. StartupSetu AI is its startup and
+      incubator facilitation platform. This page introduces the platform and guides each
+      visitor to the correct workspace.</p>
+    </div>
+    <div id="platform" class="landing-section">
+      <div class="landing-label">The platform</div>
+      <h2>One platform. Two connected workspaces.</h2>
+    </div>
+    """, unsafe_allow_html=True)
+    c1, c2, c3 = st.columns(3, gap="large")
+    with c1:
+        st.markdown('<div id="startups" class="feature-card"><div class="landing-label">For founders</div><h3>Startup workspace</h3><p>Create your company profile, share short and detailed pitches, discover incubators, submit applications and follow application progress.</p></div>', unsafe_allow_html=True)
+    with c2:
+        st.markdown('<div id="incubators" class="feature-card"><div class="landing-label">For ecosystem builders</div><h3>Incubator workspace</h3><p>Publish your incubator information, manage programmes, review startup applications, coordinate mentors and track funding and traction.</p></div>', unsafe_allow_html=True)
+    with c3:
+        st.markdown('<div class="feature-card"><div class="landing-label">Connected workflow</div><h3>Clear collaboration</h3><p>Startup applications and review decisions are linked through the platform, so both sides can follow the same application journey.</p></div>', unsafe_allow_html=True)
+
+    st.markdown('<div id="access" class="landing-section"><div class="landing-label">Get started</div><h2>Welcome to StartupSetu AI</h2><p>Sign in to your workspace or create a new account.</p></div>', unsafe_allow_html=True)
+    with st.container(border=True):
+        tab1, tab2 = st.tabs(["Sign in", "Create account"])
+        with tab1:
+            with st.form("login"):
+                login_role = st.radio("Choose workspace", ["Startup", "Incubator"], horizontal=True)
+                email = st.text_input("Email address")
+                password = st.text_input("Password", type="password")
+                go = st.form_submit_button("Sign in to workspace", use_container_width=True)
+            if go:
+                with db() as s:
+                    u = s.query(User).filter_by(email=email.strip().lower()).first()
+                    if u and verify_password(password, u.password_hash) and (u.user_role or "").lower() == login_role.lower():
+                        st.session_state.user = {"id":u.user_id,"name":u.full_name,"email":u.email,"role":u.user_role}
+                        st.rerun()
+                    st.error("Login details or selected workspace do not match. Please check and try again.")
+        with tab2:
+            with st.form("register"):
+                name = st.text_input("Full name")
+                new_email = st.text_input("Email address")
+                role = st.selectbox("Account type", ["Startup", "Incubator"])
+                p1 = st.text_input("Password", type="password")
+                p2 = st.text_input("Confirm password", type="password")
+                create = st.form_submit_button("Create account", use_container_width=True)
+            if create:
+                if not name.strip() or not new_email.strip() or len(p1) < 8:
+                    st.error("Enter your name and email. Password must be at least 8 characters.")
+                elif p1 != p2:
+                    st.error("Passwords do not match.")
+                else:
                     with db() as s:
-                        u = s.query(User).filter_by(email=email.strip().lower()).first()
-                        if u and verify_password(password, u.password_hash) and (u.user_role or "").lower() == login_role.lower():
-                            st.session_state.user = {"id":u.user_id,"name":u.full_name,"email":u.email,"role":u.user_role}
-                            st.rerun()
-                        st.error("Login details or selected workspace do not match. Please check and try again.")
-            with tab2:
-                with st.form("register"):
-                    name = st.text_input("Full name")
-                    new_email = st.text_input("Email address")
-                    role = st.selectbox("Account type", ["Startup", "Incubator"])
-                    p1 = st.text_input("Password", type="password")
-                    p2 = st.text_input("Confirm password", type="password")
-                    create = st.form_submit_button("Create account", use_container_width=True)
-                if create:
-                    if not name.strip() or not new_email.strip() or len(p1) < 8:
-                        st.error("Enter your name and email. Password must be at least 8 characters.")
-                    elif p1 != p2:
-                        st.error("Passwords do not match.")
-                    else:
-                        with db() as s:
-                            if s.query(User).filter_by(email=new_email.strip().lower()).first():
-                                st.error("This email is already registered.")
-                            else:
-                                u = User(full_name=name.strip(), email=new_email.strip().lower(),
-                                         password_hash=hash_password(p1), user_role=role.lower())
-                                s.add(u); s.commit()
-                                st.success("Account created. Please sign in.")
+                        if s.query(User).filter_by(email=new_email.strip().lower()).first():
+                            st.error("This email is already registered.")
+                        else:
+                            u = User(full_name=name.strip(), email=new_email.strip().lower(),
+                                     password_hash=hash_password(p1), user_role=role.lower())
+                            s.add(u); s.commit()
+                            st.success("Account created. Please sign in.")
 
 def page_header(title, subtitle):
     st.markdown(f'<div class="section-kicker">STARTUPSETU AI / WORKSPACE</div>', unsafe_allow_html=True)
