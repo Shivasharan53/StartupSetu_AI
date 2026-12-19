@@ -290,31 +290,35 @@ def get_incubator(s, uid):
     return s.query(Incubator).filter_by(user_id=uid).first()
 
 def login_page():
-    # One-page public website: navigation scrolls to sections instead of replacing the page.
+    # Public landing page inspired by DERBI Foundation's section flow, with original StartupSetu AI content.
     st.markdown("""
     <style>
-    .site-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;
-      padding:14px 18px;background:#fff;border:1px solid #e3eaf3;border-radius:12px;
-      box-shadow:0 5px 18px #102a560b;margin-bottom:18px;position:sticky;top:0;z-index:99}
-    .site-logo{display:flex;align-items:center;flex:0 0 auto;min-width:210px}
-    .site-logo img{display:block;width:220px;max-width:100%;height:auto;object-fit:contain}
-    @media(max-width:800px){.site-logo img{width:190px}}
-    .site-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:17px}
-    .site-links a{font-size:.78rem;font-weight:700;color:#344761!important;text-decoration:none}
-    .site-links a:hover{color:#168caa!important}
-    .site-hero{min-height:330px;border-radius:16px;padding:58px 48px;margin:12px 0 22px;
-      color:white;background:linear-gradient(110deg,#071d3b 0%,#123e69 58%,#087e91 100%);
-      display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .site-hero h1{color:#fff!important;font-size:2.45rem!important;max-width:680px;line-height:1.15}
-    .site-hero p{color:#e4f4fa!important;font-size:1.02rem;max-width:650px}
-    .site-hero-mark{font-size:6rem;line-height:1;opacity:.9}
-    .site-section{padding:18px 0 12px}
-    .site-kicker{font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#07869a}
-    .site-card{height:100%;padding:20px;background:#fff;border:1px solid #e3eaf3;border-radius:14px}
-    .site-card h3{margin-top:0}
-    @media(max-width:800px){.site-nav{align-items:flex-start;flex-direction:column}
-      .site-links{justify-content:flex-start;gap:12px}.site-hero{padding:30px 22px;min-height:260px}
-      .site-hero h1{font-size:1.8rem!important}.site-hero-mark{font-size:3.5rem}}
+    .site-nav{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 18px;background:#fff;border:1px solid #e4eaf2;border-radius:10px;box-shadow:0 5px 18px #102a560d;margin-bottom:18px}
+    .site-logo{display:flex;align-items:center;min-width:190px;flex:0 0 auto}
+    .site-logo img{width:205px;height:auto;max-height:72px;object-fit:contain;display:block}
+    .site-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:19px}
+    .site-links a{font-size:.78rem;font-weight:800;letter-spacing:.025em;color:#26364b!important;text-decoration:none}
+    .site-links a:hover{color:#ef4b16!important}
+    .site-hero{min-height:410px;padding:65px 5.5%;border-radius:18px;margin:12px 0 34px;color:#fff;background:linear-gradient(115deg,#100a36 0%,#123b68 62%,#087f8d 100%);display:flex;align-items:center}
+    .site-hero-inner{max-width:850px}
+    .site-kicker{font-size:.72rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#078a91;margin-bottom:13px}
+    .site-hero .site-kicker{color:#72e0d8}
+    .site-hero h1{font-size:2.65rem!important;line-height:1.14;color:#fff!important;max-width:800px;margin:0 0 18px}
+    .site-hero p{font-size:1.08rem;line-height:1.75;color:#e7f2ff!important;max-width:740px}
+    .site-section{padding:28px 0 18px;scroll-margin-top:100px}
+    .site-section h2{font-size:1.75rem!important;margin:4px 0 12px}
+    .site-lead{font-size:1rem;line-height:1.8;max-width:950px}
+    .site-card{height:100%;background:#fff;border:1px solid #e4eaf2;border-radius:14px;padding:22px;box-shadow:0 6px 22px #102a5608}
+    .site-card h3{font-size:1.08rem;margin:0 0 9px;color:#172e50}
+    .site-card p{line-height:1.65;margin-bottom:0}
+    .impact-card{background:#fff;border:1px solid #e4eaf2;border-radius:12px;padding:18px 12px;text-align:center;min-height:105px}
+    .impact-card strong{display:block;font-size:1.35rem;color:#153b70;font-family:'Manrope',sans-serif}
+    .impact-card span{font-size:.76rem;font-weight:700;color:#64748b}
+    .scheme-card{border-top:4px solid #ef4b16}
+    .quote-card{background:#f0f5fb;border-radius:14px;padding:22px;height:100%}
+    .site-footer{background:#101d3c;color:#e8effa;padding:28px;border-radius:14px;margin-top:28px}
+    .site-footer p{color:#d5dfef!important}
+    @media(max-width:850px){.site-nav{align-items:flex-start;flex-direction:column}.site-logo img{width:180px}.site-links{justify-content:flex-start;gap:12px}.site-hero{padding:36px 24px;min-height:300px}.site-hero h1{font-size:2rem!important}.site-section{padding-top:20px}}
     </style>
     <div class="site-nav">
       <div class="site-logo"><img src="data:image/png;base64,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" alt="PragyanAI logo"></div>
@@ -322,78 +326,106 @@ def login_page():
         <a href="#home">HOME</a><a href="#about">ABOUT</a>
         <a href="#programs">PROGRAMS</a><a href="#funding">FUNDING</a>
         <a href="#portfolio">PORTFOLIO</a><a href="#partners">PARTNERS</a>
-        <a href="#login">LOGIN</a>
+        <a href="#pitch">PITCH TO US</a><a href="#login">LOGIN</a>
       </nav>
     </div>
     <div id="home"></div>
-    <section class="site-hero">
-      <div><div class="site-kicker" style="color:#8ee6e8">STARTUPSETU AI</div>
-        <h1>Transforming startup ideas into scalable ventures.</h1>
-        <p>Connect with incubators, discover funding opportunities and build the support network your startup needs.</p>
-      </div><div class="site-hero-mark">🚀</div>
-    </section>
+    <section class="site-hero"><div class="site-hero-inner">
+      <div class="site-kicker">STARTUPSETU AI · PRAGYAN AI</div>
+      <h1>Transforming startup ideas into scalable ventures.</h1>
+      <p>Connect with the right incubators, discover funding opportunities, meet mentors and build the support network your startup needs, all in one place.</p>
+    </div></section>
     """, unsafe_allow_html=True)
 
-    st.markdown('<div id="about" class="site-section"></div>', unsafe_allow_html=True)
-    st.markdown('<div class="site-kicker">ABOUT US</div>', unsafe_allow_html=True)
-    st.header("A connected ecosystem for startups")
-    st.write("StartupSetu AI brings startups and incubators together through one platform, helping founders present their ideas and find relevant support.")
-    st.markdown('<div id="programs" class="site-section"></div>', unsafe_allow_html=True)
-    st.markdown('<div class="site-kicker">WHAT WE OFFER</div>', unsafe_allow_html=True)
-    st.header("Explore the platform")
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        st.markdown('<div class="site-card"><h3>🚀 Startup support</h3><p>Create your company profile, submit pitches and track incubator applications.</p></div>', unsafe_allow_html=True)
-    with c2:
-        st.markdown('<div class="site-card"><h3>🏢 Incubation</h3><p>Discover programmes, connect with mentors and manage startup applications.</p></div>', unsafe_allow_html=True)
-    with c3:
-        st.markdown('<div class="site-card"><h3>🤝 Ecosystem</h3><p>Find investor connections, resources, partners and opportunities.</p></div>', unsafe_allow_html=True)
-
-    st.markdown('<div id="funding" class="site-section"></div>', unsafe_allow_html=True)
-    st.markdown('<div class="site-kicker">FUNDING OPPORTUNITIES</div>', unsafe_allow_html=True)
-    st.header("Discover funding and support")
-    with db() as s:
-        grants = s.query(Grant).filter_by(grant_status="Active").order_by(Grant.created_at.desc()).limit(3).all()
-        if grants:
-            grant_cols = st.columns(min(3, len(grants)))
-            for i, grant in enumerate(grants):
-                with grant_cols[i]:
-                    with st.container(border=True):
-                        st.subheader(grant.grant_name)
-                        st.caption(grant.department or "Funding programme")
-                        st.write((grant.description or "Details will be shared by the programme administrator.")[:220])
-                        if grant.application_link:
-                            st.link_button("View programme", grant.application_link)
-        else:
-            st.info("Funding opportunities will appear here when verified grant details are added.")
-
-    st.markdown('<div id="portfolio" class="site-section"></div>', unsafe_allow_html=True)
-    st.markdown('<div class="site-kicker">STARTUP PORTFOLIO</div>', unsafe_allow_html=True)
-    st.header("Startups and incubators")
     with db() as s:
         startup_count = s.query(StartupProfile).count()
         incubator_count = s.query(Incubator).count()
         program_count = s.query(IncubatorProgram).count()
-    m1, m2, m3 = st.columns(3)
-    m1.metric("Registered startups", startup_count)
-    m2.metric("Incubators", incubator_count)
-    m3.metric("Programmes", program_count)
+        grant_count = s.query(Grant).filter_by(grant_status="Active").count()
+        grants = s.query(Grant).filter_by(grant_status="Active").order_by(Grant.created_at.desc()).limit(3).all()
+        portfolio = s.query(StartupProfile).order_by(StartupProfile.created_at.desc()).limit(6).all()
+
+    st.markdown('<div id="about" class="site-section"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="site-kicker">ABOUT US</div>', unsafe_allow_html=True)
+    st.header("A connected ecosystem for startups")
+    st.markdown('<p class="site-lead">StartupSetu AI is a digital facilitation platform that brings startups and incubators together. Founders can present their ideas, discover relevant programmes, apply for support and track their journey. Incubators can manage applications, programmes, mentors and startup progress through one connected workspace.</p>', unsafe_allow_html=True)
+    st.markdown("### StartupSetu AI impact")
+    impact = [(startup_count,"Startups registered"),(incubator_count,"Incubators connected"),(program_count,"Programmes listed"),(grant_count,"Active funding schemes")]
+    cols = st.columns(4)
+    for col,(value,label) in zip(cols,impact):
+        with col:
+            st.markdown(f'<div class="impact-card"><strong>{value}</strong><span>{label}</span></div>',unsafe_allow_html=True)
+
+    st.markdown('<div id="programs" class="site-section"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="site-kicker">FLAGSHIP PROGRAMS</div>', unsafe_allow_html=True)
+    st.header("Explore the StartupSetu AI journey")
+    program_data = [
+      ("01 · DISCOVER","Incubator Discovery","Find incubators by focus area, location and the support they offer."),
+      ("02 · APPLY","Startup Programs","Explore incubation opportunities and submit your startup application."),
+      ("03 · CONNECT","Mentorship & Investor Connect","Build relationships with mentors, investors and ecosystem partners."),
+      ("04 · GROW","Startup Growth Support","Track funding, traction, milestones and onboarding in one workspace.")
+    ]
+    cols=st.columns(4)
+    for col,(tag,title,desc) in zip(cols,program_data):
+        with col:
+            st.markdown(f'<div class="site-card"><div class="site-kicker">{tag}</div><h3>{title}</h3><p>{desc}</p></div>',unsafe_allow_html=True)
+
+    st.markdown('<div class="site-section"></div>',unsafe_allow_html=True)
+    st.markdown('<div class="site-kicker">OUR OFFERINGS</div>',unsafe_allow_html=True)
+    st.header("Support at every stage")
+    offerings=[
+      ("Mentorship and coaching","Connect with domain experts and experienced mentors."),
+      ("Incubation programs","Discover structured pre-incubation and incubation opportunities."),
+      ("Funding connections","Explore grants, funding schemes and investor connections."),
+      ("Business development","Access partners, collaboration and market connections."),
+      ("Startup onboarding","Manage documents, applications and programme requirements."),
+      ("Progress tracking","Follow funding, revenue, traction and growth milestones.")
+    ]
+    cols=st.columns(3)
+    for i,(title,desc) in enumerate(offerings):
+        with cols[i%3]:
+            st.markdown(f'<div class="site-card"><h3>{title}</h3><p>{desc}</p></div>',unsafe_allow_html=True)
+
+    st.markdown('<div id="funding" class="site-section"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="site-kicker">FUNDING SCHEMES</div>', unsafe_allow_html=True)
+    st.header("Discover funding opportunities")
+    if grants:
+        cols=st.columns(min(3,len(grants)))
+        for i,g in enumerate(grants):
+            with cols[i]:
+                st.markdown(f'<div class="site-card scheme-card"><h3>{g.grant_name}</h3><p>{(g.description or "Funding information and eligibility details will be shared here.")[:220]}</p></div>',unsafe_allow_html=True)
+                if g.application_link: st.link_button("View scheme",g.application_link)
+    else:
+        st.info("Verified government grants and funding schemes will be listed here as they are added by the platform administrator.")
+
+    st.markdown('<div id="portfolio" class="site-section"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="site-kicker">STARTUP PORTFOLIO</div>', unsafe_allow_html=True)
+    st.header("Discover the growing startup ecosystem")
+    if portfolio:
+        cols=st.columns(min(3,len(portfolio)))
+        for i,p in enumerate(portfolio):
+            with cols[i%3]:
+                st.markdown(f'<div class="site-card"><h3>{p.company_name}</h3><p>{p.domain or "Startup"} · {p.business_model or "Business model not specified"}</p><p>{(p.about or "Startup profile")[:150]}</p></div>',unsafe_allow_html=True)
+    else:
+        st.info("Startup profiles will appear here as founders join StartupSetu AI.")
 
     st.markdown('<div id="partners" class="site-section"></div>', unsafe_allow_html=True)
-    st.markdown('<div class="site-kicker">ECOSYSTEM</div>', unsafe_allow_html=True)
-    st.header("Built for founders and ecosystem partners")
-    p1, p2 = st.columns(2)
-    with p1:
-        with st.container(border=True):
-            st.subheader("For startups")
-            st.write("Create a profile, share your pitch, apply to incubators and follow your application progress.")
-    with p2:
-        with st.container(border=True):
-            st.subheader("For incubators")
-            st.write("Publish programmes, review applications, onboard mentors and support startup growth.")
+    st.markdown('<div class="site-kicker">PARTNERS & ECOSYSTEM</div>', unsafe_allow_html=True)
+    st.header("Built for founders, incubators and partners")
+    c1,c2,c3=st.columns(3)
+    partner_cards=[
+      ("For startups","Build your company profile, submit pitches, apply to incubators and track every application."),
+      ("For incubators","Publish programmes, review startup applications, manage cohorts and coordinate mentors."),
+      ("For ecosystem partners","Collaborate with incubators and connect with startups through a shared platform.")
+    ]
+    for col,(title,desc) in zip((c1,c2,c3),partner_cards):
+        with col: st.markdown(f'<div class="site-card"><h3>{title}</h3><p>{desc}</p></div>',unsafe_allow_html=True)
 
-    st.markdown('<div id="login" class="site-section"></div>', unsafe_allow_html=True)
-    st.markdown('<div class="site-kicker">GET STARTED</div>', unsafe_allow_html=True)
+    st.markdown('<div id="pitch" class="site-section"></div><div id="login"></div>',unsafe_allow_html=True)
+    st.markdown('<div class="site-kicker">PITCH TO US</div>',unsafe_allow_html=True)
+    st.header("Ready to take your startup forward?")
+    st.write("Create your StartupSetu AI account to share your pitch, discover incubators and explore support opportunities.")
+    st.markdown('<div class="site-kicker">GET STARTED</div>',unsafe_allow_html=True)
     st.header("Login or create your account")
     tab1, tab2 = st.tabs(["Login", "Create account"])
     with tab1:
@@ -431,6 +463,8 @@ def login_page():
                         s.add(u)
                         s.commit()
                         st.success("Account created. Please log in.")
+
+    st.markdown('<div class="site-footer"><strong>StartupSetu AI · Powered by Pragyan AI</strong><p>One connected platform for startup discovery, incubation and growth.</p><p>Use the navigation above to explore each section or sign in to your workspace.</p></div>',unsafe_allow_html=True)
 
 def startup_dashboard(s, u):
     profile = get_startup(s, u["id"])
