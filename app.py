@@ -628,6 +628,22 @@ def account_access_page(account_role):
     [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) label p{
       color:#263e5e!important;-webkit-text-fill-color:#263e5e!important;opacity:1!important;font-weight:750!important;
     }
+    /* High-contrast auth text: target Streamlit's rendered elements directly. */
+    [data-testid="stTabs"] button,
+    [data-testid="stTabs"] button *,
+    [data-testid="stTabs"] [role="tab"],
+    [data-testid="stTabs"] [role="tab"] *{
+      color:#173b69!important;-webkit-text-fill-color:#173b69!important;
+      opacity:1!important;font-weight:800!important;font-size:1rem!important;
+    }
+    [data-testid="stTabs"] [aria-selected="true"],
+    [data-testid="stTabs"] [aria-selected="true"] *{
+      color:#075bd1!important;-webkit-text-fill-color:#075bd1!important;
+    }
+    [data-testid="stCaptionContainer"],[data-testid="stCaptionContainer"] *,
+    [data-testid="stMarkdownContainer"] p{
+      opacity:1!important;
+    }
     </style>
     <nav class="auth-nav">
       <a href="?auth=start" target="_self">← Back to Workspace</a>
@@ -655,14 +671,14 @@ def account_access_page(account_role):
         <section style="margin:0 0 14px">
           <div style="font-size:.72rem;letter-spacing:.16em;font-weight:900;color:#087f91">SECURE ACCOUNT ACCESS</div>
           <h1 style="font-size:2.15rem;font-weight:850;letter-spacing:-.04em;color:#102347;margin:.45rem 0">{role_title} Workspace</h1>
-          <p style="color:#60718a;margin:0">Sign in or create your StartupSetu AI account.</p>
+          <p style="color:#263e5e!important;-webkit-text-fill-color:#263e5e!important;opacity:1!important;margin:0;font-size:1.05rem;line-height:1.6">Sign in or create your StartupSetu AI account.</p>
         </section>
         """, unsafe_allow_html=True)
         tab_login, tab_register = st.tabs(["Login", "Create Account"])
 
         with tab_login:
             st.markdown("#### Welcome back")
-            st.caption("Use your password or request a one-time verification code.")
+            st.markdown('<p style="color:#344b69!important;-webkit-text-fill-color:#344b69!important;opacity:1!important;font-size:1rem!important;font-weight:600!important;line-height:1.65!important;margin:.25rem 0 1rem">Use your password or request a one-time verification code.</p>', unsafe_allow_html=True)
             identifier = st.text_input("Email / Mobile Number", key=f"{account_role}_login_identifier",
                                        placeholder="name@example.com or +919876543210")
             method = st.radio("Sign in using", ["Password", "Email OTP", "Mobile OTP"],
