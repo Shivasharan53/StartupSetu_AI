@@ -286,22 +286,16 @@ def login_page():
     st.title("🚀 StartupSetu AI")
     st.caption("AI-Enabled Startup & Incubator Facilitation Platform")
 
-    # Keep navigation in the familiar Streamlit sidebar.
     pages = ["Home", "About", "Platform", "Startups", "Incubators", "Login"]
     if "public_view" not in st.session_state:
         st.session_state.public_view = "Home"
+    nav_cols = st.columns(6)
+    for i, page in enumerate(pages):
+        if nav_cols[i].button(page, key=f"public_nav_{i}", use_container_width=True):
+            st.session_state.public_view = page
+            st.rerun()
 
-    with st.sidebar:
-        st.title("🚀 StartupSetu AI")
-        st.caption("Explore the platform")
-        view = st.radio(
-            "Navigation",
-            pages,
-            index=pages.index(st.session_state.public_view),
-            key="public_navigation"
-        )
-    st.session_state.public_view = view
-
+    view = st.session_state.public_view
     if view == "Home":
         st.header("Connect. Grow. Get Funded.")
         st.write("StartupSetu AI brings startups and incubators together through one platform.")
@@ -309,24 +303,18 @@ def login_page():
         st.write("Discover incubators, present your startup, explore funding opportunities and connect with the right support.")
     elif view == "About":
         st.header("About StartupSetu AI")
-        st.write("StartupSetu AI is a facilitation platform designed to connect startups and incubators.")
-        st.write("It helps founders present their companies, share pitches and apply to incubators. Incubators can review applications, manage programs and support startup growth.")
+        st.write("StartupSetu AI is a platform that connects startups with incubators and startup-support opportunities.")
     elif view == "Platform":
         st.header("Platform")
-        st.write("One place for startup and incubator activities.")
-        st.markdown("- Startup profiles and pitch submissions")
-        st.markdown("- Incubator discovery and application tracking")
-        st.markdown("- Onboarding documents")
-        st.markdown("- Government grants and funding information")
-        st.markdown("- Investor, mentor, resource and job connections")
+        st.write("Explore startup profiles, pitch submissions, incubator applications, onboarding documents, grants, investors, mentors and job opportunities.")
     elif view == "Startups":
         st.header("For Startups")
-        st.write("Create a company profile, share your short and detailed pitch, discover incubators, submit applications and track your progress.")
+        st.write("Build your startup profile, submit your pitch, discover incubators and track your applications.")
     elif view == "Incubators":
         st.header("For Incubators")
-        st.write("Create an incubator profile, publish programs, review startup applications, connect mentors and investors, and manage resources.")
+        st.write("Publish programs, review startup applications, connect mentors and investors, and manage startup resources.")
     elif view == "Login":
-        tab1, tab2 = st.tabs(["Login", "Create account"])
+    tab1, tab2 = st.tabs(["Login", "Create account"])
         with tab1:
             with st.form("login"):
                 email = st.text_input("Email")
