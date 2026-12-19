@@ -100,6 +100,13 @@ hr{border-color:var(--line)}
 .status{background:#e6f0ff!important;color:#174b91!important}
 .login-card{background:#fff;border:1px solid #e1e8f2;border-radius:20px;padding:24px;box-shadow:0 16px 40px #18345b12}
 .brand-mark{display:flex;align-items:center;gap:11px;font-family:'Manrope',sans-serif;font-size:1.15rem;font-weight:800;color:#fff!important}
+.public-header{display:flex;align-items:center;gap:12px;padding:13px 18px;margin-bottom:18px;background:#fff;border:1px solid #e4eaf2;border-radius:15px;box-shadow:0 5px 18px #17345d08}
+.public-brand{display:flex;align-items:center;gap:10px;min-width:180px}
+.public-brand-icon{display:flex;width:42px;height:42px;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(135deg,#2463eb,#12366b);color:#fff;font-family:'Manrope',sans-serif;font-size:22px;font-weight:800}
+.public-brand-name{font-family:'Manrope',sans-serif;font-size:1.12rem;font-weight:800;color:#142b4c;line-height:1.1}
+.public-brand-tag{font-size:.68rem;color:#718096;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+@media(max-width:800px){.public-header{align-items:flex-start;flex-direction:column}.public-brand{padding-bottom:4px}}
+
 .brand-icon{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(135deg,#4f8cff,#1e56c7);color:#fff;font-size:20px}
 @media(max-width:800px){[data-testid="stMain"] .block-container{padding:1rem 1rem 2rem}.hero{padding:22px}.login-card{padding:16px}}
 
@@ -283,17 +290,25 @@ def get_incubator(s, uid):
     return s.query(Incubator).filter_by(user_id=uid).first()
 
 def login_page():
-    st.title("🚀 StartupSetu AI")
-    st.caption("AI-Enabled Startup & Incubator Facilitation Platform")
-
     pages = ["Home", "About", "Platform", "Startups", "Incubators", "Login"]
     if "public_view" not in st.session_state:
         st.session_state.public_view = "Home"
-    nav_cols = st.columns(6)
-    for i, page in enumerate(pages):
-        if nav_cols[i].button(page, key=f"public_nav_{i}", use_container_width=True):
-            st.session_state.public_view = page
-            st.rerun()
+
+    # First-step landing header: Pragyan AI brand mark on the left, navigation on the right.
+    brand_col, nav_col = st.columns([1.25, 4], vertical_alignment="center")
+    with brand_col:
+        st.markdown(
+            '<div class="public-brand"><span class="public-brand-icon">P</span>'
+            '<div><div class="public-brand-name">Pragyan AI</div>'
+            '<div class="public-brand-tag">Startup ecosystem platform</div></div></div>',
+            unsafe_allow_html=True
+        )
+    with nav_col:
+        nav_cols = st.columns(6)
+        for i, page in enumerate(pages):
+            if nav_cols[i].button(page, key=f"public_nav_{i}", use_container_width=True):
+                st.session_state.public_view = page
+                st.rerun()
 
     view = st.session_state.public_view
     if view == "Home":
