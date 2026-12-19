@@ -335,25 +335,25 @@ def get_incubator(s, uid):
 def role_selection_page():
     st.markdown("""
     <style>
-    .workspace-wrap{max-width:900px;margin:2.2rem auto 3rem}
-    .workspace-hero{padding:30px 34px;border-radius:24px;color:#fff;
+    .workspace-wrap{width:100%;max-width:900px;margin:2.2rem auto 3rem}
+    .workspace-hero{box-sizing:border-box;width:100%;padding:30px 34px;border-radius:24px;color:#fff;
       background:linear-gradient(125deg,#102a56 0%,#1559a5 58%,#0b8790 100%);
-      box-shadow:0 18px 0 #0b2447,0 28px 42px rgba(12,39,78,.24);
-      border:1px solid rgba(255,255,255,.35);margin-bottom:38px}
+      box-shadow:0 12px 0 #0b2447,0 22px 34px rgba(12,39,78,.20);
+      border:1px solid rgba(255,255,255,.35);margin-bottom:34px}
     .workspace-hero .eyebrow{font-size:.72rem;letter-spacing:.16em;font-weight:800;color:#b9f5f0}
     .workspace-hero h1{color:#fff!important;font-size:2.2rem!important;margin:12px 0 8px}
     .workspace-hero p{color:#e6f1ff!important;margin:0}
-    .workspace-card{position:relative;padding:25px 28px 22px;border-radius:20px;
-      background:linear-gradient(145deg,#fff,#edf4ff);border:1px solid #c9d9ee;
-      box-shadow:0 8px 0 #c5d5e8,0 17px 28px rgba(22,53,91,.13);
-      margin:0 0 24px;transition:transform .2s ease,box-shadow .2s ease}
+    .workspace-card{box-sizing:border-box;width:100%;max-width:900px;min-height:158px;
+      padding:25px 28px;border-radius:20px;background:linear-gradient(145deg,#fff,#edf4ff);
+      border:1px solid #c9d9ee;box-shadow:0 7px 0 #c5d5e8,0 15px 25px rgba(22,53,91,.12);
+      margin:0 auto 22px}
     .workspace-card.startup{border-left:8px solid #2475dc}
     .workspace-card.incubator{border-left:8px solid #0c9b91;background:linear-gradient(145deg,#fff,#e9faf7)}
     .workspace-card .step{font-size:.72rem;letter-spacing:.13em;font-weight:800;color:#58708f}
     .workspace-card h2{font-size:1.5rem!important;margin:8px 0;color:#142b4c!important}
     .workspace-card p{margin:0;color:#52647d!important;line-height:1.6}
     .workspace-icon{font-size:2rem;float:right}
-    @media(max-width:650px){.workspace-wrap{margin:1rem auto}.workspace-hero{padding:23px}.workspace-hero h1{font-size:1.7rem!important}.workspace-card{padding:21px}}
+    @media(max-width:650px){.workspace-wrap{margin:1rem auto}.workspace-hero{padding:23px}.workspace-hero h1{font-size:1.7rem!important}.workspace-card{padding:21px;min-height:145px}}
     </style>
     <div class="workspace-wrap">
       <section class="workspace-hero">
@@ -369,9 +369,11 @@ def role_selection_page():
       </section>
     </div>
     """, unsafe_allow_html=True)
-    if st.button("Continue as Startup  →", key="choose_startup", use_container_width=True):
-        st.query_params["auth"] = "startup"
-        st.rerun()
+    _, startup_button, _ = st.columns([1, 8, 1])
+    with startup_button:
+        if st.button("Continue as Startup  →", key="choose_startup", use_container_width=True):
+            st.query_params["auth"] = "startup"
+            st.rerun()
     st.markdown("""
       <div class="workspace-card incubator">
         <span class="workspace-icon">🏢</span>
@@ -380,9 +382,11 @@ def role_selection_page():
         <p>Manage programs, review startup applications, build cohorts, connect mentors and investors, and track outcomes.</p>
       </div>
     """, unsafe_allow_html=True)
-    if st.button("Continue as Incubator  →", key="choose_incubator", use_container_width=True):
-        st.query_params["auth"] = "incubator"
-        st.rerun()
+    _, incubator_button, _ = st.columns([1, 8, 1])
+    with incubator_button:
+        if st.button("Continue as Incubator  →", key="choose_incubator", use_container_width=True):
+            st.query_params["auth"] = "incubator"
+            st.rerun()
 
 def account_access_page(account_role):
     role_title = account_role.title()
