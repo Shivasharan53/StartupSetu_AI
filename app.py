@@ -335,63 +335,84 @@ def get_incubator(s, uid):
 def role_selection_page():
     st.markdown("""
     <style>
-    .workspace-wrap{width:100%;max-width:1080px;margin:2.2rem auto 3rem;perspective:1200px}
-    .workspace-hero{box-sizing:border-box;width:100%;padding:30px 34px;border-radius:24px;color:#fff;
-      background:linear-gradient(125deg,#102a56 0%,#1559a5 58%,#0b8790 100%);
-      box-shadow:0 12px 0 #0b2447,0 22px 34px rgba(12,39,78,.20);
-      border:1px solid rgba(255,255,255,.35);margin-bottom:30px}
-    .workspace-hero .eyebrow{font-size:.72rem;letter-spacing:.16em;font-weight:800;color:#b9f5f0}
-    .workspace-hero h1{color:#fff!important;font-size:2.2rem!important;margin:12px 0 8px}
-    .workspace-hero p{color:#e6f1ff!important;margin:0}
-    .workspace-card{box-sizing:border-box;width:100%;max-width:1080px;min-height:176px;
-      padding:28px 32px;border-radius:22px;background:linear-gradient(135deg,#ffffff 0%,#eaf2ff 100%);
-      border:1px solid #c9d9ee;border-left:9px solid #2475dc;
-      box-shadow:0 9px 0 #b9cce5,0 20px 34px rgba(22,53,91,.16);
-      margin:0 auto 22px;transform-style:preserve-3d;
-      animation:workspaceFloat 4.8s ease-in-out infinite;
-      transition:transform .35s ease,box-shadow .35s ease}
-    .workspace-card.startup{border-left-color:#2475dc;background:linear-gradient(135deg,#ffffff 0%,#e8f1ff 100%);animation-delay:0s}
-    .workspace-card.incubator{border-left-color:#0c9b91;background:linear-gradient(135deg,#ffffff 0%,#e4faf5 100%);animation-delay:1.2s}
-    .workspace-card:hover{transform:translateY(-10px) rotateX(3deg) rotateY(-1deg) scale(1.012);
-      box-shadow:0 15px 0 #b9cce5,0 30px 42px rgba(22,53,91,.22)}
-    .workspace-card .step{font-size:.72rem;letter-spacing:.13em;font-weight:800;color:#58708f}
-    .workspace-card h2{font-size:1.5rem!important;margin:8px 0;color:#142b4c!important}
-    .workspace-card p{margin:0;color:#52647d!important;line-height:1.6}
-    .workspace-icon{font-size:2.2rem;float:right;filter:drop-shadow(0 5px 5px #102a5630)}
-    @keyframes workspaceFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-    @media(prefers-reduced-motion:reduce){.workspace-card{animation:none;transition:none}}
-    @media(max-width:650px){.workspace-wrap{margin:1rem auto}.workspace-hero{padding:23px}.workspace-hero h1{font-size:1.7rem!important}.workspace-card{padding:21px;min-height:155px}}
+    .block-container{max-width:100%!important;padding:2rem 4vw 3rem!important}
+    .workspace-wrap{width:100%;max-width:1280px;margin:2rem auto 3rem;perspective:1400px}
+    .workspace-hero{box-sizing:border-box;width:100%;min-height:230px;padding:48px 30px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+      border-radius:30px;color:#fff;background:
+      radial-gradient(circle at 12% 15%,#285ce8 0,transparent 32%),
+      radial-gradient(circle at 88% 85%,#08a6a0 0,transparent 30%),
+      linear-gradient(125deg,#081b3d 0%,#123d7b 55%,#092b54 100%);
+      border:1px solid #ffffff35;box-shadow:0 16px 0 #06152f,0 30px 55px #071b3d35;margin-bottom:42px}
+    .workspace-hero .eyebrow{font-size:.78rem;letter-spacing:.2em;font-weight:900;color:#9ff5ef}
+    .workspace-hero h1{color:#fff!important;font-size:clamp(2.4rem,5vw,4.2rem)!important;
+      line-height:1.08;margin:18px 0 12px!important;text-shadow:0 5px 22px #0005}
+    .workspace-hero p{color:#e6f1ff!important;font-size:1.08rem;margin:0}
+    .workspace-card{box-sizing:border-box;width:100%;min-height:330px;padding:30px 28px 24px;
+      border-radius:26px;border:1px solid #ffffffa8;display:flex;flex-direction:column;
+      justify-content:flex-start;text-align:center;transform-style:preserve-3d;
+      transition:transform .35s ease,box-shadow .35s ease;margin:0 auto 14px}
+    .workspace-card.startup{background:linear-gradient(145deg,#102e68,#176bd0 62%,#08a8d8);
+      box-shadow:0 12px 0 #0b285b,0 25px 42px #155ac044}
+    .workspace-card.incubator{background:linear-gradient(145deg,#073f48,#087e79 62%,#13b99b);
+      box-shadow:0 12px 0 #06383d,0 25px 42px #078d8044}
+    .workspace-card .step{font-size:.72rem;letter-spacing:.16em;font-weight:900;color:#c6f7f5}
+    .workspace-card .workspace-icon{font-size:3.2rem;display:block;margin:12px 0 4px;
+      filter:drop-shadow(0 8px 8px #001b3c77)}
+    .workspace-card h2{font-size:1.8rem!important;margin:5px 0 12px!important;color:#fff!important}
+    .workspace-card p{font-size:1rem;line-height:1.65;color:#edf7ff!important;margin:0 auto;max-width:440px}
+    div[data-testid="column"]:has(.workspace-card.startup) .stButton button,
+    div[data-testid="column"]:has(.workspace-card.incubator) .stButton button{
+      width:100%;min-height:52px;border:1px solid #ffffff9c;border-radius:15px;
+      color:#fff;background:linear-gradient(110deg,#087bfa,#1747a5);
+      font-weight:850;font-size:1rem;box-shadow:0 7px 0 #061c48,0 12px 24px #001b3c55;
+      transition:transform .25s ease,box-shadow .25s ease}
+    div[data-testid="column"]:has(.workspace-card.incubator) .stButton button{
+      background:linear-gradient(110deg,#04b99c,#087b70);box-shadow:0 7px 0 #06463f,0 12px 24px #001b3c55}
+    div[data-testid="column"]:has(.workspace-card.startup) .stButton button:hover,
+    div[data-testid="column"]:has(.workspace-card.incubator) .stButton button:hover{
+      transform:translateY(-4px);color:#fff;border-color:#fff;
+      box-shadow:0 10px 0 #061c48,0 18px 28px #001b3c66}
+    @media(max-width:760px){
+      .block-container{padding:1rem 1rem 2rem!important}
+      .workspace-hero{min-height:190px;padding:30px 18px;margin-bottom:26px}
+      .workspace-card{min-height:290px;padding:24px 18px}
+    }
+    @media(prefers-reduced-motion:reduce){.workspace-card, .stButton button{transition:none!important}}
     </style>
     <div class="workspace-wrap">
       <section class="workspace-hero">
         <div class="eyebrow">STARTUPSETU AI · PRAGYAN AI</div>
-        <h1>Choose your workspace</h1>
-        <p>Select one workspace to continue. You can return here whenever you need.</p>
-      </section>
-      <section class="workspace-card startup">
-        <span class="workspace-icon">🚀</span>
-        <div class="step">01 · STARTUP ECOSYSTEM</div>
-        <h2>Startup Workspace</h2>
-        <p>Create and manage your startup profile, pitch, incubator applications, funding opportunities and growth updates.</p>
+        <h1>Choose Your Workspace</h1>
+        <p>One platform. Two workspaces. Choose where you want to get started.</p>
       </section>
     </div>
     """, unsafe_allow_html=True)
-    _, startup_button, _ = st.columns([1.25, 7.5, 1.25])
-    with startup_button:
-        if st.button("Continue as Startup  →", key="choose_startup", use_container_width=True):
+
+    startup_col, incubator_col = st.columns(2, gap="large")
+    with startup_col:
+        st.markdown("""
+        <section class="workspace-card startup">
+          <div class="step">01 · STARTUP ECOSYSTEM</div>
+          <span class="workspace-icon">🚀</span>
+          <h2>Startup Workspace</h2>
+          <p>Create and manage your startup profile, pitch, incubator applications, funding opportunities and growth updates.</p>
+        </section>
+        """, unsafe_allow_html=True)
+        if st.button("Login to Startup  →", key="choose_startup", use_container_width=True):
             st.query_params["auth"] = "startup"
             st.rerun()
-    st.markdown("""
-      <div class="workspace-card incubator">
-        <span class="workspace-icon">🏢</span>
-        <div class="step">02 · INCUBATION ECOSYSTEM</div>
-        <h2>Incubator Workspace</h2>
-        <p>Manage programs, review startup applications, build cohorts, connect mentors and investors, and track outcomes.</p>
-      </div>
-    """, unsafe_allow_html=True)
-    _, incubator_button, _ = st.columns([1.25, 7.5, 1.25])
-    with incubator_button:
-        if st.button("Continue as Incubator  →", key="choose_incubator", use_container_width=True):
+
+    with incubator_col:
+        st.markdown("""
+        <section class="workspace-card incubator">
+          <div class="step">02 · INCUBATION ECOSYSTEM</div>
+          <span class="workspace-icon">🏢</span>
+          <h2>Incubator Workspace</h2>
+          <p>Manage programs, review startup applications, build cohorts, connect mentors and investors, and track outcomes.</p>
+        </section>
+        """, unsafe_allow_html=True)
+        if st.button("Login to Incubator  →", key="choose_incubator", use_container_width=True):
             st.query_params["auth"] = "incubator"
             st.rerun()
 
