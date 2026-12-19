@@ -323,6 +323,20 @@ def login_page():
     .about-subnav{display:flex;align-items:center;justify-content:space-around;gap:12px;flex-wrap:wrap;padding:18px 14px;margin:4px 0 28px;background:#fff;border:1px solid #e3eaf3;border-radius:16px;box-shadow:0 9px 22px #102a5610}
     .about-subnav a{color:#26364b!important;text-decoration:none;font-weight:850;font-size:.9rem;padding:10px 14px;border-radius:9px;white-space:nowrap}
     .about-subnav a:hover{background:#eaf2ff;color:#ef4b16!important}
+    .about-us-page{padding:8px 10px 28px}
+    .about-us-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:300px;padding:48px 5%;border-radius:22px;background:radial-gradient(circle at 82% 20%,#ff7a32 0%,transparent 24%),linear-gradient(115deg,#101d3d 0%,#173d78 58%,#087f91 100%);box-shadow:0 22px 44px #102a5630;color:#fff}
+    .about-us-hero-copy{position:relative;z-index:2;max-width:680px}.about-us-hero-copy span,.about-strategy>div>span,.about-purpose-card>span{font-size:.76rem;letter-spacing:.16em;font-weight:900;color:#71e0d5}
+    .about-us-hero-copy h2{font-size:2.6rem!important;color:#fff!important;margin:12px 0}.about-us-hero-copy p{max-width:620px;color:#e5eefc;line-height:1.8;font-size:1.05rem}
+    .about-us-orbit{position:relative;flex:0 0 190px;width:190px;height:190px;border:1px solid #ffffff44;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 55px #35c9d855,inset 0 0 30px #ffffff18}
+    .about-us-orbit-core{width:112px;height:112px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,#ff8b42,#ef4b16);font-size:2.1rem;font-weight:900;color:#fff;box-shadow:0 18px 30px #07142e66;transform:rotate(-10deg)}
+    .about-us-orbit i,.about-us-orbit b{position:absolute;width:13px;height:13px;border-radius:50%;background:#7ce5da;box-shadow:0 0 18px #7ce5da}.about-us-orbit i{top:15px;right:32px}.about-us-orbit b{bottom:18px;left:23px;background:#ffb36f}
+    .about-purpose-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:30px 0}
+    .about-purpose-card{padding:30px;border-radius:18px;background:linear-gradient(145deg,#fff,#f0f5fc);border:1px solid #e1eaf5;box-shadow:0 15px 30px #102a5614;min-height:190px}
+    .about-purpose-card>span{color:#087f91}.about-purpose-card h3{color:#17365d;font-size:1.35rem;margin:12px 0}.about-purpose-card p{color:#526780;line-height:1.75;margin:0}
+    .about-strategy{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center;padding:34px;border-radius:20px;background:linear-gradient(130deg,#101d3d,#183c70);box-shadow:0 18px 34px #102a5626;color:white;margin:26px 0}
+    .about-strategy h3{font-size:1.8rem;color:white;margin:10px 0}.about-strategy p{color:#cbd9ee}
+    .about-strategy ol{margin:0;padding-left:26px;color:#f0f5ff;line-height:2.1}.about-strategy li{padding-left:8px}
+    @media(max-width:850px){.about-us-hero{padding:32px 24px;min-height:250px}.about-us-orbit{flex-basis:120px;width:120px;height:120px}.about-us-orbit-core{width:76px;height:76px;font-size:1.5rem}.about-purpose-grid,.about-strategy{grid-template-columns:1fr}.about-us-hero-copy h2{font-size:2rem!important}}
     .about-content{scroll-margin-top:100px;margin:20px 10px;padding:26px 28px;background:#fff;border:1px solid #e5ebf3;border-radius:18px;box-shadow:0 12px 28px #102a560d}
     .about-content h3{color:#17365d;margin:0 0 10px;font-size:1.25rem}
     .about-content p{color:#526780;line-height:1.75;margin:0}
@@ -372,25 +386,23 @@ def login_page():
         <a href="#our-team">TEAM</a>
         <a href="#our-mentors">MENTORS</a>
       </nav>
-      <section id="about-us" class="about-content">
-        <h3>About Us</h3>
-        <p>StartupSetu AI is a digital facilitation platform that connects startups with incubators, programmes, funding opportunities, mentors and ecosystem partners. It brings important startup support services together in one place.</p>
-      </section>
-      <section id="leadership-message" class="about-content">
-        <h3>Leadership Message</h3>
-        <p>A message from the StartupSetu AI leadership team will be shared here.</p>
-      </section>
-      <section id="governing-council" class="about-content">
-        <h3>Governing Council</h3>
-        <p>Information about the platform's governance, advisors and institutional guidance will be published here.</p>
-      </section>
-      <section id="our-team" class="about-content">
-        <h3>Our Team</h3>
-        <p>Meet the people working to build and support the StartupSetu AI ecosystem.</p>
-      </section>
-      <section id="our-mentors" class="about-content">
-        <h3>Mentors</h3>
-        <p>Discover experienced mentors who can guide startups with domain knowledge, business strategy and growth support.</p>
+      <section id="about-us" class="about-us-page">
+        <div class="about-us-hero">
+          <div class="about-us-hero-copy"><span>ABOUT PRAGYAN AI</span><h2>About Us</h2><p>StartupSetu AI brings founders, incubators, mentors and ecosystem partners together to turn promising ideas into growing ventures.</p></div>
+          <div class="about-us-orbit"><div class="about-us-orbit-core">PS</div><i></i><b></b></div>
+        </div>
+        <div class="about-purpose-grid">
+          <article class="about-purpose-card"><span>OUR MISSION</span><h3>Empowering founders</h3><p>To make startup support easier to discover and access by connecting entrepreneurs with relevant incubation programmes, mentors, funding opportunities and partners.</p></article>
+          <article class="about-purpose-card"><span>OUR VISION</span><h3>A connected startup ecosystem</h3><p>To build an inclusive and collaborative ecosystem where startups can find the guidance, resources and connections they need to grow.</p></article>
+        </div>
+        <div class="about-strategy">
+          <div><span>OUR APPROACH</span><h3>Strategic Imperatives</h3><p>Practical support across the startup journey.</p></div>
+          <ol><li>Connect startups with relevant incubators and programmes.</li><li>Improve access to mentors, investors and funding opportunities.</li><li>Support onboarding, progress tracking and startup growth.</li><li>Build collaboration among incubators and ecosystem partners.</li></ol>
+        </div>
+        <section id="leadership-message" class="about-content"><h3>Leadership Message</h3><p>Leadership message and profile details can be added here.</p></section>
+        <section id="governing-council" class="about-content"><h3>Governing Council</h3><p>Governing council and advisor details can be added here.</p></section>
+        <section id="our-team" class="about-content"><h3>Our Team</h3><p>Team profiles and responsibilities can be added here.</p></section>
+        <section id="our-mentors" class="about-content"><h3>Mentors</h3><p>Mentor profiles and areas of expertise can be added here.</p></section>
       </section>
     </div>
     """, unsafe_allow_html=True)
