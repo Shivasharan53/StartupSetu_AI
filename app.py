@@ -673,7 +673,7 @@ def login_page():
         <div class="site-kicker about-main-kicker">ABOUT STARTUPSETU AI</div>
         <h2>Building connections that help startups grow.</h2>
         <p>Explore our platform, purpose, people and official online presence.</p>
-        <a class="about-home-link" href="#home">⌂&nbsp; Back to Home</a>
+        
       </div>
       <nav class="about-subnav" aria-label="About navigation">
         <a href="#about-company">Company Profile</a>
@@ -689,7 +689,7 @@ def login_page():
         <p>StartupSetu AI is an AI-enabled digital facilitation platform powered by Pragyan AI. It is designed to connect startups with incubators, programs, mentors, investors, funding opportunities and ecosystem support through one connected platform.</p>
         <div class="about-actions">
           <a class="about-back" href="#about">← Back to About navigation</a>
-          <a class="about-back about-back-home" href="#home">⌂ Back to Home</a>
+          
         </div>
       </section>
       <section id="about-vision" class="about-content">
@@ -700,7 +700,7 @@ def login_page():
         <p>To simplify startup discovery and incubation by bringing founders, incubators, mentors, investors and support resources together on one digital platform.</p>
         <div class="about-actions">
           <a class="about-back" href="#about">← Back to About navigation</a>
-          <a class="about-back about-back-home" href="#home">⌂ Back to Home</a>
+          
         </div>
       </section>
       <section id="about-team" class="about-content">
@@ -713,7 +713,7 @@ def login_page():
         </div>
         <div class="about-actions">
           <a class="about-back" href="#about">← Back to About navigation</a>
-          <a class="about-back about-back-home" href="#home">⌂ Back to Home</a>
+          
         </div>
       </section>
       <section id="about-members" class="about-content">
@@ -726,7 +726,7 @@ def login_page():
         </div>
         <div class="about-actions">
           <a class="about-back" href="#about">← Back to About navigation</a>
-          <a class="about-back about-back-home" href="#home">⌂ Back to Home</a>
+          
         </div>
       </section>
       <section id="about-links" class="about-content">
@@ -734,7 +734,7 @@ def login_page():
         <p>Official website and verified social media links will be displayed here. Add the organization's confirmed URLs before publishing this section.</p>
         <div class="about-actions">
           <a class="about-back" href="#about">← Back to About navigation</a>
-          <a class="about-back about-back-home" href="#home">⌂ Back to Home</a>
+          
         </div>
       </section>
     </section>
