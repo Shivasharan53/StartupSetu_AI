@@ -50,6 +50,48 @@ hr{border-color:var(--line)}
 .eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#bcd8ff;margin-bottom:9px}
 .section-kicker{color:#718096;text-transform:uppercase;letter-spacing:.11em;font-size:.7rem;font-weight:800;margin-bottom:5px}
 .status{display:inline-block;padding:4px 9px;border-radius:20px;background:#e9f2ff;color:#2459ae;font-size:.72rem;font-weight:700}
+/* Readable, consistent light workspace */
+.stApp,[data-testid="stAppViewContainer"],[data-testid="stMain"]{background:#f3f6fb!important;color:#172b4d!important}
+[data-testid="stMain"] .block-container{padding-top:2rem;padding-bottom:3rem;max-width:1440px}
+[data-testid="stMain"] h1,[data-testid="stMain"] h2,[data-testid="stMain"] h3,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] strong{color:#142b4c!important}
+[data-testid="stMain"] p,[data-testid="stMain"] label,[data-testid="stMain"] .stCaption{color:#52647d!important}
+[data-testid="stMain"] label p{color:#344761!important;font-weight:600!important}
+[data-testid="stMain"] input,[data-testid="stMain"] textarea,
+[data-testid="stMain"] [data-baseweb="select"]>div,
+[data-testid="stMain"] [data-baseweb="input"]>div{
+ background:#fff!important;color:#172b4d!important;border:1px solid #cbd5e1!important;
+ border-radius:10px!important;box-shadow:none!important
+}
+[data-testid="stMain"] input::placeholder,[data-testid="stMain"] textarea::placeholder{color:#8290a5!important;opacity:1}
+[data-testid="stMain"] [data-baseweb="select"] *{color:#172b4d!important}
+[data-testid="stMain"] [data-testid="stForm"]{background:#fff;border:1px solid #e0e7f0;border-radius:16px;padding:20px}
+[data-testid="stMain"] [data-testid="stMetric"]{min-height:112px}
+[data-testid="stMain"] [data-testid="stMetricLabel"] *{color:#64748b!important}
+[data-testid="stMain"] [data-testid="stMetricValue"] *{color:#12366b!important}
+[data-testid="stSidebar"]{background:linear-gradient(180deg,#0b1f42 0%,#123b70 100%)!important}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p{color:#dbeafe!important}
+[data-testid="stSidebar"] [data-testid="stRadio"] label{
+ display:flex;align-items:center;min-height:42px;padding:7px 12px!important;
+ margin:3px 0;border:1px solid transparent;border-radius:10px!important;
+ color:#eaf2ff!important;font-weight:600!important
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover{background:#ffffff18!important;border-color:#ffffff25}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked){
+ background:#ffffff20!important;border-color:#8db8ff!important;color:#fff!important
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] label p{color:inherit!important}
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"]{gap:3px}
+[data-testid="stSidebar"] .stButton>button{background:#2463eb!important;color:#fff!important;border:1px solid #5b8cff!important}
+[data-testid="stSidebar"] .stButton>button:hover{background:#3978f6!important}
+.hero{box-shadow:0 12px 30px #102a561c}
+.section-kicker{color:#526985!important}
+.status{background:#e6f0ff!important;color:#174b91!important}
+.login-card{background:#fff;border:1px solid #e1e8f2;border-radius:20px;padding:24px;box-shadow:0 16px 40px #18345b12}
+.brand-mark{display:flex;align-items:center;gap:11px;font-family:'Manrope',sans-serif;font-size:1.15rem;font-weight:800;color:#fff!important}
+.brand-icon{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(135deg,#4f8cff,#1e56c7);color:#fff;font-size:20px}
+@media(max-width:800px){[data-testid="stMain"] .block-container{padding:1rem 1rem 2rem}.hero{padding:22px}.login-card{padding:16px}}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -242,16 +284,17 @@ def login_page():
             tab1, tab2 = st.tabs(["Sign in", "Create account"])
             with tab1:
                 with st.form("login"):
-                    email = st.text_input("Email")
+                    login_role = st.radio("Choose workspace", ["Startup", "Incubator"], horizontal=True)
+                    email = st.text_input("Email address")
                     password = st.text_input("Password", type="password")
-                    go = st.form_submit_button("Sign in", use_container_width=True)
+                    go = st.form_submit_button("Sign in to workspace", use_container_width=True)
                 if go:
                     with db() as s:
                         u = s.query(User).filter_by(email=email.strip().lower()).first()
-                        if u and verify_password(password, u.password_hash):
+                        if u and verify_password(password, u.password_hash) and (u.user_role or "").lower() == login_role.lower():
                             st.session_state.user = {"id":u.user_id,"name":u.full_name,"email":u.email,"role":u.user_role}
                             st.rerun()
-                        st.error("Incorrect email or password.")
+                        st.error("Login details or selected workspace do not match. Please check and try again.")
             with tab2:
                 with st.form("register"):
                     name = st.text_input("Full name")
@@ -669,7 +712,7 @@ def main():
         login_page(); return
     role=u["role"].lower()
     with st.sidebar:
-        st.markdown("## 🚀 StartupSetu AI")
+        st.markdown("<div class='brand-mark'><span class='brand-icon'>S</span><span>StartupSetu AI</span></div>", unsafe_allow_html=True)
         st.caption("STATE STARTUP ECOSYSTEM")
         st.markdown("---")
         st.caption("SIGNED IN AS")
