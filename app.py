@@ -349,11 +349,6 @@ def login_page():
         account_access_page()
         return
     # Public landing page inspired by DERBI Foundation's section flow, with original StartupSetu AI content.
-    with db() as s:
-        startup_count = s.query(StartupProfile).count()
-        incubator_count = s.query(Incubator).count()
-        program_count = s.query(IncubatorProgram).count()
-        grant_count = s.query(Grant).filter_by(grant_status="Active").count()
     st.markdown("""
     <style>
     .site-nav{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:10px 20px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border:1px solid #ffffff;border-radius:18px;box-shadow:0 12px 30px #091c3d18,0 3px 7px #091c3d0b;margin-bottom:22px}
@@ -805,17 +800,6 @@ def login_page():
         <p>Official website and verified social media links will be displayed here. Add the organization's confirmed URLs before publishing this section.</p>
       </section>
       <div class="about-home-wrap"><a class="about-home-button" href="#home">⌂ &nbsp; Back to Home</a></div>
-      <section class="about-impact">
-        <div class="site-kicker">PLATFORM AT A GLANCE</div>
-        <h2>A growing startup ecosystem</h2>
-        <div class="about-impact-grid">
-          <div class="impact-card"><strong>__STARTUP_COUNT__</strong><span>Startups registered</span></div>
-          <div class="impact-card"><strong>__INCUBATOR_COUNT__</strong><span>Incubators connected</span></div>
-          <div class="impact-card"><strong>__PROGRAM_COUNT__</strong><span>Programmes listed</span></div>
-          <div class="impact-card"><strong>__GRANT_COUNT__</strong><span>Active funding schemes</span></div>
-        </div>
-        <div class="site-footer"><strong>StartupSetu AI · Powered by Pragyan AI</strong><p>One connected platform for startup discovery, incubation and growth.</p><p>Explore the platform using the navigation above.</p></div>
-      </section>
     </section>
     <div id="home"></div>
     <section class="site-hero"><div class="site-hero-inner">
@@ -830,7 +814,7 @@ def login_page():
           <p>StartupSetu AI connects founders with incubators, mentors and opportunities. Discover the right support, share your startup journey and track your progress in one place.</p>
         </div>
       </section>
-    """.replace("__STARTUP_COUNT__", str(startup_count)).replace("__INCUBATOR_COUNT__", str(incubator_count)).replace("__PROGRAM_COUNT__", str(program_count)).replace("__GRANT_COUNT__", str(grant_count)), unsafe_allow_html=True)
+    """, unsafe_allow_html=True)
 
     st.markdown('<div class="site-section"></div>', unsafe_allow_html=True)
 
