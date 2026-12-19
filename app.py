@@ -315,6 +315,18 @@ def login_page():
     .stAlert{background:#eef4ff!important;border:1px solid #d5e2f5!important;border-radius:14px!important;box-shadow:0 8px 20px #102a560c!important}
     .stAlert p,.stAlert div{color:#233957!important}
     [data-testid="stAlert"]{background:#eef4ff!important}
+    .about-page{padding:34px 2% 48px;margin:30px 0 36px;background:linear-gradient(145deg,#f8fbff,#edf3fa);border:1px solid #e4ebf5;border-radius:24px;box-shadow:0 18px 38px #102a5612}
+    .about-heading{padding:12px 14px 24px}
+    .about-heading .site-kicker{color:#087f91}
+    .about-heading h2{font-size:2rem!important;color:#172e50;margin:8px 0}
+    .about-heading p{color:#526780;max-width:820px;line-height:1.7}
+    .about-subnav{display:flex;align-items:center;justify-content:space-around;gap:12px;flex-wrap:wrap;padding:18px 14px;margin:4px 0 28px;background:#fff;border:1px solid #e3eaf3;border-radius:16px;box-shadow:0 9px 22px #102a5610}
+    .about-subnav a{color:#26364b!important;text-decoration:none;font-weight:850;font-size:.9rem;padding:10px 14px;border-radius:9px;white-space:nowrap}
+    .about-subnav a:hover{background:#eaf2ff;color:#ef4b16!important}
+    .about-content{scroll-margin-top:100px;margin:20px 10px;padding:26px 28px;background:#fff;border:1px solid #e5ebf3;border-radius:18px;box-shadow:0 12px 28px #102a560d}
+    .about-content h3{color:#17365d;margin:0 0 10px;font-size:1.25rem}
+    .about-content p{color:#526780;line-height:1.75;margin:0}
+    @media(max-width:850px){.about-page{padding:22px 10px}.about-subnav{justify-content:flex-start}.about-content{padding:20px;margin:16px 4px}}
     .site-section{clear:both;padding:38px 0 28px;scroll-margin-top:100px}
     @media(max-width:850px){.site-card{min-height:0;margin-bottom:22px}}
     .site-card h3{font-size:1.08rem;margin:0 0 9px;color:#172e50}
@@ -347,6 +359,40 @@ def login_page():
       <h1>Transforming startup ideas into scalable ventures.</h1>
       <p>Connect with the right incubators, discover funding opportunities, meet mentors and build the support network your startup needs, all in one place.</p>
     </div></section>
+    <div id="about" class="about-page">
+      <div class="about-heading">
+        <div class="site-kicker">ABOUT PRAGYAN AI</div>
+        <h2>Building a connected startup ecosystem</h2>
+        <p>Learn about StartupSetu AI, the people behind the platform, and the mentors and partners who help founders move forward.</p>
+      </div>
+      <nav class="about-subnav">
+        <a href="#about-us">ABOUT US</a>
+        <a href="#leadership-message">LEADERSHIP MESSAGE</a>
+        <a href="#governing-council">GOVERNING COUNCIL</a>
+        <a href="#our-team">TEAM</a>
+        <a href="#our-mentors">MENTORS</a>
+      </nav>
+      <section id="about-us" class="about-content">
+        <h3>About Us</h3>
+        <p>StartupSetu AI is a digital facilitation platform that connects startups with incubators, programmes, funding opportunities, mentors and ecosystem partners. It brings important startup support services together in one place.</p>
+      </section>
+      <section id="leadership-message" class="about-content">
+        <h3>Leadership Message</h3>
+        <p>A message from the StartupSetu AI leadership team will be shared here.</p>
+      </section>
+      <section id="governing-council" class="about-content">
+        <h3>Governing Council</h3>
+        <p>Information about the platform's governance, advisors and institutional guidance will be published here.</p>
+      </section>
+      <section id="our-team" class="about-content">
+        <h3>Our Team</h3>
+        <p>Meet the people working to build and support the StartupSetu AI ecosystem.</p>
+      </section>
+      <section id="our-mentors" class="about-content">
+        <h3>Mentors</h3>
+        <p>Discover experienced mentors who can guide startups with domain knowledge, business strategy and growth support.</p>
+      </section>
+    </div>
     """, unsafe_allow_html=True)
 
     with db() as s:
