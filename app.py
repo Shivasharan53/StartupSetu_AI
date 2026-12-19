@@ -343,7 +343,7 @@ def role_selection_page():
     .workspace-hero .eyebrow{font-size:.72rem;letter-spacing:.16em;font-weight:800;color:#b9f5f0}
     .workspace-hero h1{color:#fff!important;font-size:2.2rem!important;margin:12px 0 8px}
     .workspace-hero p{color:#e6f1ff!important;margin:0}
-    .workspace-card{box-sizing:border-box;width:100%;max-width:none;min-height:176px;
+    .workspace-card{box-sizing:border-box;width:100%;max-width:1080px;min-height:176px;
       padding:28px 32px;border-radius:22px;background:linear-gradient(135deg,#ffffff 0%,#eaf2ff 100%);
       border:1px solid #c9d9ee;border-left:9px solid #2475dc;
       box-shadow:0 9px 0 #b9cce5,0 20px 34px rgba(22,53,91,.16);
@@ -376,7 +376,7 @@ def role_selection_page():
       </section>
     </div>
     """, unsafe_allow_html=True)
-    _, startup_button, _ = st.columns([1, 8, 1])
+    _, startup_button, _ = st.columns([1.25, 7.5, 1.25])
     with startup_button:
         if st.button("Continue as Startup  →", key="choose_startup", use_container_width=True):
             st.query_params["auth"] = "startup"
@@ -389,7 +389,7 @@ def role_selection_page():
         <p>Manage programs, review startup applications, build cohorts, connect mentors and investors, and track outcomes.</p>
       </div>
     """, unsafe_allow_html=True)
-    _, incubator_button, _ = st.columns([1, 8, 1])
+    _, incubator_button, _ = st.columns([1.25, 7.5, 1.25])
     with incubator_button:
         if st.button("Continue as Incubator  →", key="choose_incubator", use_container_width=True):
             st.query_params["auth"] = "incubator"
