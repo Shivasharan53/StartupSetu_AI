@@ -334,27 +334,55 @@ def get_incubator(s, uid):
 
 def role_selection_page():
     st.markdown("""
-    <div class="account-top">
-      <div class="site-kicker">STARTUPSETU AI · PRAGYAN AI</div>
-      <h1>Choose your workspace</h1>
-      <p>Select how you want to access StartupSetu AI.</p>
+    <style>
+    .workspace-wrap{max-width:900px;margin:2.2rem auto 3rem}
+    .workspace-hero{padding:30px 34px;border-radius:24px;color:#fff;
+      background:linear-gradient(125deg,#102a56 0%,#1559a5 58%,#0b8790 100%);
+      box-shadow:0 18px 0 #0b2447,0 28px 42px rgba(12,39,78,.24);
+      border:1px solid rgba(255,255,255,.35);margin-bottom:38px}
+    .workspace-hero .eyebrow{font-size:.72rem;letter-spacing:.16em;font-weight:800;color:#b9f5f0}
+    .workspace-hero h1{color:#fff!important;font-size:2.2rem!important;margin:12px 0 8px}
+    .workspace-hero p{color:#e6f1ff!important;margin:0}
+    .workspace-card{position:relative;padding:25px 28px 22px;border-radius:20px;
+      background:linear-gradient(145deg,#fff,#edf4ff);border:1px solid #c9d9ee;
+      box-shadow:0 8px 0 #c5d5e8,0 17px 28px rgba(22,53,91,.13);
+      margin:0 0 24px;transition:transform .2s ease,box-shadow .2s ease}
+    .workspace-card.startup{border-left:8px solid #2475dc}
+    .workspace-card.incubator{border-left:8px solid #0c9b91;background:linear-gradient(145deg,#fff,#e9faf7)}
+    .workspace-card .step{font-size:.72rem;letter-spacing:.13em;font-weight:800;color:#58708f}
+    .workspace-card h2{font-size:1.5rem!important;margin:8px 0;color:#142b4c!important}
+    .workspace-card p{margin:0;color:#52647d!important;line-height:1.6}
+    .workspace-icon{font-size:2rem;float:right}
+    @media(max-width:650px){.workspace-wrap{margin:1rem auto}.workspace-hero{padding:23px}.workspace-hero h1{font-size:1.7rem!important}.workspace-card{padding:21px}}
+    </style>
+    <div class="workspace-wrap">
+      <section class="workspace-hero">
+        <div class="eyebrow">STARTUPSETU AI · PRAGYAN AI</div>
+        <h1>Choose your workspace</h1>
+        <p>Select one workspace to continue. You can return here whenever you need.</p>
+      </section>
+      <section class="workspace-card startup">
+        <span class="workspace-icon">🚀</span>
+        <div class="step">01 · STARTUP ECOSYSTEM</div>
+        <h2>Startup Workspace</h2>
+        <p>Create and manage your startup profile, pitch, incubator applications, funding opportunities and growth updates.</p>
+      </section>
     </div>
     """, unsafe_allow_html=True)
-    left, right = st.columns(2, gap="large")
-    with left:
-        with st.container(border=True):
-            st.markdown("## 🚀 Startup")
-            st.write("Register your startup account or log in to continue to your dashboard.")
-            if st.button("Continue as Startup", key="choose_startup", use_container_width=True):
-                st.query_params["auth"] = "startup"
-                st.rerun()
-    with right:
-        with st.container(border=True):
-            st.markdown("## 🏢 Incubator")
-            st.write("Register your incubator account or log in to manage your ecosystem.")
-            if st.button("Continue as Incubator", key="choose_incubator", use_container_width=True):
-                st.query_params["auth"] = "incubator"
-                st.rerun()
+    if st.button("Continue as Startup  →", key="choose_startup", use_container_width=True):
+        st.query_params["auth"] = "startup"
+        st.rerun()
+    st.markdown("""
+      <div class="workspace-card incubator">
+        <span class="workspace-icon">🏢</span>
+        <div class="step">02 · INCUBATION ECOSYSTEM</div>
+        <h2>Incubator Workspace</h2>
+        <p>Manage programs, review startup applications, build cohorts, connect mentors and investors, and track outcomes.</p>
+      </div>
+    """, unsafe_allow_html=True)
+    if st.button("Continue as Incubator  →", key="choose_incubator", use_container_width=True):
+        st.query_params["auth"] = "incubator"
+        st.rerun()
 
 def account_access_page(account_role):
     role_title = account_role.title()
