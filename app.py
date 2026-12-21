@@ -1356,6 +1356,18 @@ def login_page():
     .about-us-orbit{position:relative;flex:0 0 190px;width:190px;height:190px;border:1px solid #ffffff44;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 55px #35c9d855,inset 0 0 30px #ffffff18}
     .about-us-orbit-core{width:112px;height:112px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,#ff8b42,#ef4b16);font-size:2.1rem;font-weight:900;color:#fff;box-shadow:0 18px 30px #07142e66;transform:rotate(-10deg)}
     .about-us-orbit i,.about-us-orbit b{position:absolute;width:13px;height:13px;border-radius:50%;background:#7ce5da;box-shadow:0 0 18px #7ce5da}.about-us-orbit i{top:15px;right:32px}.about-us-orbit b{bottom:18px;left:23px;background:#ffb36f}
+    .about-ecosystem{max-width:1180px;margin:0 auto 34px;padding:30px 28px;border:1px solid #dce7f5;border-radius:22px;background:linear-gradient(145deg,#fff,#f2f7ff);box-shadow:0 14px 32px #102a5612}
+    .about-ecosystem-heading{text-align:center;max-width:780px;margin:0 auto 24px}
+    .about-ecosystem-heading>span{font-size:.74rem;letter-spacing:.15em;font-weight:900;color:#087f91}
+    .about-ecosystem-heading h2{font-size:clamp(1.65rem,3vw,2.25rem)!important;color:#17365d!important;margin:9px 0}
+    .about-ecosystem-heading p{color:#526780!important;line-height:1.7;margin:0}
+    .about-ecosystem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .about-ecosystem-grid article{padding:21px 18px;border:1px solid #dce7f5;border-radius:16px;background:#fff;box-shadow:0 7px 0 #e3ebf5,0 13px 22px #102a560c}
+    .about-ecosystem-grid b{font-size:.68rem;letter-spacing:.08em;color:#087f91}
+    .about-ecosystem-grid h3{font-size:1.08rem!important;color:#17365d!important;margin:11px 0 8px}
+    .about-ecosystem-grid p{font-size:.9rem;line-height:1.65;color:#526780!important;margin:0}
+    @media(max-width:900px){.about-ecosystem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.about-ecosystem{padding:22px 16px}.about-ecosystem-grid{grid-template-columns:1fr}}
     .about-purpose-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:30px 0}
     .about-purpose-card{padding:30px;border-radius:18px;background:linear-gradient(145deg,#fff,#f0f5fc);border:1px solid #e1eaf5;box-shadow:0 15px 30px #102a5614;min-height:190px}
     .about-purpose-card>span{color:#087f91}.about-purpose-card h3{color:#17365d;font-size:1.35rem;margin:12px 0}.about-purpose-card p{color:#526780;line-height:1.75;margin:0}
@@ -1751,9 +1763,22 @@ hr{border-color:var(--brand-line)!important}
         <div class="about-hero-copy">
           <div class="about-hero-kicker">STARTUPSETU AI · PRAGYAN AI</div>
           <h1>About Us</h1>
-          <p>Building connections that help startups grow through incubation, mentorship, funding and a stronger innovation ecosystem.</p>
+          <p>We help startups grow through structured incubation, expert guidance, access to funding opportunities and strong mentoring support. By connecting founders, incubators, mentors, investors and ecosystem partners, StartupSetu AI makes it easier to find the right support at every stage.</p>
         </div>
       </div>
+      <section class="about-ecosystem">
+        <div class="about-ecosystem-heading">
+          <span>HOW WE HELP STARTUPS GROW</span>
+          <h2>A connected ecosystem for every stage</h2>
+          <p>From shaping an early idea to building a scalable business, founders can discover the people, programmes and opportunities they need.</p>
+        </div>
+        <div class="about-ecosystem-grid">
+          <article><b>01 · INCUBATION</b><h3>Structured incubation</h3><p>Discover incubators, startup programmes, cohorts and resources that help turn ideas into viable ventures.</p></article>
+          <article><b>02 · EXPERT GUIDANCE</b><h3>Mentoring and expertise</h3><p>Connect with experienced mentors and domain experts for practical guidance, feedback and stronger decisions.</p></article>
+          <article><b>03 · FUNDING ACCESS</b><h3>Funding opportunities</h3><p>Explore relevant grants, investor connections and funding pathways to support business growth.</p></article>
+          <article><b>04 · ECOSYSTEM</b><h3>Partnerships and community</h3><p>Build relationships with incubators, investors, partners and fellow founders in one connected ecosystem.</p></article>
+        </div>
+      </section>
       <nav class="about-subnav" aria-label="About navigation">
         <a href="#about-company">Company Profile</a>
         <a href="#about-vision">Vision &amp; Mission</a>
