@@ -1748,7 +1748,48 @@ html,body,[class*="css"],.stApp{font-family:'DM Sans',sans-serif!important}
 .status{background:#fff0e8!important;color:#a8330b!important;border:1px solid #ffd0ba!important}
 hr{border-color:var(--brand-line)!important}
 
-</style>
+/* Final About-page readability and layout correction */
+    [data-testid="stMain"] .about-hero{
+      min-height:360px!important;
+      height:auto!important;
+      width:100%!important;
+      margin:0 0 24px!important;
+      padding:56px clamp(24px,6vw,88px)!important;
+      border-radius:20px!important;
+      background:linear-gradient(112deg,rgba(9,28,59,.96),rgba(18,67,119,.88),rgba(8,127,145,.72)),url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85") center 42%/cover no-repeat!important;
+    }
+    [data-testid="stMain"] .about-hero-copy{max-width:760px!important}
+    [data-testid="stMain"] .about-hero h1{
+      color:#fff!important;-webkit-text-fill-color:#fff!important;
+      opacity:1!important;visibility:visible!important;mix-blend-mode:normal!important;
+      position:static!important;left:auto!important;animation:none!important;
+      font-size:clamp(2.3rem,4vw,3.8rem)!important;line-height:1.12!important;
+      text-shadow:0 3px 16px rgba(0,0,0,.65)!important;
+    }
+    [data-testid="stMain"] .about-hero p{
+      color:#fff!important;-webkit-text-fill-color:#fff!important;
+      opacity:1!important;visibility:visible!important;
+      font-size:1.08rem!important;line-height:1.8!important;
+      text-shadow:0 2px 10px rgba(0,0,0,.65)!important;
+    }
+    [data-testid="stMain"] .about-hero-kicker{
+      color:#8ff4ec!important;-webkit-text-fill-color:#8ff4ec!important;opacity:1!important;
+    }
+    [data-testid="stMain"] .about-ecosystem{
+      display:block!important;visibility:visible!important;opacity:1!important;
+      margin:0 auto 30px!important;max-width:1240px!important;
+    }
+    [data-testid="stMain"] .about-ecosystem-grid article,
+    [data-testid="stMain"] .about-ecosystem-grid h3,
+    [data-testid="stMain"] .about-ecosystem-grid p{
+      visibility:visible!important;opacity:1!important;
+    }
+    @media(max-width:700px){
+      [data-testid="stMain"] .about-hero{min-height:320px!important;padding:38px 24px!important}
+      [data-testid="stMain"] .about-hero h1{font-size:2.25rem!important}
+      [data-testid="stMain"] .about-hero p{font-size:1rem!important}
+    }
+    </style>
     <div class="site-nav">
       <div class="site-logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAABiCAMAAAAWXfoRAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAAASFBMVEX68ekXB0EPByPyUBemmausMxtfT3FXGBxHN1/uuKDGucisZUt3aIeGeJL1k2f5zbTsPgj0dke7sMKrSTB5SjsUBT4BAAH+SAjeS9y7AAAN/0lEQVR42u2dC3ejthKAmQE7jmsnzu6V9///0wtoNC+NADvJJm3MOT1tAIP0ad6SaIePY//7n7uP/3Xwo480Hbs/9x+7Lv30A9Kufy9AGokfC/CdEiiy/AB4D8Afzu/dAH82vQ8B+HAiDy/81V74jrfCN4Pw3QC2AJHFFMMJK5zh74xJ/GPY8tCPBEivm/9lYnV+l0qANgCC8S5Y7TrErwpO2l/oc7k5EVaIWcOnAESUpmVIppkw/n3IR74t39CkCAiH6ZEriPFpOjDZW8tghb+ZD1AKfDhgpNfjSYTGCKw6kf4tBNvPRwQQcP/c8XEchmE/IpOxAjx09hhOs4w1EAGexnv2CG3ZQ3za7Xo6dk+KF6Th19iCXwN6PRybOV0ZBuCmwTC2BbywjY/fT++vRnVu+7m0qyWB/WvXPffh6fFCALDmMyECJRbQBTccsG2A5jsgNe1petqpwRzHdsdylemPxwHtAJXHdkPiW8/z336kZn5dd0LHP3dzWAM4C9PLpQLYtQGeAkDduchgCHjuSEyI+jV1AEJ8OOHzzXsi5RsvZ3V4dhJeHtuBWLMuHCnAYxmCOwBmUK/9LQDPIaAjYrboeUCDGyDKp1lSuhjwyC9s9w5J5Mp47d0AFAFEHlhq17kaqSORNbZ1I8CX/Nu3P/12gEMMqCOP2ALYdZhqVyK3h1awHf/3pMbcHjMAfBbqdlcDdey6SrkjgA0LaEhtB/g8W+ijFjEDcDgP5/PZ3JItvWs+92uoAY4neNhHyzcdF1bnvgAkWdNGjE8qH8CmuRqp0kL7hE0S+FYe2t8MkKKEkQjbxPMMiADuORCE/VGa7uM4BCXBgf6yys4BDKJYxL53IhgLYAlaxfIMLYDaE20EyPHIy+0AS5w0Ihq0EjPAEsmON1Djn1MdbIhFPdX+kexff3niwBgnn0xQZ2UUf8u/B2UYWZiVrXEvEh1RqdMmgD3/8rW/AyCHGcUxT/ZZAVSe9MRN9yqsbIB1I+ML8FI8hr4wIiSCT2gdrgQ3A5s750IiN2KNzA0ALy/y0Le7Ac4Ez4wgADidHDhWgdCF1MZp/O8MauRXS+Z8/C54bPf5qXt+nXV9qQVQ4ulNTqS4kMCN3AgQUIxIAJC7NFQAdb+scRqf1LP8NZLtBAYYhXJASAbOxsBG986NaE8ICNsBvumH9u8DOPCQhwCpA0NywVZxls7k58eSAGKUnLiIUmyszU4SAaRTz0M1UsC4KZQog7JBhSmGz3L4cunvBsjUTisAjx7gmU4HbiQPef9nh6vlL62zknIYgabrUGUjDBCOOvDZApBcSJ8t4es7JPBegInBnYMYF1sC6B8y/VnCFhABlFIXe+Xii8+mRkMAQczQNoAFXB+4kW1hzHaAxQaavrPgsCqbH2UN3m0qlBZCJ/QuBZSFGbDADcIYBj9b1g0AyYW8sCrfGkgLwHUbSNfPaAGyScLaOOUgOocqqxVjFTm7uHpqXeLxSdFIFQlMqhEbnMgbO4+32o3cBFCcQcML68BWlb3Ur1gWxTBQFvIE2wCy3B2UPaVCjMidGinwAFl2p59ukECSu4vI4uUeFc7ZgQpc6c0nFBvE+VoyNV7q11HVmk4qkp1VeKMEqmhaBFAqWUdvYEw2UgDqi+sAexG7S+1Gbkjlphr7sZM4md5cJHCK1vYqWauDjzzgg3Mj0FRhPTsCVf1KhXo0WsqFSEp3wlRLoFL/dYAvKoXrKx1eB8hTEbAfpF6VBCB19CCXOzMBJv3KnrJzZU1KhCsVhjw5Mk+QGDNxMpWhFJlaJakK/lHZTHZAqwCN2lZu5J5yVha6VkW6BAgKoJijSXB/OTdSAHoJHKObnudHTEphXqXTFjU22vBWKqyNdVpxIlboXrwI3lNQPeNSSb/wBV+gO6Cpw0qRooQxYABSgseF6TCvzt12mTHNwzqHDxqgCiIl+YwlsMhcr3G+vAcgWZUmwGwUVcHtpMuwxgVqUj0uADRRYhHiUvUpdQRxISnVIyWZCM2xFL7LAL3Ve3Zu5HaAe1ycVDonBDPTKv1ypoFtE+5K1Q8aAEdlNiWGgy19g04pOlkrYUbKAhRntF+0gZXf9UBvBbhPCAvTnh3NhkNV8e0qn8LmC0sxwaxJmAFKOzGMpsnbW5V1dx1ToMJ68mlRAqvI79Wo9C0Aj8P5kFQtvMjBcTqU/4hTB2kgV0WQCs2UDP/Z2VUaOE+NRAAT9f2soiWoc49qpDRAaJXYrBOp4xbnRtYBHqjAPkd6UNfCZ5cidh3Qzcc6ZwhStsYSoeNOE+SoGJNMdfa2Vr2vpl7EhVTVXWbjVFhX/83KhCoIfK5SD3YjW1I5XQyp07b8ZkMwqC50amLAyQoAm7sdKlcMil8TYJCF1xFjafbRuX810dVY2lHqLwrgxbqRbblwtDCqvJ4iCbGIYOtbz3Z6YhZnZ62E1OWJhHCSH9Q9WQKowz5QGYx3+McqDd+vAHwJJpJsRWETwHDlGhefEVxjAOvcHwzAvbtRGj1Pa04zqRNUHQiuAjzraL3M7OnUJACozGAM8JnUtW/6lVsKqosALUFwqb+dI6nLndrw5Il1n9FHTkRPZqZqRlrS9eKtj8Es2SLAPpoFuRix/DiAjqBVor2rDwblTpZBO9z014oN1FGzAigOvwFQLM8pciIv4XIOYxjfAVBsYIug6peNkcNyZ2NZ3tNuE8C6/AfK4aeGCssdp0AC+3gxgqkofCTAiqCrI9QLZcysGT5dqtmcfgfpQkuMFgCafFsDtCMVANQ19grgW7wcxmj2xwLUBJOtXTmA+3oN37Q+1WgvLbDcLdlAuyDmaArh3o2EEsjrPmuHxqXoimAnbqS3qd77AGoZ/KUXcNXzk1TadolLXlKklvhOP/s9/4XB7OZeQvEhXDso5dJQhSkhOeQb6ojgOVrLkW3ja1HthSW+tIIcVlfU2/V6lLjQ6em/w8XxOunQycMEsawyz9zzn85/UdM45o6fJwvI8z95PXy1chUOEK5UtOvHq5Xla4vMk1v83t6PAcFeDFSXW3sT/CWgOhQSdmjseeBNA34KGRZeNYfmYYfmN37GNgdY2bjJ16G1Tai0/K6dNBYdRNMlK7tFlvczNObv/+JWr6Z4bLye7ge4bbvNv2iv3OfseDNI/tZ2vP8QwC8atsd21wfArwb4UOEHwH8rwP4B8H02kAH+6M8/3S+BYwLfPb49hrKo6fYDu+vjeNfxAPgA+AD4APgA6I/RM32DtuHHNQM/rUdd/DL8Dgin5Qr4Yfw+qUNd1Oy8m/qrCc7zLLgMZetAfF6PuupdMqnwxQhxsQ0ZyjZ8amrlkwHyRt1Pe9/9APGKFuA00lvk2E4nfSpATDJzRnNt30aF509T2KtpHUeeaZapMPhwtbIAi+qW747B1xJEUAIIdjw3AkzgZ0U/mGBnpR34BbRbKX2XMOYugDTfj4bmpwI0Rse8bY4p0A4gDar6yXRXFTpMJ6uBz8/DcidfV6qK/H4sH4lDdRFoYcOCO6ab0NhD1MGa6gk/mYTVWoz8JhbnEKCXcCcBU/unXtjoIC9bRBaTMt5ZQrAYosoYoL1Xi0kRLDlL3ynUjq18bqrsi9zghwyzvIC+XErcGJRFR6rJaD/aGQPMnyda9IkAuqepig9QXouiPKG2ZQtRABdjMQ8yA9TP5RUuVh+DLjkVxsXwprIP5psB6G1pjdYBTMsAZ3Gz4RU5OHQtKdvD2LbWAPk0Jn4EarvhAJZFuqpLst4GQoJqNBoOBr21Qt6coNWmhHfk0+FOgNkIGXsihsE+o8gnqWLdDQ1QdBO1NGl5q6xP8Qi8fKgBcMFnaIBmYHyvrDdP2o55gNjMiDNA/Td3ddZWVMKGdFm9EWPxmO8to4vFMKIYpsUwJhUTkRqSZkWfe6RkALBIHRpvgdaHkg0pY6me6iXQdE+bZ7LHqCJUMA1RJhjFv7BLC7pX3GrijSLW/a0CZLvf0h1nx8hUGEc+t0CbdloTlzUEUKcYGEQnTSeCLp1zHdDDgMaE5M/s0sJBSG1+V4YtiwDN4Bq5iuPAWwBeybKpeIUA6liH4l/a1AiG9XUVoLZxFUCt+agssLX8WNYvQiKYzYQGkaAlICGYFf/aBIhxIL0AMOkiDPtxVJ0AsqFotNXnzlnJa9vs40CtsryvXgCiK4YogPq+InUFTdMTIi9tzXo8A8TrDRK4ApCeqjpuHXb+obkpLj5sAxikclaF0RVD0PtTHd6k4h6h6Qn5S9/ZleYPmiwCxJsBinayrTCeEExw5IILawPxugpQfcQcfeBqBQmT/ti4Niz8zSO2Jikt5aqlfFE+RrQM0HqANYDX0jb7VXS0NbGk7Ab7kzZAbAPk75brr8DHACmQlZ6jzY/nE1iC3MVkXwC6gLgGmG4HqEYInFXSnrkeJ7xdhTl6M2ttFwEC7/9xNdn8NgKEK9UmVLliEyBno7cAvKJkD/KxikWA2f9i8onjJoCMRb0O46wIzb5s7Z9VyE1J2krVGVQ4rM2cjQNL0ngbwCtZGLMcC33BGl3ZQGrKWAVNywB1iSWhjgwrZ8oK7ystKsS9IsDyzJDoSakuWIDgRww0QFgHWBpKo5pse1zGJmWa2gtL9xcBXosDmbMZY7RTXZGifAqbGWhamZyiUNA79qCh/mE6eMf5/3uxWJhN+n+FYi5UURaqAD9424ITqZNgUz+ry5YYTyGbQuXy7KMr0blpD/fL1s3r89huOZs+mULB8D2r/liYF/4px1w1SI1Cx93zwj+JH++cfAC8c9K09skPgDdpcCnJPgDeO2f6EWuO/g9epmq7eh7ieAAAAABJRU5ErkJggg==" alt="PragyanAI logo"></div>
       <nav class="site-links">
@@ -1762,8 +1803,8 @@ hr{border-color:var(--brand-line)!important}
       <div class="about-hero">
         <div class="about-hero-copy">
           <div class="about-hero-kicker">STARTUPSETU AI · PRAGYAN AI</div>
-          <h1>About Us</h1>
-          <p>We help startups grow through structured incubation, expert guidance, access to funding opportunities and strong mentoring support. By connecting founders, incubators, mentors, investors and ecosystem partners, StartupSetu AI makes it easier to find the right support at every stage.</p>
+          <h1>About StartupSetu AI</h1>
+          <p>StartupSetu AI, powered by Pragyan AI, is a digital platform that helps founders discover incubators, connect with experienced mentors, explore funding opportunities, and find startup programmes and ecosystem partners. Our goal is to make the right support easier to discover and access at every stage of a startup journey.</p>
         </div>
       </div>
       <section class="about-ecosystem">
