@@ -2576,9 +2576,42 @@ def startup_profile_page(s, u):
         goals = st.text_area("Company Goals *", p.goals if p else "", height=180,
             placeholder="Describe your short-term, medium-term and long-term goals. Include measurable targets, milestones, timelines, customer or market growth, product development and the impact you aim to achieve.")
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
-        st.markdown("### 8. Founders and team")
-        team = st.text_area("Founders, roles and team capability *", p.founding_team if p else "", height=110,
-            placeholder="List founder names, roles, relevant experience, and key team capabilities.")
+        st.markdown("### 8. Founders")
+        existing_founders = []
+        existing_team_notes = ""
+        if p and p.founding_team:
+            try:
+                saved_team_data = json.loads(p.founding_team)
+                if isinstance(saved_team_data, dict):
+                    existing_founders = saved_team_data.get("founders", [])
+                    existing_team_notes = saved_team_data.get("other_team_members", "")
+                else:
+                    existing_team_notes = p.founding_team
+            except (ValueError, TypeError):
+                existing_team_notes = p.founding_team
+        founder_count = st.selectbox("Number of founders", [1, 2, 3, 4, 5],
+            index=min(max(len(existing_founders), 1), 5) - 1,
+            help="Add details for each founder separately.")
+        founder_profiles = []
+        for founder_index in range(founder_count):
+            saved_founder = existing_founders[founder_index] if founder_index < len(existing_founders) and isinstance(existing_founders[founder_index], dict) else {}
+            st.markdown(f"**Founder {founder_index + 1}**")
+            founder_name = st.text_input("Founder name *", saved_founder.get("name", ""), key=f"founder_name_{founder_index}", placeholder="Full name")
+            founder_linkedin = st.text_input("LinkedIn URL", saved_founder.get("linkedin_url", ""), key=f"founder_linkedin_{founder_index}", placeholder="https://www.linkedin.com/in/username")
+            founder_website = st.text_input("Website URL", saved_founder.get("website_url", ""), key=f"founder_website_{founder_index}", placeholder="https://example.com")
+            founder_email = st.text_input("Email", saved_founder.get("email", ""), key=f"founder_email_{founder_index}", placeholder="name@example.com")
+            founder_phone = st.text_input("Phone", saved_founder.get("phone", ""), key=f"founder_phone_{founder_index}", placeholder="+91 98765 43210")
+            founder_education = st.text_area("Educational background", saved_founder.get("education", ""), key=f"founder_education_{founder_index}", height=75, placeholder="Degree, institution and year")
+            founder_certification = st.text_area("Additional certifications or information", saved_founder.get("certifications", ""), key=f"founder_certification_{founder_index}", height=75, placeholder="Certifications, awards or other relevant information")
+            founder_experience = st.text_area("Experience", saved_founder.get("experience", ""), key=f"founder_experience_{founder_index}", height=90, placeholder="Relevant work experience, projects and achievements")
+            founder_company_work = st.text_area("Company work and responsibilities", saved_founder.get("company_work", ""), key=f"founder_company_work_{founder_index}", height=90, placeholder="What this founder works on in the company")
+            founder_roles = st.text_area("Key roles", saved_founder.get("key_roles", ""), key=f"founder_roles_{founder_index}", height=75, placeholder="For example: CEO, Product, Technology, Finance or Marketing")
+            founder_profiles.append({"name": founder_name.strip(), "linkedin_url": founder_linkedin.strip(), "website_url": founder_website.strip(), "email": founder_email.strip(), "phone": founder_phone.strip(), "education": founder_education.strip(), "certifications": founder_certification.strip(), "experience": founder_experience.strip(), "company_work": founder_company_work.strip(), "key_roles": founder_roles.strip()})
+            if founder_index < founder_count - 1:
+                st.divider()
+        st.markdown("### Other Team Members")
+        team = st.text_area("Other team members and their roles", existing_team_notes, height=110,
+            placeholder="Add employees, advisors, their roles and key capabilities.")
         st.markdown("</div>",unsafe_allow_html=True)
         st.caption("* Required. Do not enter passwords, bank details, or confidential personal information.")
         save = st.form_submit_button("Save company profile", use_container_width=True)
@@ -2609,28 +2642,48 @@ def startup_profile_page(s, u):
             ("Business model", model if model != "Select a business model" else ""), ("Website / public profile URL", website),
             ("Contact person name", contact_person_name), ("Company contact email", contact_email), ("Company contact phone number", contact_phone),
             ("Primary problem", primary_problem), ("Secondary problem", secondary_problem), ("Brief about solution", solution_brief), ("Detailed solution", solution), ("TAM", tam), ("SAM", sam), ("SOM", som), ("Target market description", market), ("Brief about startup", brief_about),
-            ("Vision", vision), ("Mission", mission), ("Goals", goals), ("Founders and team", team)
+            ("Vision", vision), ("Mission", mission), ("Goals", goals)
         ]:
             if not value or not value.strip():
                 missing.append(label)
         valid_url = bool(re.match(r"^https?://[^\s.]+(?:\.[^\s.]+)+", website.strip(), re.I)) if website else False
         valid_email = bool(re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$", contact_email.strip())) if contact_email else False
         valid_phone = bool(re.match(r"^\+?[0-9][0-9\s().-]{7,19}$", contact_phone.strip())) if contact_phone else False
-        if missing:
-            st.error("Please complete all required fields: " + ", ".join(missing))
+        missing_founders = [f"Founder {i + 1} name" for i, founder in enumerate(founder_profiles) if not founder["name"]]
+        founder_url_errors = []
+        founder_email_errors = []
+        founder_phone_errors = []
+        for i, founder in enumerate(founder_profiles, start=1):
+            for field_label in ("linkedin_url", "website_url"):
+                url_value = founder[field_label]
+                if url_value and not re.match(r"^https?://[^\\s.]+(?:\\.[^\\s.]+)+", url_value, re.I):
+                    founder_url_errors.append(f"Founder {i} {field_label.replace('_', ' ')}")
+            if founder["email"] and not re.match(r"^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$", founder["email"]):
+                founder_email_errors.append(f"Founder {i} email")
+            if founder["phone"] and not re.match(r"^\\+?[0-9][0-9\\s().-]{7,19}$", founder["phone"]):
+                founder_phone_errors.append(f"Founder {i} phone")
+        team_data = json.dumps({"founders": founder_profiles, "other_team_members": team.strip()})
+        if missing or missing_founders:
+            st.error("Please complete all required fields: " + ", ".join(missing + missing_founders))
         elif not valid_url:
             st.error("Enter a valid public URL starting with https:// or http://.")
         elif not valid_email:
             st.error("Enter a valid company contact email address.")
         elif not valid_phone:
             st.error("Enter a valid phone number with country code, for example +91 98765 43210.")
+        elif founder_url_errors:
+            st.error("Enter valid founder URLs starting with https:// or http:// for: " + ", ".join(founder_url_errors))
+        elif founder_email_errors:
+            st.error("Enter valid email addresses for: " + ", ".join(founder_email_errors))
+        elif founder_phone_errors:
+            st.error("Enter valid phone numbers for: " + ", ".join(founder_phone_errors))
         else:
             optional_urls = {"LinkedIn URL": linkedin_url, "Other social media URL": social_media_url}
             invalid_optional = [label for label, url in optional_urls.items() if url.strip() and not re.match(r"^https?://[^\\s.]+(?:\\.[^\\s.]+)+", url.strip(), re.I)]
             if invalid_optional:
                 st.error("Enter valid URLs starting with https:// or http:// for: " + ", ".join(invalid_optional))
                 return
-            values = dict(company_name=startup_name.strip(), registered_company=registered_company.strip(), startup_name=startup_name.strip(), year_registered=int(year_registered), brief_about=brief_about.strip(), about=primary_problem.strip(), primary_problem=primary_problem.strip(), secondary_problem=secondary_problem.strip(), problem_list=json.dumps([primary_problem.strip(), secondary_problem.strip()]), solution=solution.strip(), solution_brief=solution_brief.strip(), solution_type=solution_type, solution_problem_scope=solution_problem_scope, market=market.strip(), tam=tam.strip(), sam=sam.strip(), som=som.strip(), vision=vision.strip(), mission=mission.strip(), goals=goals.strip(), website=website.strip(), linkedin_url=linkedin_url.strip(), social_media_url=social_media_url.strip(), contact_person_name=contact_person_name.strip(), contact_email=contact_email.strip(), contact_phone=contact_phone.strip(), founding_team=team.strip(),
+            values = dict(company_name=startup_name.strip(), registered_company=registered_company.strip(), startup_name=startup_name.strip(), year_registered=int(year_registered), brief_about=brief_about.strip(), about=primary_problem.strip(), primary_problem=primary_problem.strip(), secondary_problem=secondary_problem.strip(), problem_list=json.dumps([primary_problem.strip(), secondary_problem.strip()]), solution=solution.strip(), solution_brief=solution_brief.strip(), solution_type=solution_type, solution_problem_scope=solution_problem_scope, market=market.strip(), tam=tam.strip(), sam=sam.strip(), som=som.strip(), vision=vision.strip(), mission=mission.strip(), goals=goals.strip(), website=website.strip(), linkedin_url=linkedin_url.strip(), social_media_url=social_media_url.strip(), contact_person_name=contact_person_name.strip(), contact_email=contact_email.strip(), contact_phone=contact_phone.strip(), founding_team=team_data,
                           domain=domain, business_model=model)
             if p:
                 for key, value in values.items():
