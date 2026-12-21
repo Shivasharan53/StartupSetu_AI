@@ -2648,21 +2648,35 @@ def startup_profile_page(s, u):
         st.markdown("</div>",unsafe_allow_html=True)
         st.caption("* Required. Do not enter passwords, bank details, or confidential personal information.")
         save = st.button("Save company profile", use_container_width=True, type="primary")
-        # Keep both profile form actions visually consistent: one solid blue, no orange frame or gradient.
+        # Match the company-profile save action to the dashboard's blue navigation buttons.
         st.markdown("""<style>
-        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] button,
-        [data-testid="stMain"] .st-key-profile [data-testid="stFormSubmitButton"] button:hover,
-        [data-testid="stMain"] .st-key-profile [data-testid="stFormSubmitButton"] button:focus,
-        [data-testid="stMain"] .st-key-profile [data-testid="stFormSubmitButton"] button:active {
-            background: #174f9b !important;
+        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button,
+        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button:hover,
+        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button:focus,
+        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button:focus-visible,
+        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button:active {
+            appearance: none !important;
+            background: #1768dc !important;
+            background-color: #1768dc !important;
             background-image: none !important;
-            border: 1px solid #174f9b !important;
+            border: 1px solid #1768dc !important;
+            border-radius: 10px !important;
             color: #ffffff !important;
             box-shadow: none !important;
             outline: none !important;
+            min-height: 46px !important;
         }
-        [data-testid="stMain"] .st-key-profile [data-testid="stFormSubmitButton"] button * {
+        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button:hover {
+            background: #1257bd !important;
+            background-color: #1257bd !important;
+            border-color: #1257bd !important;
+        }
+        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button *,
+        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button p,
+        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button span,
+        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button div {
             background: transparent !important;
+            background-color: transparent !important;
             background-image: none !important;
             color: #ffffff !important;
             -webkit-text-fill-color: #ffffff !important;
