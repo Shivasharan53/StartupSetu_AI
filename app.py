@@ -2553,7 +2553,7 @@ def startup_profile_page(s, u):
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
         st.markdown("### 4. Solution")
         solution_brief = st.text_area("Brief About Solution *", (p.solution_brief or "") if p else "", height=120, placeholder="Briefly explain your proposed solution, how it works, and how it addresses the primary and secondary problems.")
-        solution_type = st.radio("Type of Solution *", ["Product", "Service", "Both"], index=["Product", "Service", "Both"].index(p.solution_type) if p and p.solution_type in ["Product", "Service", "Both"] else 0, horizontal=True)
+        solution_type = st.selectbox("Type of Solution *", ["Product", "Service", "Both"], index=["Product", "Service", "Both"].index(p.solution_type) if p and p.solution_type in ["Product", "Service", "Both"] else 0, help="Select the type that best describes your solution.")
         solution = st.text_area("Detailed Solution *", (p.solution or p.mission or "") if p else "", height=160, placeholder="Describe the solution in detail, including its key features, delivery method, and how customers will use it.")
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
         st.markdown("### 5. Market")
