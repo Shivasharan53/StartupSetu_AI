@@ -222,6 +222,38 @@ hr{border-color:var(--line)}
 
 /* Dashboard visual system: bright cards, consistent contrast and clear hierarchy */
 .dashboard-welcome{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;min-height:150px;padding:25px 30px;margin:0 0 20px;border-radius:20px;background:linear-gradient(112deg,#102a56 0%,#174b91 62%,#087eae 100%);box-shadow:0 14px 32px #102a5625;color:#fff}
+
+/* Startup dashboard: one consistent blue colour throughout */
+body:has(.dashboard-welcome) .dashboard-welcome{background:#174b91!important}
+body:has(.dashboard-welcome) .dashboard-kicker,
+body:has(.dashboard-welcome) .welcome-next span{color:#d9eaff!important}
+body:has(.dashboard-welcome) .stat-blue,
+body:has(.dashboard-welcome) .stat-purple,
+body:has(.dashboard-welcome) .stat-green,
+body:has(.dashboard-welcome) .stat-amber{
+ background:#fff!important;border-color:#c9dcf8!important
+}
+body:has(.dashboard-welcome) .stat-blue .stat-symbol,
+body:has(.dashboard-welcome) .stat-purple .stat-symbol,
+body:has(.dashboard-welcome) .stat-green .stat-symbol,
+body:has(.dashboard-welcome) .stat-amber .stat-symbol,
+body:has(.dashboard-welcome) .quick-blue,
+body:has(.dashboard-welcome) .quick-purple,
+body:has(.dashboard-welcome) .quick-green,
+body:has(.dashboard-welcome) .empty-icon{
+ background:#e6f1ff!important;color:#2463eb!important
+}
+body:has(.dashboard-welcome) .readiness-mark.done,
+body:has(.dashboard-welcome) .readiness-mark.todo{
+ background:#e6f1ff!important;color:#2463eb!important
+}
+body:has(.dashboard-welcome) [data-testid="stProgressBar"]>div>div{
+ background:#2463eb!important
+}
+body:has(.dashboard-welcome) .dashboard-section-title>span,
+body:has(.dashboard-welcome) .completion-number,
+body:has(.dashboard-welcome) .portfolio-number{color:#2463eb!important}
+
 .dashboard-welcome>div:first-child{position:relative;z-index:2;max-width:65%}
 .dashboard-welcome h2{color:#fff!important;font-size:1.65rem!important;margin:3px 0 8px!important}
 .dashboard-welcome p{color:#e7f1ff!important;line-height:1.55;margin:0!important;max-width:650px}
@@ -2212,11 +2244,11 @@ def startup_dashboard(s, u):
     with k1:
         st.markdown(f'<div class="dash-stat stat-blue"><span class="stat-symbol">◉</span><small>PROFILE STATUS</small><strong>{"Complete" if profile else "Start here"}</strong><em>{"Profile created" if profile else "Action required"}</em></div>', unsafe_allow_html=True)
     with k2:
-        st.markdown(f'<div class="dash-stat stat-purple"><span class="stat-symbol">▤</span><small>APPLICATIONS</small><strong>{len(applications)}</strong><em>Total submitted</em></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="dash-stat stat-blue"><span class="stat-symbol">▤</span><small>APPLICATIONS</small><strong>{len(applications)}</strong><em>Total submitted</em></div>', unsafe_allow_html=True)
     with k3:
-        st.markdown(f'<div class="dash-stat stat-green"><span class="stat-symbol">✓</span><small>SHORTLISTED</small><strong>{selected}</strong><em>Selected by incubators</em></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="dash-stat stat-blue"><span class="stat-symbol">✓</span><small>SHORTLISTED</small><strong>{selected}</strong><em>Selected by incubators</em></div>', unsafe_allow_html=True)
     with k4:
-        st.markdown(f'<div class="dash-stat stat-amber"><span class="stat-symbol">★</span><small>ACTIVE GRANTS</small><strong>{active_grants}</strong><em>Available listings</em></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="dash-stat stat-blue"><span class="stat-symbol">★</span><small>ACTIVE GRANTS</small><strong>{active_grants}</strong><em>Available listings</em></div>', unsafe_allow_html=True)
 
     st.markdown('<div class="dashboard-section-title"><span>01</span><h3>Your startup readiness</h3><p>Complete these steps to present a stronger application.</p></div>', unsafe_allow_html=True)
     left,right = st.columns([1.08,.92], gap="large")
@@ -2240,7 +2272,7 @@ def startup_dashboard(s, u):
                     counts[status] = counts.get(status, 0) + 1
                 df = pd.DataFrame({"Status": list(counts.keys()), "Applications": list(counts.values())})
                 fig = px.pie(df, names="Status", values="Applications", hole=.68,
-                             color_discrete_sequence=["#2463eb","#21a179","#f2a93b","#8b75d6","#94a3b8"])
+                             color_discrete_sequence=["#2463eb"] * len(df))
                 fig.update_layout(margin=dict(t=8,b=8,l=8,r=8),legend_title_text="",font=dict(color="#263b59"),
                                   paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)",height=250)
                 st.plotly_chart(fig,use_container_width=True,config={"displayModeBar":False})
@@ -2270,12 +2302,12 @@ def startup_dashboard(s, u):
                 st.session_state["startup_nav"]="Company Details"; st.rerun()
     with b:
         with st.container(border=True):
-            st.markdown('<div class="quick-icon quick-purple">⌕</div><h4>Incubator discovery</h4><p>Find programmes that match your startup focus.</p>',unsafe_allow_html=True)
+            st.markdown('<div class="quick-icon quick-blue">⌕</div><h4>Incubator discovery</h4><p>Find programmes that match your startup focus.</p>',unsafe_allow_html=True)
             if st.button("Explore incubators  →",key="dash_incubators",use_container_width=True):
                 st.session_state["startup_nav"]="Incubator Directory"; st.rerun()
     with d:
         with st.container(border=True):
-            st.markdown(f'<div class="quick-icon quick-green">▤</div><h4>Onboarding documents</h4><p>{len(docs)} document(s) currently uploaded. Manage your supporting files.</p>',unsafe_allow_html=True)
+            st.markdown(f'<div class="quick-icon quick-blue">▤</div><h4>Onboarding documents</h4><p>{len(docs)} document(s) currently uploaded. Manage your supporting files.</p>',unsafe_allow_html=True)
             if st.button("Manage documents  →",key="dash_docs",use_container_width=True):
                 st.session_state["startup_nav"]="Onboarding Documents"; st.rerun()
 
