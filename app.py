@@ -271,6 +271,62 @@ hr{border-color:var(--line)}
 .portfolio-facts span{display:flex;justify-content:space-between;gap:10px}
 .portfolio-facts b{color:#1d3657}
 @media(max-width:900px){.dashboard-welcome{align-items:flex-start;flex-direction:column;padding:22px}.dashboard-welcome>div:first-child{max-width:100%}.welcome-next{border-left:0;border-top:1px solid #ffffff55;padding:12px 0 0;width:100%}.welcome-orbit{font-size:5rem;right:15px}.dashboard-section-title p{width:100%;margin-left:0}}
+
+/* FINAL ACCESSIBILITY PASS: prevent dark alert bars and low-contrast text. */
+[data-testid="stMain"] [data-testid="stAlert"],
+[data-testid="stMain"] [data-testid="stAlertContent"],
+[data-testid="stMain"] [role="alert"],
+[data-testid="stMain"] .stAlert,
+[data-testid="stMain"] .stAlertContainer {
+    background:#eef5ff!important;
+    background-color:#eef5ff!important;
+    color:#19375f!important;
+    border:1px solid #c9dcf4!important;
+    border-radius:12px!important;
+    opacity:1!important;
+    filter:none!important;
+}
+[data-testid="stMain"] [data-testid="stAlert"] *,
+[data-testid="stMain"] [data-testid="stAlertContent"] *,
+[data-testid="stMain"] [role="alert"] *,
+[data-testid="stMain"] .stAlert *,
+[data-testid="stMain"] .stAlertContainer * {
+    color:#19375f!important;
+    -webkit-text-fill-color:#19375f!important;
+    opacity:1!important;
+    text-shadow:none!important;
+    filter:none!important;
+}
+[data-testid="stMain"] [data-testid="stAlert"] svg,
+[data-testid="stMain"] [role="alert"] svg {color:#2463eb!important;fill:#2463eb!important}
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] li,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] span {
+    color:#40536d;
+    opacity:1!important;
+}
+[data-testid="stMain"] .workspace-page-heading h1,
+[data-testid="stMain"] .workspace-page-heading p,
+[data-testid="stMain"] .workspace-page-heading .workspace-page-kicker {
+    opacity:1!important;
+    text-shadow:none!important;
+}
+[data-testid="stMain"] .profile-guidance,
+[data-testid="stMain"] .profile-guidance *,
+[data-testid="stMain"] .dashboard-note,
+[data-testid="stMain"] .dashboard-note * {
+    opacity:1!important;
+    -webkit-text-fill-color:currentColor!important;
+}
+[data-testid="stMain"] [data-testid="stNotification"] {
+    background:#eef5ff!important;
+    color:#19375f!important;
+}
+[data-testid="stMain"] [data-testid="stNotification"] * {
+    color:#19375f!important;
+    opacity:1!important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
