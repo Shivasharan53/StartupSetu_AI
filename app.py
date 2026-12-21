@@ -210,7 +210,7 @@ hr{border-color:var(--line)}
 [data-testid="stMain"] [data-testid="stMetric"]{background:linear-gradient(180deg,#fff,#f8fbff)!important;border:1px solid #dce7f5!important;border-radius:16px!important;box-shadow:0 7px 20px #17345d0b!important}
 [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]{background:#fff!important;border:1px solid #dce6f2!important;box-shadow:0 6px 18px #17345d0a!important}
 [data-testid="stMain"] [data-testid="stProgressBar"]>div{background:#e5edf8!important;border-radius:20px!important}
-[data-testid="stMain"] [data-testid="stProgressBar"]>div>div{background:linear-gradient(90deg,#2463eb,#38a4dc)!important;border-radius:20px!important}
+[data-testid="stMain"] [data-testid="stProgressBar"]>div>div{background:#2463eb!important;border-radius:20px!important}
 [data-testid="stMain"] [data-testid="stDataFrame"]{background:#fff!important}
 .profile-guidance{display:flex;flex-direction:column;gap:5px;padding:15px 18px;margin:0 0 18px;background:#eaf3ff;border:1px solid #cbdff8;border-left:4px solid #2463eb;border-radius:12px;color:#19375f}
 .profile-guidance strong{color:#12366b;font-size:.95rem}
@@ -221,7 +221,7 @@ hr{border-color:var(--line)}
 [data-testid="stSidebar"] [data-testid="stRadio"] label p{color:#f3f7ff!important}
 
 /* Dashboard visual system: bright cards, consistent contrast and clear hierarchy */
-.dashboard-welcome{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;min-height:150px;padding:25px 30px;margin:0 0 20px;border-radius:20px;background:linear-gradient(112deg,#102a56 0%,#174b91 62%,#087eae 100%);box-shadow:0 14px 32px #102a5625;color:#fff}
+.dashboard-welcome{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;min-height:150px;padding:25px 30px;margin:0 0 20px;border-radius:20px;background:#174b91;box-shadow:0 14px 32px #102a5625;color:#fff}
 
 /* Startup dashboard: one consistent blue colour throughout */
 body:has(.dashboard-welcome) .dashboard-welcome{background:#174b91!important}
@@ -267,10 +267,8 @@ body:has(.dashboard-welcome) .portfolio-number{color:#2463eb!important}
 .dash-stat strong{display:block;font-family:'Manrope',sans-serif;font-size:1.55rem;line-height:1.2;font-weight:850;color:#142b4c}
 .dash-stat em{display:block;font-size:.76rem;font-style:normal;color:#60728a;margin-top:5px}
 .stat-symbol{float:right;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;font-size:1.2rem;font-weight:800}
-.stat-blue{background:linear-gradient(145deg,#fff,#edf5ff);border-color:#c9defc}.stat-blue .stat-symbol{background:#dcecff;color:#2463eb}
-.stat-purple{background:linear-gradient(145deg,#fff,#f5f0ff);border-color:#e1d6ff}.stat-purple .stat-symbol{background:#e9ddff;color:#7545d6}
-.stat-green{background:linear-gradient(145deg,#fff,#edfbf4);border-color:#c9efdc}.stat-green .stat-symbol{background:#d9f6e7;color:#15945d}
-.stat-amber{background:linear-gradient(145deg,#fff,#fff8e9);border-color:#f5e4bd}.stat-amber .stat-symbol{background:#ffefc9;color:#bd7b0b}
+.stat-blue,.stat-purple,.stat-green,.stat-amber{background:#fff;border-color:#c9dcf8}
+.stat-blue .stat-symbol,.stat-purple .stat-symbol,.stat-green .stat-symbol,.stat-amber .stat-symbol{background:#e6f1ff;color:#2463eb}
 .dashboard-section-title{display:flex;align-items:baseline;gap:10px;margin:25px 0 12px;flex-wrap:wrap}
 .dashboard-section-title>span{font-size:.68rem;font-weight:850;color:#2463eb;letter-spacing:.1em}
 .dashboard-section-title h3{font-size:1.12rem!important;margin:0!important;color:#142b4c!important}
@@ -2342,7 +2340,7 @@ def incubator_dashboard(s, u, inc):
                     counts[status]=counts.get(status,0)+1
                 df=pd.DataFrame({"Status":list(counts.keys()),"Applications":list(counts.values())})
                 fig=px.bar(df,x="Status",y="Applications",color="Status",text="Applications",
-                           color_discrete_sequence=["#2463eb","#21a179","#f2a93b","#8b75d6"])
+                           color_discrete_sequence=["#2463eb"])
                 fig.update_layout(margin=dict(t=10,b=10,l=8,r=8),showlegend=False,paper_bgcolor="rgba(0,0,0,0)",
                                   plot_bgcolor="rgba(0,0,0,0)",font=dict(color="#263b59"),height=260)
                 st.plotly_chart(fig,use_container_width=True,config={"displayModeBar":False})
