@@ -573,6 +573,8 @@ section[data-testid="stSidebar"], [data-testid="collapsedControl"]{display:none!
  [data-testid="stMain"] [data-testid="stRadio"] [role="radiogroup"] label{padding:6px 9px!important}
 }
 
+.st-key-workspace_navigation [data-testid="stButton"] > button, .st-key-workspace_navigation [data-testid="stButton"] > button:hover, .st-key-workspace_navigation [data-testid="stButton"] > button:focus, .st-key-workspace_navigation [data-testid="stButton"] > button:active { background:#1768dc!important; background-image:none!important; background-color:#1768dc!important; border-color:#1768dc!important; color:#fff!important; }
+.st-key-workspace_navigation [data-testid="stButton"] > button *, .st-key-workspace_navigation [data-testid="stButton"] > button p, .st-key-workspace_navigation [data-testid="stButton"] > button span, .st-key-workspace_navigation [data-testid="stButton"] > button div { background:transparent!important; background-image:none!important; background-color:transparent!important; color:#fff!important; -webkit-text-fill-color:#fff!important; opacity:1!important; }
 /* Consistent single-colour workspace navigation buttons */
 .st-key-workspace_navigation [data-testid="stButton"] > button{
  min-height:44px;border-radius:10px!important;font-size:.84rem!important;
