@@ -1262,6 +1262,23 @@ def login_page():
     .site-hero .site-kicker{color:#72e0d8}
     .site-hero h1{font-size:2.9rem!important;line-height:1.12;color:#fff!important;max-width:760px;margin:0 0 18px;text-shadow:0 5px 18px #0005}
     .site-hero p{font-size:1.08rem;line-height:1.75;color:#e7f2ff!important;max-width:650px}
+    /* High-contrast landing hero text: protect it from global Streamlit theme rules. */
+    [data-testid="stMain"] section.site-hero .site-hero-inner h1,
+    section.site-hero .site-hero-inner h1{
+      color:#fff!important;-webkit-text-fill-color:#fff!important;
+      opacity:1!important;visibility:visible!important;mix-blend-mode:normal!important;
+      text-shadow:0 4px 18px rgba(0,0,0,.68)!important;font-weight:850!important;
+    }
+    [data-testid="stMain"] section.site-hero .site-hero-inner p,
+    section.site-hero .site-hero-inner p{
+      color:#f3f7ff!important;-webkit-text-fill-color:#f3f7ff!important;
+      opacity:1!important;visibility:visible!important;
+      text-shadow:0 2px 10px rgba(0,0,0,.6)!important;
+    }
+    [data-testid="stMain"] section.site-hero .site-hero-inner .site-kicker,
+    section.site-hero .site-hero-inner .site-kicker{
+      color:#8ff4ec!important;-webkit-text-fill-color:#8ff4ec!important;opacity:1!important;
+    }
     .site-section{padding:30px 0 22px;scroll-margin-top:100px}
     .site-section h2{font-size:1.8rem!important;margin:4px 0 15px}
     .site-lead{font-size:1rem;line-height:1.8;max-width:950px}
