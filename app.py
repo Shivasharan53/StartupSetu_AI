@@ -2541,7 +2541,7 @@ def startup_profile_page(s, u):
             if invalid_optional:
                 st.error("Enter valid URLs starting with https:// or http:// for: " + ", ".join(invalid_optional))
                 return
-            values = dict(company_name=startup_name.strip(), registered_company=registered_company.strip(), startup_name=startup_name.strip(), year_registered=int(year_registered), brief_about=brief_about.strip(), about=primary_problem.strip(), primary_problem=primary_problem.strip(), secondary_problem=secondary_problem.strip(), problem_list=json.dumps([primary_problem.strip(), secondary_problem.strip()]), solution=solution.strip(), market=market.strip(), tam=tam.strip(), sam=sam.strip(), som=som.strip(), brief_about=brief_about.strip(), vision=vision.strip(),
+            values = dict(company_name=startup_name.strip(), registered_company=registered_company.strip(), startup_name=startup_name.strip(), year_registered=int(year_registered), brief_about=brief_about.strip(), about=primary_problem.strip(), primary_problem=primary_problem.strip(), secondary_problem=secondary_problem.strip(), problem_list=json.dumps([primary_problem.strip(), secondary_problem.strip()]), solution=solution.strip(), market=market.strip(), tam=tam.strip(), sam=sam.strip(), som=som.strip(), vision=vision.strip(),
                           mission=solution.strip(), website=website.strip(), linkedin_url=linkedin_url.strip(), social_media_url=social_media_url.strip(), contact_person_name=contact_person_name.strip(), contact_email=contact_email.strip(), contact_phone=contact_phone.strip(), founding_team=team.strip(),
                           domain=domain, business_model=model)
             if p:
