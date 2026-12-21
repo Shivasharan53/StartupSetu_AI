@@ -2483,9 +2483,11 @@ def startup_profile_page(s, u):
         st.markdown("### 6. Brief About")
         brief_about = st.text_area("Brief about your startup *", (p.brief_about or "") if p else "", height=75, max_chars=300, placeholder="In 1–2 lines, explain what your startup does and whom it serves.")
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
-        st.markdown("### 7. Company vision")
-        vision = st.text_area("Vision *", p.vision if p else "", height=90,
-            placeholder="What long-term change do you want your company to create?")
+        st.markdown("### 7. Vision and Mission")
+        vision = st.text_area("Company Vision *", p.vision if p else "", height=180,
+            placeholder="Describe your startup's long-term direction, the future you want to create, the impact you aim to make, and what success should look like.")
+        mission = st.text_area("Company Mission *", p.mission if p else "", height=180,
+            placeholder="Explain your startup's purpose, who you serve, the products or services you provide, how you create value, and the principles guiding your work.")
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
         st.markdown("### 8. Founders and team")
         team = st.text_area("Founders, roles and team capability *", p.founding_team if p else "", height=110,
@@ -2520,7 +2522,7 @@ def startup_profile_page(s, u):
             ("Business model", model if model != "Select a business model" else ""), ("Website / public profile URL", website),
             ("Contact person name", contact_person_name), ("Company contact email", contact_email), ("Company contact phone number", contact_phone),
             ("Primary problem", primary_problem), ("Secondary problem", secondary_problem), ("Solution", solution), ("TAM", tam), ("SAM", sam), ("SOM", som), ("Target market description", market), ("Brief about startup", brief_about),
-            ("Vision", vision), ("Founders and team", team)
+            ("Vision", vision), ("Mission", mission), ("Founders and team", team)
         ]:
             if not value or not value.strip():
                 missing.append(label)
@@ -2541,8 +2543,7 @@ def startup_profile_page(s, u):
             if invalid_optional:
                 st.error("Enter valid URLs starting with https:// or http:// for: " + ", ".join(invalid_optional))
                 return
-            values = dict(company_name=startup_name.strip(), registered_company=registered_company.strip(), startup_name=startup_name.strip(), year_registered=int(year_registered), brief_about=brief_about.strip(), about=primary_problem.strip(), primary_problem=primary_problem.strip(), secondary_problem=secondary_problem.strip(), problem_list=json.dumps([primary_problem.strip(), secondary_problem.strip()]), solution=solution.strip(), market=market.strip(), tam=tam.strip(), sam=sam.strip(), som=som.strip(), vision=vision.strip(),
-                          mission=solution.strip(), website=website.strip(), linkedin_url=linkedin_url.strip(), social_media_url=social_media_url.strip(), contact_person_name=contact_person_name.strip(), contact_email=contact_email.strip(), contact_phone=contact_phone.strip(), founding_team=team.strip(),
+            values = dict(company_name=startup_name.strip(), registered_company=registered_company.strip(), startup_name=startup_name.strip(), year_registered=int(year_registered), brief_about=brief_about.strip(), about=primary_problem.strip(), primary_problem=primary_problem.strip(), secondary_problem=secondary_problem.strip(), problem_list=json.dumps([primary_problem.strip(), secondary_problem.strip()]), solution=solution.strip(), market=market.strip(), tam=tam.strip(), sam=sam.strip(), som=som.strip(), vision=vision.strip(), mission=mission.strip(), website=website.strip(), linkedin_url=linkedin_url.strip(), social_media_url=social_media_url.strip(), contact_person_name=contact_person_name.strip(), contact_email=contact_email.strip(), contact_phone=contact_phone.strip(), founding_team=team.strip(),
                           domain=domain, business_model=model)
             if p:
                 for key, value in values.items():
