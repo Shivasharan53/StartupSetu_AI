@@ -2441,9 +2441,6 @@ def startup_profile_page(s, u):
     if not saved_problems and p:
         saved_problems = [item for item in [p.primary_problem or p.about, p.secondary_problem] if item]
     st.session_state.setdefault("profile_problem_count", max(2, len(saved_problems)))
-    if st.button("＋ Add another problem", key="add_profile_problem"):
-        st.session_state["profile_problem_count"] += 1
-        st.rerun()
     problem_entries = []
     with st.form("profile", clear_on_submit=False):
         st.markdown('<div class="profile-section">',unsafe_allow_html=True)
@@ -2475,6 +2472,7 @@ def startup_profile_page(s, u):
                 placeholder="Describe a problem your target customers face.",
                 key=f"profile_problem_entry_{problem_index}"
             ))
+        add_problem = st.form_submit_button("＋ Add another problem", use_container_width=True)
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
         st.markdown("### 4. Solution")
         solution = st.text_area("Your solution *", (p.solution or p.mission or "") if p else "", height=120,
@@ -2494,6 +2492,9 @@ def startup_profile_page(s, u):
         st.markdown("</div>",unsafe_allow_html=True)
         st.caption("* Required. Do not enter passwords, bank details, or confidential personal information.")
         save = st.form_submit_button("Save company profile", use_container_width=True)
+    if add_problem:
+        st.session_state["profile_problem_count"] += 1
+        st.rerun()
     if save:
         missing = []
         for label, value in [
