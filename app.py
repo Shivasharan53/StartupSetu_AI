@@ -87,27 +87,33 @@ hr{border-color:var(--line)}
 [data-testid="stMain"] [data-testid="stMetricValue"] *{color:#12366b!important}
 [data-testid="stSidebar"]{background:linear-gradient(180deg,#0b1f42 0%,#123b70 100%)!important}
 
-/* Refined sidebar and workspace menu */
-[data-testid="stSidebar"]{background:linear-gradient(165deg,#071936 0%,#102e5c 58%,#123e78 100%)!important}
+/* Role-branded sidebar and true button-style page controls */
+[data-testid="stSidebar"]{background:linear-gradient(165deg,#07162f 0%,#0d2a54 62%,#12447d 100%)!important}
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p{color:#dceaff!important}
-[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"]{gap:7px!important;padding-top:8px!important}
-[data-testid="stSidebar"] [data-testid="stRadio"] label{
- min-height:44px!important;padding:9px 13px!important;margin:2px 0!important;
- border:1px solid transparent!important;border-radius:12px!important;
- background:transparent!important;color:#eaf2ff!important;font-weight:650!important;
- transition:background .18s ease,border-color .18s ease,transform .18s ease!important
+[data-testid="stSidebar"] [data-testid="stButton"] button{
+ width:100%;min-height:43px!important;margin:3px 0!important;padding:9px 12px!important;
+ border:1px solid #ffffff22!important;border-radius:11px!important;
+ background:#ffffff0b!important;color:#eaf2ff!important;text-align:left!important;
+ font-weight:650!important;box-shadow:none!important;transition:all .18s ease!important
 }
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover{
- background:#ffffff16!important;border-color:#ffffff30!important;transform:translateX(2px)
+[data-testid="stSidebar"] [data-testid="stButton"] button:hover{
+ background:#ffffff1c!important;border-color:#8abaff!important;transform:translateX(2px)!important
 }
-[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked){
- background:linear-gradient(100deg,#1768dc,#2589ed)!important;
- border-color:#70b6ff!important;box-shadow:0 7px 18px #061a3d55!important;color:#fff!important
+[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"]{
+ background:linear-gradient(100deg,#0875ed,#20a0f4)!important;
+ border-color:#8bc8ff!important;color:#fff!important;box-shadow:0 7px 18px #061a3d55!important
 }
-[data-testid="stSidebar"] [data-testid="stRadio"] label p,
-[data-testid="stSidebar"] [data-testid="stRadio"] label span{color:inherit!important}
-[data-testid="stSidebar"] [data-testid="stRadio"] label [data-testid="stMarkdownContainer"] p{font-weight:700!important}
-[data-testid="stSidebar"] [data-testid="stButton"] button{min-height:44px!important;border-radius:12px!important}
+.sidebar-brand{display:flex;align-items:center;gap:11px;padding:9px 4px 15px;border-bottom:1px solid #ffffff2a;margin-bottom:13px}
+.sidebar-logo{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#168bff,#55d4f2);font-size:25px;box-shadow:0 8px 20px #0003}
+.sidebar-brand-name{font-size:1.02rem;font-weight:850;color:#fff;line-height:1.2}
+.sidebar-brand-sub{font-size:.68rem;letter-spacing:.18em;color:#8fe5ee;font-weight:800;margin-top:4px}
+.sidebar-role{padding:11px 12px;border:1px solid #ffffff24;background:#ffffff0d;border-radius:13px;margin:8px 0 14px;color:#e9f4ff;font-weight:750}
+.sidebar-section{font-size:.68rem;letter-spacing:.14em;color:#9dbce2;font-weight:850;margin:12px 2px 7px}
+.profile-guidance{padding:13px 16px;background:#eaf3ff;border:1px solid #c9ddf8;border-radius:12px;margin:10px 0 18px;color:#29476e;line-height:1.55}
+.profile-guidance strong{display:block;color:#174b91;margin-bottom:3px}
+.profile-section{padding:17px 18px;background:#fff;border:1px solid #dce6f2;border-radius:15px;margin:12px 0;box-shadow:0 5px 16px #17365d0a}
+.profile-section h3{margin-top:0!important}
+[data-testid="stSidebar"] [data-testid="stRadio"]{display:none!important}
 .workspace-page-heading{padding:4px 0 18px;margin-bottom:18px;border-bottom:1px solid #dce5f0}
 .workspace-page-kicker{font-size:.7rem;letter-spacing:.14em;font-weight:850;color:#2670c9;margin-bottom:7px}
 .workspace-page-heading h1{margin:0 0 5px!important;color:#142b4c!important;font-size:2rem!important}
@@ -1565,6 +1571,7 @@ def startup_profile_page(s, u):
         unsafe_allow_html=True
     )
     with st.form("profile", clear_on_submit=False):
+        st.markdown('<div class="profile-section">',unsafe_allow_html=True)
         st.markdown("### 1. Company identity")
         company = st.text_input("Registered company / startup name *", p.company_name if p else "", placeholder="e.g. Pragyan AI Technologies Private Limited")
         domain = st.selectbox("Industry / sector *",
@@ -1573,16 +1580,19 @@ def startup_profile_page(s, u):
         model = st.selectbox("Business model *", ["Select a business model","B2B","B2C","B2B2C","B2G"],
             index=(["Select a business model","B2B","B2C","B2B2C","B2G"].index(p.business_model) if p and p.business_model in ["Select a business model","B2B","B2C","B2B2C","B2G"] else 0))
         website = st.text_input("Company website / public profile URL *", p.website if p else "", placeholder="https://example.com")
-        st.markdown("### 2. What problem are you solving?")
+        st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
+        st.markdown("### 2. Problem, solution and market")
         about = st.text_area("Company overview and customer problem *", p.about if p else "", height=125,
             placeholder="Describe your product or service, the problem customers face, and who experiences it.")
         vision = st.text_area("Vision *", p.vision if p else "", height=90,
             placeholder="What long-term change do you want your company to create?")
         mission = st.text_area("Mission and solution *", p.mission if p else "", height=90,
             placeholder="Explain how your product or service solves the problem.")
+        st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
         st.markdown("### 3. Founders and team")
         team = st.text_area("Founders, roles and team capability *", p.founding_team if p else "", height=110,
             placeholder="List founder names, roles, relevant experience, and key team capabilities.")
+        st.markdown("</div>",unsafe_allow_html=True)
         st.caption("* Required. Do not enter passwords, bank details, or confidential personal information.")
         save = st.form_submit_button("Save company profile", use_container_width=True)
     if save:
@@ -1735,27 +1745,40 @@ def investor_jobs_page(s,kind):
         if not rows: st.info("No job openings have been added yet.")
 
 def incubator_profile_page(s,u):
-    st.title("Incubator Information")
     p=get_incubator(s,u["id"])
-    with st.form("incprofile"):
-        name=st.text_input("Incubator name",p.incubator_name if p else "")
-        about=st.text_area("About / brief history",p.about if p else "")
-        domains=st.text_area("Key domains",p.key_domains if p else "")
-        programs=st.text_area("Programs",p.programs if p else "")
-        location=st.text_input("Location",p.location if p else "")
-        website=st.text_input("Website",p.website if p else "")
-        contact=st.text_input("Contact email",p.contact_email if p else u["email"])
-        save=st.form_submit_button("Save incubator information")
+    page_header("Incubator profile","Build a trusted public profile so founders can understand your focus, programmes and support.")
+    st.markdown('<div class="profile-guidance"><strong>Complete your incubator profile</strong><span>Provide accurate organization, programme, location and contact details. These details help startups decide whether your incubator is the right fit.</span></div>',unsafe_allow_html=True)
+    with st.form("incprofile",clear_on_submit=False):
+        st.markdown('<div class="profile-section">',unsafe_allow_html=True)
+        st.markdown("### 1. Organization details")
+        name=st.text_input("Registered incubator / organization name *",p.incubator_name if p else "",placeholder="e.g. ABC Innovation and Incubation Centre")
+        about=st.text_area("About the incubator and its mission *",p.about if p else "",height=110,placeholder="Describe your organization, the founders you support and the outcomes you aim to create.")
+        location=st.text_input("Office location *",p.location if p else "",placeholder="City, State")
+        website=st.text_input("Official website *",p.website if p else "",placeholder="https://example.org")
+        st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
+        st.markdown("### 2. Incubation focus and programmes")
+        domains=st.text_area("Focus sectors and domains *",p.key_domains if p else "",height=90,placeholder="AI, agriculture, healthcare, clean energy, manufacturing...")
+        programs=st.text_area("Programmes and founder support *",p.programs if p else "",height=110,placeholder="Describe pre-incubation, incubation, acceleration, mentoring, funding access and facilities.")
+        st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
+        st.markdown("### 3. Contact and support")
+        contact=st.text_input("Official contact email *",p.contact_email if p else u["email"],placeholder="incubator@example.org")
+        st.caption("* Required. Use official organization contact details. Do not enter passwords or confidential financial information.")
+        st.markdown("</div>",unsafe_allow_html=True)
+        save=st.form_submit_button("Save incubator profile",use_container_width=True)
     if save:
-        if not name.strip(): st.error("Incubator name is required.")
-        elif p:
-            p.incubator_name=name; p.about=about; p.key_domains=domains; p.programs=programs
-            p.location=location; p.website=website; p.contact_email=contact
-            s.commit(); st.success("Incubator information updated.")
+        required={"Organization name":name,"About and mission":about,"Office location":location,"Website":website,"Focus domains":domains,"Programmes and support":programs,"Contact email":contact}
+        missing=[label for label,value in required.items() if not value or not value.strip()]
+        valid_url=bool(re.match(r"^https?://[^\\s.]+(?:\\.[^\\s.]+)+",website.strip(),re.I)) if website else False
+        valid_email=bool(re.match(r"^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",contact.strip())) if contact else False
+        if missing: st.error("Please complete all required fields: "+", ".join(missing))
+        elif not valid_url: st.error("Enter a valid official website starting with https:// or http://.")
+        elif not valid_email: st.error("Enter a valid official contact email address.")
         else:
-            s.add(Incubator(user_id=u["id"],incubator_name=name,about=about,key_domains=domains,
-                programs=programs,location=location,website=website,contact_email=contact))
-            s.commit(); st.success("Incubator profile created.")
+            values=dict(incubator_name=name.strip(),about=about.strip(),key_domains=domains.strip(),programs=programs.strip(),location=location.strip(),website=website.strip(),contact_email=contact.strip())
+            if p:
+                for key,value in values.items(): setattr(p,key,value)
+            else: s.add(Incubator(user_id=u["id"],**values))
+            s.commit(); st.success("Incubator profile saved successfully."); st.rerun()
 
 def incubator_programs_page(s,inc):
     st.title("Programs and Cohorts")
@@ -1920,29 +1943,34 @@ def main():
         login_page(); return
     role=u["role"].lower()
     with st.sidebar:
-        st.markdown("<div class='brand-mark'><span class='brand-icon'>S</span><span>StartupSetu AI</span></div>", unsafe_allow_html=True)
-        st.caption("STATE STARTUP ECOSYSTEM")
-        st.markdown("---")
-        st.caption("SIGNED IN AS")
-        st.markdown(f"**{u['name']}**")
-        st.markdown(f"<span class='status'>{role.title()} workspace</span>",unsafe_allow_html=True)
         if role=="startup":
-            pages=["Dashboard","Company Details","Startup Pitch","Incubator Directory","My Applications","Onboarding Documents","Government Grants","Investors","Job Openings"]
-            default="Dashboard"
-            if "startup_nav" not in st.session_state: st.session_state.startup_nav=default
-            if st.session_state.startup_nav not in pages: st.session_state.startup_nav=default
-            choice=st.radio("WORKSPACE MENU",pages,key="startup_nav")
+            nav_key="startup_nav"
+            pages=[("▦","Dashboard"),("🏢","Company Profile"),("▤","Startup Pitch"),("⌕","Incubator Discovery"),("▣","My Applications"),("▤","Documents"),("♧","Government Grants"),("◇","Investors"),("▣","Job Openings")]
+            role_icon="🚀"; role_title="Startup Workspace"; role_sub="FOUNDER ACCOUNT"
+            rename={"Company Profile":"Company Details","Incubator Discovery":"Incubator Directory","Documents":"Onboarding Documents"}
         elif role=="incubator":
-            pages=["Dashboard","Incubator Information","Programs & Cohorts","Startup Applications","Mentor Connect","Investor Connect","Partners & Documents","Funding & Traction"]
-            default="Dashboard"
-            if "incubator_nav" not in st.session_state: st.session_state.incubator_nav=default
-            if st.session_state.incubator_nav not in pages: st.session_state.incubator_nav=default
-            choice=st.radio("WORKSPACE MENU",pages,key="incubator_nav")
+            nav_key="incubator_nav"
+            pages=[("▦","Dashboard"),("🏢","Incubator Profile"),("▤","Programs & Cohorts"),("▣","Startup Applications"),("♧","Mentor Connect"),("◇","Investor Connect"),("▤","Partners & Documents"),("▥","Funding & Traction")]
+            role_icon="🏛️"; role_title="Incubator Workspace"; role_sub="INCUBATOR ADMIN"
+            rename={"Incubator Profile":"Incubator Information"}
         else:
-            st.error("Unknown account role. Contact the system administrator.")
-            return
+            st.error("Unknown account role. Contact the system administrator."); return
+        st.markdown(f"<div class='sidebar-brand'><div class='sidebar-logo'>{role_icon}</div><div><div class='sidebar-brand-name'>StartupSetu AI</div><div class='sidebar-brand-sub'>PRAGYAN AI</div></div></div>",unsafe_allow_html=True)
+        st.markdown(f"<div class='sidebar-role'>{role_icon} &nbsp; {role_title}</div>",unsafe_allow_html=True)
+        st.markdown(f"**{u['name']}**")
+        st.caption(role_sub)
+        if nav_key not in st.session_state: st.session_state[nav_key]="Dashboard"
+        if st.session_state[nav_key] not in [label for _,label in pages]: st.session_state[nav_key]="Dashboard"
+        st.markdown("<div class='sidebar-section'>YOUR WORKSPACE</div>",unsafe_allow_html=True)
+        for icon,label in pages:
+            active=st.session_state[nav_key]==label
+            if st.button(f"{'●' if active else icon}   {label}",key=f"{nav_key}_{label}",use_container_width=True,type="primary" if active else "secondary"):
+                st.session_state[nav_key]=label
+                st.rerun()
+        choice=st.session_state[nav_key]
+        choice=rename.get(choice,choice)
         st.markdown("---")
-        if st.button("↩  Sign out",use_container_width=True):
+        if st.button("↩  Sign out",use_container_width=True,key="sidebar_signout"):
             st.session_state.clear(); st.rerun()
     try:
         with db() as s:
