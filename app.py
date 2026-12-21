@@ -543,27 +543,21 @@ section[data-testid="stSidebar"], [data-testid="collapsedControl"]{display:none!
  [data-testid="stMain"] [data-testid="stRadio"] [role="radiogroup"] label{padding:6px 9px!important}
 }
 
-/* Clean button-style workspace navigation */
-[data-testid="stMain"] [data-testid="stButton"] > button{
- min-height:42px;border-radius:10px!important;font-size:.84rem!important;
+/* Consistent single-colour workspace navigation buttons */
+.st-key-workspace_navigation [data-testid="stButton"] > button{
+ min-height:44px;border-radius:10px!important;font-size:.84rem!important;
  font-weight:700!important;padding:.45rem .55rem!important;
  white-space:normal!important;line-height:1.2!important;
- transition:background .15s ease,border-color .15s ease,transform .15s ease;
+ background:#1768dc!important;border:1px solid #1768dc!important;
+ color:#fff!important;box-shadow:none!important;
+ transition:filter .15s ease,transform .15s ease;
 }
-[data-testid="stMain"] [data-testid="stButton"] > button:hover{
- border-color:#2589ed!important;transform:translateY(-1px);
-}
-[data-testid="stMain"] [data-testid="stButton"] > button[kind="primary"]{
- background:linear-gradient(105deg,#1768dc,#2589ed)!important;
- border:1px solid #1768dc!important;color:#fff!important;
- box-shadow:0 4px 10px #1768dc24;
-}
-[data-testid="stMain"] [data-testid="stButton"] > button[kind="secondary"]{
- background:#f5f8fd!important;border:1px solid #dce6f2!important;
- color:#29476e!important;
+.st-key-workspace_navigation [data-testid="stButton"] > button:hover{
+ background:#1768dc!important;border-color:#1768dc!important;
+ color:#fff!important;filter:brightness(.94);transform:translateY(-1px);
 }
 @media(max-width:700px){
- [data-testid="stMain"] [data-testid="stButton"] > button{
+ .st-key-workspace_navigation [data-testid="stButton"] > button{
   min-height:48px;font-size:.76rem!important;padding:.35rem!important;
  }
 }
@@ -2766,19 +2760,21 @@ def main():
             st.session_state.clear()
             st.rerun()
 
-    # Compact, clickable button navigation for both workspace roles.
-    nav_cols=st.columns(5, gap="small")
-    for index, label in enumerate(page_labels):
-        with nav_cols[index % 5]:
-            selected = st.session_state[nav_key] == label
-            if st.button(
-                f"{icon_map[label]}  {label}",
-                key=f"{nav_key}_button_{index}",
-                type="primary" if selected else "secondary",
-                use_container_width=True
-            ):
-                st.session_state[nav_key]=label
-                st.rerun()
+    # Uniform single-colour button navigation for both workspace roles.
+    with st.container(key="workspace_navigation"):
+        nav_cols=st.columns(min(5,len(page_labels)), gap="small")
+        for index, label in enumerate(page_labels):
+            with nav_cols[index % len(nav_cols)]:
+                selected = st.session_state[nav_key] == label
+                button_label = f"{'✓ ' if selected else ''}{icon_map[label]}  {label}"
+                if st.button(
+                    button_label,
+                    key=f"{nav_key}_button_{index}",
+                    type="primary",
+                    use_container_width=True
+                ):
+                    st.session_state[nav_key]=label
+                    st.rerun()
     choice=rename.get(st.session_state[nav_key],st.session_state[nav_key])
 
     try:
