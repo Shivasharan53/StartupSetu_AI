@@ -2597,10 +2597,10 @@ def startup_profile_page(s, u):
             saved_founder = existing_founders[founder_index] if founder_index < len(existing_founders) and isinstance(existing_founders[founder_index], dict) else {}
             st.markdown(f"**Founder {founder_index + 1}**")
             founder_name = st.text_input("Name *", saved_founder.get("name", ""), key=f"founder_name_{founder_index}", placeholder="Full name")
-            founder_linkedin = st.text_input("LinkedIn URL *", saved_founder.get("linkedin_url", ""), key=f"founder_linkedin_{founder_index}", placeholder="https://www.linkedin.com/in/username")
-            founder_website = st.text_input("Website URL (optional)", saved_founder.get("website_url", ""), key=f"founder_website_{founder_index}", placeholder="https://example.com")
-            founder_email = st.text_input("Email *", saved_founder.get("email", ""), key=f"founder_email_{founder_index}", placeholder="name@example.com")
             founder_phone = st.text_input("Phone Number *", saved_founder.get("phone", ""), key=f"founder_phone_{founder_index}", placeholder="+91 98765 43210")
+            founder_email = st.text_input("Email *", saved_founder.get("email", ""), key=f"founder_email_{founder_index}", placeholder="name@example.com")
+            founder_linkedin = st.text_input("LinkedIn URL *", saved_founder.get("linkedin_url", ""), key=f"founder_linkedin_{founder_index}", placeholder="https://www.linkedin.com/in/username")
+            founder_website = st.text_input("Website URL", saved_founder.get("website_url", ""), key=f"founder_website_{founder_index}", placeholder="https://example.com")
             founder_education = st.text_area("Educational background", saved_founder.get("education", ""), key=f"founder_education_{founder_index}", height=75, placeholder="Degree, institution and year")
             founder_certification = st.text_area("Additional certificates", saved_founder.get("certifications", ""), key=f"founder_certification_{founder_index}", height=75, placeholder="Add details of any additional certificates")
             founder_additional_information = st.text_area("Additional information", saved_founder.get("additional_information", ""), key=f"founder_additional_information_{founder_index}", height=75, placeholder="Add any other relevant information")
