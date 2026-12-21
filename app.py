@@ -628,6 +628,7 @@ class StartupProfile(Base):
     about = Column(Text); vision = Column(Text); mission = Column(Text)
     primary_problem = Column(Text); secondary_problem = Column(Text)
     solution = Column(Text); market = Column(Text)
+    problem_list = Column(Text)
     website = Column(String(255))
     linkedin_url = Column(String(255))
     social_media_url = Column(String(255))
@@ -776,6 +777,7 @@ with engine.begin() as conn:
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS contact_phone VARCHAR(30)"))
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS primary_problem TEXT"))
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS secondary_problem TEXT"))
+    conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS problem_list TEXT"))
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS solution TEXT"))
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS market TEXT"))
     conn.execute(text("UPDATE startup_profiles SET startup_name = company_name WHERE startup_name IS NULL"))
@@ -2429,6 +2431,19 @@ def startup_profile_page(s, u):
         '<span>All fields are required. Use accurate business information. If your website is not live yet, enter a public company or product page.</span></div>',
         unsafe_allow_html=True
     )
+    saved_problems = []
+    if p and p.problem_list:
+        try:
+            saved_problems = [item for item in json.loads(p.problem_list) if isinstance(item, str)]
+        except (TypeError, ValueError):
+            saved_problems = []
+    if not saved_problems and p:
+        saved_problems = [item for item in [p.primary_problem or p.about, p.secondary_problem] if item]
+    st.session_state.setdefault("profile_problem_count", max(2, len(saved_problems)))
+    if st.button("＋ Add another problem", key="add_profile_problem"):
+        st.session_state["profile_problem_count"] += 1
+        st.rerun()
+    problem_entries = []
     with st.form("profile", clear_on_submit=False):
         st.markdown('<div class="profile-section">',unsafe_allow_html=True)
         st.markdown("### 1. Company contact details")
@@ -2450,10 +2465,15 @@ def startup_profile_page(s, u):
         linkedin_url = st.text_input("LinkedIn URL", (p.linkedin_url or "") if p else "", placeholder="https://www.linkedin.com/company/your-startup")
         social_media_url = st.text_input("Other social media URL", (p.social_media_url or "") if p else "", placeholder="https://instagram.com/your-startup")
         st.markdown("### 3. Problem")
-        primary_problem = st.text_area("Primary problem *", (p.primary_problem or p.about or "") if p else "", height=110,
-            placeholder="Describe the main problem your target customers face.")
-        secondary_problem = st.text_area("Secondary problem", (p.secondary_problem or "") if p else "", height=100,
-            placeholder="Describe any additional or related problem customers face.")
+        st.caption("Add the main problem first. Use Add another problem to include more problems.")
+        for problem_index in range(st.session_state["profile_problem_count"]):
+            default_problem = saved_problems[problem_index] if problem_index < len(saved_problems) else ""
+            problem_entries.append(st.text_area(
+                "Primary problem *" if problem_index == 0 else f"Problem {problem_index + 1}",
+                value=default_problem, height=100,
+                placeholder="Describe a problem your target customers face.",
+                key=f"profile_problem_entry_{problem_index}"
+            ))
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
         st.markdown("### 4. Solution")
         solution = st.text_area("Your solution *", (p.solution or p.mission or "") if p else "", height=120,
@@ -2479,7 +2499,7 @@ def startup_profile_page(s, u):
             ("Registered company name", registered_company), ("Startup name", startup_name), ("Year of registration", str(year_registered) if year_registered > 0 else ""), ("Brief about company", brief_about), ("Industry / sector", domain if domain != "Select a sector" else ""),
             ("Business model", model if model != "Select a business model" else ""), ("Website / public profile URL", website),
             ("Contact person name", contact_person_name), ("Company contact email", contact_email), ("Company contact phone number", contact_phone),
-            ("Primary problem", primary_problem), ("Your solution", solution), ("Target market", market),
+            ("Primary problem", problem_entries[0] if problem_entries else ""), ("Your solution", solution), ("Target market", market),
             ("Vision", vision), ("Founders and team", team)
         ]:
             if not value or not value.strip():
@@ -2501,7 +2521,7 @@ def startup_profile_page(s, u):
             if invalid_optional:
                 st.error("Enter valid URLs starting with https:// or http:// for: " + ", ".join(invalid_optional))
                 return
-            values = dict(company_name=startup_name.strip(), registered_company=registered_company.strip(), startup_name=startup_name.strip(), year_registered=int(year_registered), brief_about=brief_about.strip(), about=primary_problem.strip(), primary_problem=primary_problem.strip(), secondary_problem=secondary_problem.strip(), solution=solution.strip(), market=market.strip(), vision=vision.strip(),
+            values = dict(company_name=startup_name.strip(), registered_company=registered_company.strip(), startup_name=startup_name.strip(), year_registered=int(year_registered), brief_about=brief_about.strip(), about=(problem_entries[0].strip() if problem_entries else ""), primary_problem=(problem_entries[0].strip() if problem_entries else ""), secondary_problem=(problem_entries[1].strip() if len(problem_entries) > 1 else ""), problem_list=json.dumps([item.strip() for item in problem_entries if item.strip()]), solution=solution.strip(), market=market.strip(), vision=vision.strip(),
                           mission=solution.strip(), website=website.strip(), linkedin_url=linkedin_url.strip(), social_media_url=social_media_url.strip(), contact_person_name=contact_person_name.strip(), contact_email=contact_email.strip(), contact_phone=contact_phone.strip(), founding_team=team.strip(),
                           domain=domain, business_model=model)
             if p:
