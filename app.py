@@ -851,7 +851,7 @@ def issue_otp(destination, channel, state_key):
 
 def account_access_page(account_role):
     role_title = account_role.title()
-    st.markdown("""
+    st.html("""
     <style>
     [data-testid="stMain"] .block-container{max-width:1440px!important;padding:1.5rem clamp(1rem,3vw,3rem) 3rem!important}
     .auth-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 22px;max-width:1380px}
@@ -1075,7 +1075,7 @@ hr{border-color:var(--brand-line)!important}
       <a href="?auth=start" target="_self">← Back to Workspace</a>
       <a href="/" target="_self">⌂ Back to Home</a>
     </nav>
-    """, unsafe_allow_html=True)
+    """)
 
     left_auth, right_auth = st.columns([0.92, 1.08], gap="large")
     with left_auth:
