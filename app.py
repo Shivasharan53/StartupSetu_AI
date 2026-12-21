@@ -2528,6 +2528,21 @@ def startup_profile_page(s, u):
         saved_problems = [item for item in [p.primary_problem or p.about, p.secondary_problem] if item]
     st.session_state.setdefault("profile_problem_count", max(2, len(saved_problems)))
     problem_entries = []
+    initial_cofounder_count = 0
+    if p and p.founding_team:
+        try:
+            initial_team_data = json.loads(p.founding_team)
+            if isinstance(initial_team_data, dict):
+                initial_cofounder_count = min(len(initial_team_data.get("co_founders", [])), 5)
+        except (TypeError, ValueError):
+            initial_cofounder_count = 0
+    cofounder_count = st.selectbox(
+        "Number of co-founders",
+        [0, 1, 2, 3, 4, 5],
+        index=initial_cofounder_count,
+        key="cofounder_count",
+        help="Select the number of co-founders to display their individual profile fields.",
+    )
     with st.form("profile", clear_on_submit=False):
         st.markdown('<div class="profile-section">',unsafe_allow_html=True)
         st.markdown("### 1. Company contact details")
@@ -2615,12 +2630,6 @@ def startup_profile_page(s, u):
             if founder_index < founder_count - 1:
                 st.divider()
         st.markdown("### Co-founder Details")
-        cofounder_count = st.selectbox(
-            "Number of co-founders",
-            [0, 1, 2, 3, 4, 5],
-            index=min(len(existing_cofounders), 5),
-            key="cofounder_count",
-        )
         cofounder_profiles = []
         for cofounder_index in range(cofounder_count):
             saved_cofounder = existing_cofounders[cofounder_index] if cofounder_index < len(existing_cofounders) and isinstance(existing_cofounders[cofounder_index], dict) else {}
