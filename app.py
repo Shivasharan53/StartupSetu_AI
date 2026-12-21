@@ -212,6 +212,59 @@ hr{border-color:var(--line)}
 [data-testid="stSidebar"] [data-testid="stRadio"] label{min-height:46px!important;padding:10px 14px!important;border-radius:11px!important;font-size:.94rem!important}
 [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked){background:linear-gradient(100deg,#1768dc,#2589ed)!important;border:1px solid #70b6ff!important;box-shadow:0 5px 14px #061a3d44!important}
 [data-testid="stSidebar"] [data-testid="stRadio"] label p{color:#f3f7ff!important}
+
+/* Dashboard visual system: bright cards, consistent contrast and clear hierarchy */
+.dashboard-welcome{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;min-height:150px;padding:25px 30px;margin:0 0 20px;border-radius:20px;background:linear-gradient(112deg,#102a56 0%,#174b91 62%,#087eae 100%);box-shadow:0 14px 32px #102a5625;color:#fff}
+.dashboard-welcome>div:first-child{position:relative;z-index:2;max-width:65%}
+.dashboard-welcome h2{color:#fff!important;font-size:1.65rem!important;margin:3px 0 8px!important}
+.dashboard-welcome p{color:#e7f1ff!important;line-height:1.55;margin:0!important;max-width:650px}
+.dashboard-kicker{font-size:.68rem;letter-spacing:.16em;font-weight:850;color:#a9e8ff;margin-bottom:8px}
+.welcome-next{z-index:2;display:flex;flex-direction:column;gap:7px;min-width:210px;padding:13px 17px;border-left:1px solid #ffffff55}
+.welcome-next span{font-size:.65rem;letter-spacing:.13em;color:#b9dcff;font-weight:800;margin-bottom:3px}
+.welcome-next b{font-size:.82rem;color:#fff;font-weight:650}
+.welcome-orbit{position:absolute;right:26px;bottom:-27px;font-size:7.5rem;opacity:.15;transform:rotate(-13deg);pointer-events:none}
+.dash-stat{position:relative;min-height:112px;padding:17px 18px;border:1px solid #dce7f5;border-radius:16px;background:#fff;box-shadow:0 7px 20px #17345d0b;overflow:hidden}
+.dash-stat small{display:block;font-size:.66rem;letter-spacing:.1em;font-weight:850;color:#536781;margin:0 0 8px}
+.dash-stat strong{display:block;font-family:'Manrope',sans-serif;font-size:1.55rem;line-height:1.2;font-weight:850;color:#142b4c}
+.dash-stat em{display:block;font-size:.76rem;font-style:normal;color:#60728a;margin-top:5px}
+.stat-symbol{float:right;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;font-size:1.2rem;font-weight:800}
+.stat-blue{background:linear-gradient(145deg,#fff,#edf5ff);border-color:#c9defc}.stat-blue .stat-symbol{background:#dcecff;color:#2463eb}
+.stat-purple{background:linear-gradient(145deg,#fff,#f5f0ff);border-color:#e1d6ff}.stat-purple .stat-symbol{background:#e9ddff;color:#7545d6}
+.stat-green{background:linear-gradient(145deg,#fff,#edfbf4);border-color:#c9efdc}.stat-green .stat-symbol{background:#d9f6e7;color:#15945d}
+.stat-amber{background:linear-gradient(145deg,#fff,#fff8e9);border-color:#f5e4bd}.stat-amber .stat-symbol{background:#ffefc9;color:#bd7b0b}
+.dashboard-section-title{display:flex;align-items:baseline;gap:10px;margin:25px 0 12px;flex-wrap:wrap}
+.dashboard-section-title>span{font-size:.68rem;font-weight:850;color:#2463eb;letter-spacing:.1em}
+.dashboard-section-title h3{font-size:1.12rem!important;margin:0!important;color:#142b4c!important}
+.dashboard-section-title p{font-size:.82rem;margin:0 0 0 4px;color:#63748b!important}
+[data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]{background:#fff!important;border:1px solid #dce6f2!important;border-radius:17px!important;box-shadow:0 7px 22px #18345b0a!important;padding:14px!important}
+[data-testid="stMain"] [data-testid="stAlert"]{background:#edf5ff!important;border:1px solid #cbdff8!important;border-radius:12px!important}
+[data-testid="stMain"] [data-testid="stAlert"] *{color:#19375f!important;opacity:1!important}
+[data-testid="stMain"] [data-testid="stAlert"] svg{fill:#2463eb!important}
+[data-testid="stMain"] [data-testid="stProgressBar"]{margin:8px 0 15px}
+[data-testid="stMain"] [data-testid="stProgressBar"]>div{background:#e7eef8!important;border-radius:20px!important}
+[data-testid="stMain"] [data-testid="stProgressBar"]>div>div{background:linear-gradient(90deg,#2463eb,#38a4dc)!important;border-radius:20px!important}
+.completion-number{text-align:right;color:#2463eb;font-weight:850;font-size:.8rem;padding-top:6px}
+.readiness-row{display:flex;align-items:center;gap:11px;padding:11px 2px;border-top:1px solid #edf1f6}
+.readiness-mark{flex:0 0 25px;width:25px;height:25px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:850}
+.readiness-mark.done{background:#dcf7e9;color:#11834f}.readiness-mark.todo{background:#eef3fa;color:#73839a}
+.readiness-row b{display:block;color:#203653;font-size:.86rem}.readiness-row small{display:block;color:#687b94;font-size:.74rem;margin-top:2px}
+.readiness-state{margin-left:auto;font-size:.7rem;font-weight:750;color:#718096}
+.empty-state{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 14px;color:#243b5a}
+.empty-icon{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:15px;background:#eaf2ff;color:#2463eb;font-size:1.5rem;margin-bottom:10px}
+.empty-state b{font-size:.95rem;color:#203653}.empty-state p{font-size:.78rem;color:#687b94!important;max-width:260px;margin:6px 0 12px}
+.dashboard-note{padding:15px 18px;border:1px solid #dce7f5;border-radius:13px;background:#f8fbff;color:#526781;font-size:.86rem}
+.dashboard-note b{color:#18365f}
+.quick-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:13px;font-size:1.35rem;font-weight:800;margin-bottom:10px}
+.quick-blue{background:#e6f1ff;color:#2463eb}.quick-purple{background:#f0eaff;color:#7545d6}.quick-green{background:#e3f8ed;color:#15945d}
+[data-testid="stMain"] h4{font-family:'Manrope',sans-serif;color:#18365f!important;font-size:.98rem!important;margin:0 0 5px!important}
+[data-testid="stMain"] .stDataFrame{background:#fff!important}
+.portfolio-number{font-family:'Manrope',sans-serif;font-size:3rem;font-weight:850;color:#2463eb;line-height:1.1;padding:15px 0 4px}
+.portfolio-number small{display:block;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:650;color:#62748c}
+.portfolio-line{height:1px;background:#e7edf5;margin:13px 0}
+.portfolio-facts{display:flex;flex-direction:column;gap:10px;color:#60728a;font-size:.8rem}
+.portfolio-facts span{display:flex;justify-content:space-between;gap:10px}
+.portfolio-facts b{color:#1d3657}
+@media(max-width:900px){.dashboard-welcome{align-items:flex-start;flex-direction:column;padding:22px}.dashboard-welcome>div:first-child{max-width:100%}.welcome-next{border-left:0;border-top:1px solid #ffffff55;padding:12px 0 0;width:100%}.welcome-orbit{font-size:5rem;right:15px}.dashboard-section-title p{width:100%;margin-left:0}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -1351,57 +1404,157 @@ def startup_dashboard(s, u):
     applications = s.query(Application).filter_by(startup_id=profile.startup_id).all() if profile else []
     docs = s.query(OnboardingDocument).filter_by(startup_id=profile.startup_id).all() if profile else []
     active_grants = s.query(Grant).filter_by(grant_status="Active").count()
-    page_header("Founder dashboard", "A clear view of your startup profile, incubation applications and next steps.")
-    company = profile.company_name if profile else "Your startup"
-    st.markdown(f'<div class="hero"><div class="eyebrow">FOUNDER WORKSPACE</div><h2>Welcome back, {u["name"].split()[0]}.</h2><p>{company} · Keep your company information current and move your next opportunity forward.</p></div>', unsafe_allow_html=True)
-    c1,c2,c3,c4=st.columns(4)
-    c1.metric("Profile status","Ready" if profile else "Start here")
-    c2.metric("Applications",len(applications))
-    c3.metric("Shortlisted",sum(1 for a in applications if (a.application_status or "").lower()=="selected"))
-    c4.metric("Active grant listings",active_grants)
-    st.markdown("## Your progress")
-    left,right=st.columns([1.2,.8],gap="large")
+    company = profile.company_name if profile else "your startup"
+    first_name = (u.get("name") or "Founder").split()[0]
+    checks = [
+        ("Company profile", bool(profile), "Add your company and team details."),
+        ("Short pitch", bool(profile and s.query(ShortPitch).filter_by(startup_id=profile.startup_id).first()), "Explain your idea and customer problem."),
+        ("Detailed pitch", bool(profile and s.query(DetailedPitch).filter_by(startup_id=profile.startup_id).first()), "Share your product, team and traction."),
+        ("Supporting documents", bool(docs), "Upload the documents requested by incubators.")
+    ]
+    done = sum(1 for _, complete, _ in checks if complete)
+    selected = sum(1 for a in applications if (a.application_status or "").lower() in ("selected", "shortlisted"))
+    page_header("Founder dashboard", "Your startup journey, applications and growth opportunities in one place.")
+    st.markdown(
+        f'<section class="dashboard-welcome"><div><div class="dashboard-kicker">STARTUP WORKSPACE</div>'
+        f'<h2>Welcome back, {first_name}!</h2><p>{company} · Build your profile, connect with incubators and move your next opportunity forward.</p></div>'
+        f'<div class="welcome-next"><span>YOUR NEXT STEPS</span><b>✓ Complete your profile</b><b>✓ Submit your pitch</b><b>✓ Explore incubators</b></div>'
+        f'<div class="welcome-orbit">🚀</div></section>',
+        unsafe_allow_html=True
+    )
+    k1,k2,k3,k4 = st.columns(4, gap="medium")
+    with k1:
+        st.markdown(f'<div class="dash-stat stat-blue"><span class="stat-symbol">◉</span><small>PROFILE STATUS</small><strong>{"Complete" if profile else "Start here"}</strong><em>{"Profile created" if profile else "Action required"}</em></div>', unsafe_allow_html=True)
+    with k2:
+        st.markdown(f'<div class="dash-stat stat-purple"><span class="stat-symbol">▤</span><small>APPLICATIONS</small><strong>{len(applications)}</strong><em>Total submitted</em></div>', unsafe_allow_html=True)
+    with k3:
+        st.markdown(f'<div class="dash-stat stat-green"><span class="stat-symbol">✓</span><small>SHORTLISTED</small><strong>{selected}</strong><em>Selected by incubators</em></div>', unsafe_allow_html=True)
+    with k4:
+        st.markdown(f'<div class="dash-stat stat-amber"><span class="stat-symbol">★</span><small>ACTIVE GRANTS</small><strong>{active_grants}</strong><em>Available listings</em></div>', unsafe_allow_html=True)
+
+    st.markdown('<div class="dashboard-section-title"><span>01</span><h3>Your startup readiness</h3><p>Complete these steps to present a stronger application.</p></div>', unsafe_allow_html=True)
+    left,right = st.columns([1.08,.92], gap="large")
     with left:
         with st.container(border=True):
-            st.subheader("Startup readiness checklist")
-            checks=[("Company profile",bool(profile)),("Short pitch",bool(profile and s.query(ShortPitch).filter_by(startup_id=profile.startup_id).first())),("Detailed pitch",bool(profile and s.query(DetailedPitch).filter_by(startup_id=profile.startup_id).first())),("Supporting documents",bool(docs))]
-            done=sum(1 for _,v in checks if v)
-            st.progress(done/len(checks),text=f"{done} of {len(checks)} key sections completed")
-            for label,ok in checks:
-                st.write(("✅ " if ok else "○  ")+label)
+            top_a,top_b = st.columns([3,1])
+            top_a.markdown("#### Profile completion")
+            top_b.markdown(f'<div class="completion-number">{done}/4 complete</div>', unsafe_allow_html=True)
+            st.progress(done/4)
+            for label, complete, description in checks:
+                mark = "✓" if complete else "○"
+                state = "done" if complete else "todo"
+                st.markdown(f'<div class="readiness-row"><span class="readiness-mark {state}">{mark}</span><div><b>{label}</b><small>{description}</small></div><span class="readiness-state">{"Done" if complete else "Pending"}</span></div>', unsafe_allow_html=True)
     with right:
         with st.container(border=True):
-            st.subheader("Application overview")
+            st.markdown("#### Application overview")
             if applications:
-                counts={}
-                for a in applications: counts[a.application_status or "Pending"]=counts.get(a.application_status or "Pending",0)+1
-                df=pd.DataFrame({"Status":list(counts.keys()),"Applications":list(counts.values())})
-                st.plotly_chart(px.pie(df,names="Status",values="Applications",hole=.68),use_container_width=True,config={"displayModeBar":False})
+                counts = {}
+                for a in applications:
+                    status = a.application_status or "Pending"
+                    counts[status] = counts.get(status, 0) + 1
+                df = pd.DataFrame({"Status": list(counts.keys()), "Applications": list(counts.values())})
+                fig = px.pie(df, names="Status", values="Applications", hole=.68,
+                             color_discrete_sequence=["#2463eb","#21a179","#f2a93b","#8b75d6","#94a3b8"])
+                fig.update_layout(margin=dict(t=8,b=8,l=8,r=8),legend_title_text="",font=dict(color="#263b59"),
+                                  paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)",height=250)
+                st.plotly_chart(fig,use_container_width=True,config={"displayModeBar":False})
             else:
-                st.info("Your applications will appear here after you apply to an incubator.")
-    st.markdown("## Recent application activity")
+                st.markdown('<div class="empty-state"><div class="empty-icon">▤</div><b>No applications yet</b><p>Your applications will appear here after you apply to an incubator programme.</p></div>', unsafe_allow_html=True)
+                if st.button("Explore incubators", key="dash_empty_explore", use_container_width=True):
+                    st.session_state["startup_nav"] = "Incubator Directory"
+                    st.rerun()
+
+    st.markdown('<div class="dashboard-section-title"><span>02</span><h3>Recent application activity</h3><p>Track the latest updates from incubators.</p></div>', unsafe_allow_html=True)
     if applications:
-        inc_map={i.incubator_id:i.incubator_name for i in s.query(Incubator).all()}
-        st.dataframe([{"Incubator":inc_map.get(a.incubator_id,"Incubator"),"Submitted":a.application_date.strftime("%d %b %Y") if a.application_date else "—","Status":a.application_status or "Pending","Remarks":a.remarks or "No remarks"} for a in sorted(applications,key=lambda x:x.application_date or datetime.min,reverse=True)],use_container_width=True,hide_index=True)
+        inc_map = {i.incubator_id:i.incubator_name for i in s.query(Incubator).all()}
+        rows = [{"Incubator / Programme":inc_map.get(a.incubator_id,"Incubator"),
+                 "Submitted on":a.application_date.strftime("%d %b %Y") if a.application_date else "—",
+                 "Status":a.application_status or "Pending",
+                 "Remarks":a.remarks or "No remarks yet"} for a in sorted(applications,key=lambda x:x.application_date or datetime.min,reverse=True)[:8]]
+        st.dataframe(pd.DataFrame(rows),use_container_width=True,hide_index=True)
     else:
-        st.info("No applications yet. Visit Incubator Discovery to explore available programs.")
-    st.markdown("## Continue your journey")
-    a,b,c=st.columns(3)
+        st.markdown('<div class="dashboard-note"><b>Nothing to show yet.</b> Once you submit an application, its status and updates will appear here.</div>', unsafe_allow_html=True)
+
+    st.markdown('<div class="dashboard-section-title"><span>03</span><h3>Continue your journey</h3><p>Quick access to the most useful workspace areas.</p></div>', unsafe_allow_html=True)
+    a,b,d = st.columns(3,gap="medium")
     with a:
         with st.container(border=True):
-            st.markdown("### 🏢 Company profile")
-            st.caption("Add your company story, team and business model.")
-            st.button("Open profile",key="dash_profile",on_click=lambda:st.session_state.update({"startup_nav":"Company Details"}))
+            st.markdown('<div class="quick-icon quick-blue">▦</div><h4>Company profile</h4><p>Complete your company story, sector and team details.</p>',unsafe_allow_html=True)
+            if st.button("Open company profile  →",key="dash_profile",use_container_width=True):
+                st.session_state["startup_nav"]="Company Details"; st.rerun()
     with b:
         with st.container(border=True):
-            st.markdown("### 🎯 Incubator discovery")
-            st.caption("Find an incubator aligned with your focus domain.")
-            st.button("Explore incubators",key="dash_incubators",on_click=lambda:st.session_state.update({"startup_nav":"Incubator Directory"}))
-    with c:
+            st.markdown('<div class="quick-icon quick-purple">⌕</div><h4>Incubator discovery</h4><p>Find programmes that match your startup focus.</p>',unsafe_allow_html=True)
+            if st.button("Explore incubators  →",key="dash_incubators",use_container_width=True):
+                st.session_state["startup_nav"]="Incubator Directory"; st.rerun()
+    with d:
         with st.container(border=True):
-            st.markdown("### 📄 Documents")
-            st.caption(f"{len(docs)} documents currently uploaded.")
-            st.button("Manage documents",key="dash_docs",on_click=lambda:st.session_state.update({"startup_nav":"Onboarding Documents"}))
+            st.markdown(f'<div class="quick-icon quick-green">▤</div><h4>Onboarding documents</h4><p>{len(docs)} document(s) currently uploaded. Manage your supporting files.</p>',unsafe_allow_html=True)
+            if st.button("Manage documents  →",key="dash_docs",use_container_width=True):
+                st.session_state["startup_nav"]="Onboarding Documents"; st.rerun()
+
+def incubator_dashboard(s, u, inc):
+    page_header("Incubator dashboard", "A clear view of your programmes, startup pipeline and ecosystem activity.")
+    if not inc:
+        st.markdown('<section class="dashboard-welcome"><div><div class="dashboard-kicker">INCUBATOR WORKSPACE</div><h2>Build your incubation ecosystem.</h2><p>Create your incubator profile to start managing programmes, applications and founder support.</p></div><div class="welcome-orbit">🏢</div></section>',unsafe_allow_html=True)
+        st.markdown('<div class="dashboard-note"><b>One step to get started.</b> Complete your incubator profile to activate the rest of your workspace.</div>',unsafe_allow_html=True)
+        return
+    applications = s.query(Application).filter_by(incubator_id=inc.incubator_id).all()
+    programs = s.query(IncubatorProgram).filter_by(incubator_id=inc.incubator_id).all()
+    mentors = s.query(Mentor).filter_by(incubator_id=inc.incubator_id).all()
+    docs = s.query(OnboardingDocument).filter_by(incubator_id=inc.incubator_id).all()
+    startups = s.query(StartupProfile).all()
+    selected = [a for a in applications if (a.application_status or "").lower() in ("selected","shortlisted")]
+    pending_docs = sum(1 for d in docs if (d.document_status or "").lower() in ("pending","uploaded","under review"))
+    st.markdown(f'<section class="dashboard-welcome"><div><div class="dashboard-kicker">INCUBATOR WORKSPACE</div><h2>Welcome, {inc.incubator_name}.</h2><p>Review applications, coordinate programmes and support founders from one workspace.</p></div><div class="welcome-next"><span>WORKSPACE SNAPSHOT</span><b>✓ {len(programs)} programmes</b><b>✓ {len(applications)} applications</b><b>✓ {len(mentors)} mentors</b></div><div class="welcome-orbit">🏢</div></section>',unsafe_allow_html=True)
+    metrics = [("APPLICATIONS",len(applications),"Received from startups","stat-blue"),("PROGRAMMES",len(programs),"Configured programmes","stat-purple"),("MENTORS",len(mentors),"Connected mentors","stat-green"),("PENDING DOCUMENTS",pending_docs,"Awaiting review","stat-amber")]
+    cols = st.columns(4,gap="medium")
+    for col,(label,value,sub,style) in zip(cols,metrics):
+        with col:
+            st.markdown(f'<div class="dash-stat {style}"><small>{label}</small><strong>{value}</strong><em>{sub}</em></div>',unsafe_allow_html=True)
+    st.markdown('<div class="dashboard-section-title"><span>01</span><h3>Startup pipeline</h3><p>Monitor applications and selected startups.</p></div>',unsafe_allow_html=True)
+    left,right = st.columns([1.1,.9],gap="large")
+    with left:
+        with st.container(border=True):
+            st.markdown("#### Application status")
+            if applications:
+                counts={}
+                for a in applications:
+                    status=a.application_status or "Pending"
+                    counts[status]=counts.get(status,0)+1
+                df=pd.DataFrame({"Status":list(counts.keys()),"Applications":list(counts.values())})
+                fig=px.bar(df,x="Status",y="Applications",color="Status",text="Applications",
+                           color_discrete_sequence=["#2463eb","#21a179","#f2a93b","#8b75d6"])
+                fig.update_layout(margin=dict(t=10,b=10,l=8,r=8),showlegend=False,paper_bgcolor="rgba(0,0,0,0)",
+                                  plot_bgcolor="rgba(0,0,0,0)",font=dict(color="#263b59"),height=260)
+                st.plotly_chart(fig,use_container_width=True,config={"displayModeBar":False})
+            else:
+                st.markdown('<div class="empty-state"><b>No applications received yet</b><p>Startup applications will appear here.</p></div>',unsafe_allow_html=True)
+    with right:
+        with st.container(border=True):
+            st.markdown("#### Portfolio snapshot")
+            st.markdown(f'<div class="portfolio-number">{len(selected)}<small>Selected startups</small></div><div class="portfolio-line"></div><div class="portfolio-facts"><span>Registered startup profiles <b>{len(startups)}</b></span><span>Documents awaiting review <b>{pending_docs}</b></span></div>',unsafe_allow_html=True)
+    st.markdown('<div class="dashboard-section-title"><span>02</span><h3>Recent applications</h3><p>Latest founder submissions to your incubator.</p></div>',unsafe_allow_html=True)
+    if applications:
+        startup_map={p.startup_id:p.company_name for p in startups}
+        rows=[{"Startup":startup_map.get(a.startup_id,"Startup"),"Applied on":a.application_date.strftime("%d %b %Y") if a.application_date else "—","Status":a.application_status or "Pending","Remarks":a.remarks or "—"} for a in sorted(applications,key=lambda x:x.application_date or datetime.min,reverse=True)[:8]]
+        st.dataframe(pd.DataFrame(rows),use_container_width=True,hide_index=True)
+    else:
+        st.markdown('<div class="dashboard-note"><b>No applications yet.</b> New startup submissions will be listed here.</div>',unsafe_allow_html=True)
+    st.markdown('<div class="dashboard-section-title"><span>03</span><h3>Workspace tools</h3><p>Jump into your day-to-day incubator operations.</p></div>',unsafe_allow_html=True)
+    x,y,z=st.columns(3,gap="medium")
+    for col,title,desc,key,label in [
+        (x,"Programmes",f"{len(programs)} programmes configured.","inc_dash_programs","Manage programmes"),
+        (y,"Mentor connect",f"{len(mentors)} mentors onboarded.","inc_dash_mentors","Open mentor tracker"),
+        (z,"Application review","Review founder submissions and update decisions.","inc_dash_apps","Review applications")
+    ]:
+        with col:
+            with st.container(border=True):
+                st.markdown(f'<div class="quick-icon quick-blue">✦</div><h4>{title}</h4><p>{desc}</p>',unsafe_allow_html=True)
+                if st.button(label+"  →",key=key,use_container_width=True):
+                    target={"inc_dash_programs":"Programs & Cohorts","inc_dash_mentors":"Mentor Connect","inc_dash_apps":"Startup Applications"}[key]
+                    st.session_state["incubator_nav"]=target
+                    st.rerun()
 
 def startup_profile_page(s, u):
     p = get_startup(s, u["id"])
