@@ -2615,18 +2615,19 @@ def startup_profile_page(s, u):
             if founder_index < founder_count - 1:
                 st.divider()
         st.markdown("### Co-founder Details")
-        cofounder_count = st.selectbox("Number of co-founders", [0, 1, 2, 3, 4, 5],
-            index=min(len(existing_cofounders), 5), key="cofounder_count")
+        st.caption("Enter details for each co-founder below. Leave unused co-founder sections blank.")
         cofounder_profiles = []
-        for cofounder_index in range(cofounder_count):
+        for cofounder_index in range(5):
             saved_cofounder = existing_cofounders[cofounder_index] if cofounder_index < len(existing_cofounders) and isinstance(existing_cofounders[cofounder_index], dict) else {}
             st.markdown(f"**Co-founder {cofounder_index + 1}**")
             cofounder_name = st.text_input("Co-founder name", saved_cofounder.get("name", ""), key=f"cofounder_name_{cofounder_index}", placeholder="Full name")
             cofounder_phone = st.text_input("Co-founder phone number", saved_cofounder.get("phone", ""), key=f"cofounder_phone_{cofounder_index}", placeholder="+91 98765 43210")
             cofounder_email = st.text_input("Co-founder email", saved_cofounder.get("email", ""), key=f"cofounder_email_{cofounder_index}", placeholder="name@example.com")
             cofounder_linkedin = st.text_input("Co-founder LinkedIn URL", saved_cofounder.get("linkedin_url", ""), key=f"cofounder_linkedin_{cofounder_index}", placeholder="https://www.linkedin.com/in/username")
-            cofounder_profiles.append({"name": cofounder_name.strip(), "phone": cofounder_phone.strip(), "email": cofounder_email.strip(), "linkedin_url": cofounder_linkedin.strip()})
-            if cofounder_index < cofounder_count - 1:
+            cofounder_profile = {"name": cofounder_name.strip(), "phone": cofounder_phone.strip(), "email": cofounder_email.strip(), "linkedin_url": cofounder_linkedin.strip()}
+            if any(cofounder_profile.values()):
+                cofounder_profiles.append(cofounder_profile)
+            if cofounder_index < 4:
                 st.divider()
         st.markdown("### Other Team Members")
         team = st.text_area("Other team members and their roles", existing_team_notes, height=110,
