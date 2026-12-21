@@ -191,6 +191,27 @@ hr{border-color:var(--line)}
     background:#103d79!important;
     border-color:#103d79!important;
 }
+
+/* Dashboard consistency, accessible contrast and tidy profile form */
+[data-testid="stMain"] .stAlert,[data-testid="stMain"] [data-testid="stAlert"]{
+ background:#eef5ff!important;border:1px solid #c9dcf8!important;border-radius:12px!important;color:#19375f!important
+}
+[data-testid="stMain"] .stAlert p,[data-testid="stMain"] [data-testid="stAlert"] p,
+[data-testid="stMain"] .stAlert span,[data-testid="stMain"] [data-testid="stAlert"] span{
+ color:#19375f!important;opacity:1!important;font-weight:550!important
+}
+[data-testid="stMain"] [data-testid="stMetric"]{background:linear-gradient(180deg,#fff,#f8fbff)!important;border:1px solid #dce7f5!important;border-radius:16px!important;box-shadow:0 7px 20px #17345d0b!important}
+[data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]{background:#fff!important;border:1px solid #dce6f2!important;box-shadow:0 6px 18px #17345d0a!important}
+[data-testid="stMain"] [data-testid="stProgressBar"]>div{background:#e5edf8!important;border-radius:20px!important}
+[data-testid="stMain"] [data-testid="stProgressBar"]>div>div{background:linear-gradient(90deg,#2463eb,#38a4dc)!important;border-radius:20px!important}
+[data-testid="stMain"] [data-testid="stDataFrame"]{background:#fff!important}
+.profile-guidance{display:flex;flex-direction:column;gap:5px;padding:15px 18px;margin:0 0 18px;background:#eaf3ff;border:1px solid #cbdff8;border-left:4px solid #2463eb;border-radius:12px;color:#19375f}
+.profile-guidance strong{color:#12366b;font-size:.95rem}
+.profile-guidance span{color:#405a79;line-height:1.55}
+[data-testid="stMain"] [data-testid="stForm"] h3{margin-top:10px;padding-bottom:8px;border-bottom:1px solid #e6edf6}
+[data-testid="stSidebar"] [data-testid="stRadio"] label{min-height:46px!important;padding:10px 14px!important;border-radius:11px!important;font-size:.94rem!important}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked){background:linear-gradient(100deg,#1768dc,#2589ed)!important;border:1px solid #70b6ff!important;box-shadow:0 5px 14px #061a3d44!important}
+[data-testid="stSidebar"] [data-testid="stRadio"] label p{color:#f3f7ff!important}
 </style>
 """, unsafe_allow_html=True)
 
@@ -1383,29 +1404,61 @@ def startup_dashboard(s, u):
             st.button("Manage documents",key="dash_docs",on_click=lambda:st.session_state.update({"startup_nav":"Onboarding Documents"}))
 
 def startup_profile_page(s, u):
-    st.title("Company Details")
-    p = get_startup(s,u["id"])
-    with st.form("profile"):
-        company = st.text_input("Company name", p.company_name if p else "")
-        about = st.text_area("About the company", p.about if p else "")
-        vision = st.text_area("Vision", p.vision if p else "")
-        mission = st.text_area("Mission", p.mission if p else "")
-        website = st.text_input("Website URL", p.website if p else "")
-        team = st.text_area("Founding and other team", p.founding_team if p else "")
-        domain = st.text_input("Domain (e.g. AgriTech, AI)", p.domain if p else "")
-        model = st.selectbox("Business model", ["B2B","B2C","B2B2C","B2G"], index=["B2B","B2C","B2B2C","B2G"].index(p.business_model) if p and p.business_model in ["B2B","B2C","B2B2C","B2G"] else 0)
-        save = st.form_submit_button("Save company profile")
+    p = get_startup(s, u["id"])
+    page_header("Company profile", "Complete these details so incubators can understand your business and assess your application.")
+    st.markdown(
+        '<div class="profile-guidance"><strong>Before you submit</strong>'
+        '<span>All fields are required. Use accurate business information. If your website is not live yet, enter a public company or product page.</span></div>',
+        unsafe_allow_html=True
+    )
+    with st.form("profile", clear_on_submit=False):
+        st.markdown("### 1. Company identity")
+        company = st.text_input("Registered company / startup name *", p.company_name if p else "", placeholder="e.g. Pragyan AI Technologies Private Limited")
+        domain = st.selectbox("Industry / sector *",
+            ["Select a sector","Agriculture & Food","AI, Data & Software","CleanTech & Sustainability","Education","FinTech","Healthcare","Manufacturing","Mobility & Logistics","Retail & Commerce","Social Impact","Other"],
+            index=(["Select a sector","Agriculture & Food","AI, Data & Software","CleanTech & Sustainability","Education","FinTech","Healthcare","Manufacturing","Mobility & Logistics","Retail & Commerce","Social Impact","Other"].index(p.domain) if p and p.domain in ["Select a sector","Agriculture & Food","AI, Data & Software","CleanTech & Sustainability","Education","FinTech","Healthcare","Manufacturing","Mobility & Logistics","Retail & Commerce","Social Impact","Other"] else 0))
+        model = st.selectbox("Business model *", ["Select a business model","B2B","B2C","B2B2C","B2G"],
+            index=(["Select a business model","B2B","B2C","B2B2C","B2G"].index(p.business_model) if p and p.business_model in ["Select a business model","B2B","B2C","B2B2C","B2G"] else 0))
+        website = st.text_input("Company website / public profile URL *", p.website if p else "", placeholder="https://example.com")
+        st.markdown("### 2. What problem are you solving?")
+        about = st.text_area("Company overview and customer problem *", p.about if p else "", height=125,
+            placeholder="Describe your product or service, the problem customers face, and who experiences it.")
+        vision = st.text_area("Vision *", p.vision if p else "", height=90,
+            placeholder="What long-term change do you want your company to create?")
+        mission = st.text_area("Mission and solution *", p.mission if p else "", height=90,
+            placeholder="Explain how your product or service solves the problem.")
+        st.markdown("### 3. Founders and team")
+        team = st.text_area("Founders, roles and team capability *", p.founding_team if p else "", height=110,
+            placeholder="List founder names, roles, relevant experience, and key team capabilities.")
+        st.caption("* Required. Do not enter passwords, bank details, or confidential personal information.")
+        save = st.form_submit_button("Save company profile", use_container_width=True)
     if save:
-        if not company.strip():
-            st.error("Company name is required.")
-        elif p:
-            p.company_name=company; p.about=about; p.vision=vision; p.mission=mission
-            p.website=website; p.founding_team=team; p.domain=domain; p.business_model=model
-            s.commit(); st.success("Company profile updated.")
+        missing = []
+        for label, value in [
+            ("Registered company name", company), ("Industry / sector", domain if domain != "Select a sector" else ""),
+            ("Business model", model if model != "Select a business model" else ""), ("Website / public profile URL", website),
+            ("Company overview and customer problem", about), ("Vision", vision), ("Mission and solution", mission),
+            ("Founders and team", team)
+        ]:
+            if not value or not value.strip():
+                missing.append(label)
+        valid_url = bool(re.match(r"^https?://[^\\s.]+(?:\\.[^\\s.]+)+", website.strip(), re.I)) if website else False
+        if missing:
+            st.error("Please complete all required fields: " + ", ".join(missing))
+        elif not valid_url:
+            st.error("Enter a valid public URL starting with https:// or http://.")
         else:
-            s.add(StartupProfile(user_id=u["id"],company_name=company,about=about,vision=vision,
-                mission=mission,website=website,founding_team=team,domain=domain,business_model=model))
-            s.commit(); st.success("Company profile saved.")
+            values = dict(company_name=company.strip(), about=about.strip(), vision=vision.strip(),
+                          mission=mission.strip(), website=website.strip(), founding_team=team.strip(),
+                          domain=domain, business_model=model)
+            if p:
+                for key, value in values.items():
+                    setattr(p, key, value)
+            else:
+                s.add(StartupProfile(user_id=u["id"], **values))
+            s.commit()
+            st.success("Company profile saved successfully.")
+            st.rerun()
 
 def pitch_page(s,u):
     st.title("Startup Pitch")
