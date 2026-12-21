@@ -790,21 +790,6 @@ html,body,[class*="css"],.stApp{font-family:'DM Sans',sans-serif!important}
 .status{background:#fff0e8!important;color:#a8330b!important;border:1px solid #ffd0ba!important}
 hr{border-color:var(--brand-line)!important}
 
-/* Final auth-page overrides: match the blue dashboard and keep every label readable. */
-[data-testid="stMain"] .auth-brand-panel,[data-testid="stMain"] .auth-brand-panel *{opacity:1!important;visibility:visible!important}
-[data-testid="stMain"] .auth-brand-panel .auth-brand-copy h2,[data-testid="stMain"] .auth-brand-panel .auth-brand-copy h2 *,
-[data-testid="stMain"] .auth-brand-panel .auth-brand-logo,[data-testid="stMain"] .auth-brand-panel .auth-feature strong{color:#fff!important;-webkit-text-fill-color:#fff!important}
-[data-testid="stMain"] .auth-brand-panel .auth-brand-copy h2 em{color:#79e4f4!important;-webkit-text-fill-color:#79e4f4!important}
-[data-testid="stMain"] .auth-brand-panel .auth-brand-copy p,[data-testid="stMain"] .auth-brand-panel .auth-feature small,[data-testid="stMain"] .auth-brand-panel .auth-brand-foot{color:#e5f0ff!important;-webkit-text-fill-color:#e5f0ff!important}
-[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stFormSubmitButton"] button{background:#124b91!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #124b91!important;box-shadow:none!important;border-radius:11px!important}
-[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stFormSubmitButton"] button:hover{background:#0d3d78!important;background-image:none!important;border-color:#0d3d78!important}
-[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stFormSubmitButton"] button *,
-[data-testid="stMain"] [data-testid="stButton"] button *{color:#fff!important;-webkit-text-fill-color:#fff!important}
-[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) input,[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) textarea{color:#173b69!important;-webkit-text-fill-color:#173b69!important;background:#fff!important}
-[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) label,[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) label p{color:#263e5e!important;-webkit-text-fill-color:#263e5e!important;opacity:1!important}
-[data-testid="stMain"] .auth-nav a{color:#124b91!important;background:#fff!important;border:1px solid #c7d9ef!important}
-[data-testid="stMain"] .auth-nav a:hover{color:#fff!important;background:#124b91!important;border-color:#124b91!important}
-[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) input[type="radio"]{accent-color:#124b91!important}
 </style>
     <div class="workspace-topbar"><a class="workspace-home" href="/" target="_self">⌂&nbsp; Back to Home</a></div>
     <main class="workspace-shell">
@@ -1134,6 +1119,21 @@ html,body,[class*="css"],.stApp{font-family:'DM Sans',sans-serif!important}
 .workspace-page-heading{border-bottom:1px solid var(--brand-line)!important}
 .workspace-page-kicker,.section-kicker{color:#d94a1b!important}
 .status{background:#fff0e8!important;color:#a8330b!important;border:1px solid #ffd0ba!important}
+/* Final auth-page overrides: match the blue dashboard and keep every label readable. */
+[data-testid="stMain"] .auth-brand-panel,[data-testid="stMain"] .auth-brand-panel *{opacity:1!important;visibility:visible!important}
+[data-testid="stMain"] .auth-brand-panel .auth-brand-copy h2,[data-testid="stMain"] .auth-brand-panel .auth-brand-copy h2 *,
+[data-testid="stMain"] .auth-brand-panel .auth-brand-logo,[data-testid="stMain"] .auth-brand-panel .auth-feature strong{color:#fff!important;-webkit-text-fill-color:#fff!important}
+[data-testid="stMain"] .auth-brand-panel .auth-brand-copy h2 em{color:#79e4f4!important;-webkit-text-fill-color:#79e4f4!important}
+[data-testid="stMain"] .auth-brand-panel .auth-brand-copy p,[data-testid="stMain"] .auth-brand-panel .auth-feature small,[data-testid="stMain"] .auth-brand-panel .auth-brand-foot{color:#e5f0ff!important;-webkit-text-fill-color:#e5f0ff!important}
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stFormSubmitButton"] button{background:#124b91!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #124b91!important;box-shadow:none!important;border-radius:11px!important}
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stFormSubmitButton"] button:hover{background:#0d3d78!important;background-image:none!important;border-color:#0d3d78!important}
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stFormSubmitButton"] button *,
+[data-testid="stMain"] [data-testid="stButton"] button *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) input,[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) textarea{color:#173b69!important;-webkit-text-fill-color:#173b69!important;background:#fff!important}
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) label,[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) label p{color:#263e5e!important;-webkit-text-fill-color:#263e5e!important;opacity:1!important}
+[data-testid="stMain"] .auth-nav a{color:#124b91!important;background:#fff!important;border:1px solid #c7d9ef!important}
+[data-testid="stMain"] .auth-nav a:hover{color:#fff!important;background:#124b91!important;border-color:#124b91!important}
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) input[type="radio"]{accent-color:#124b91!important}
 hr{border-color:var(--brand-line)!important}
 
 </style>
