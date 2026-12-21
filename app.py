@@ -1442,7 +1442,7 @@ def startup_profile_page(s, u):
         ]:
             if not value or not value.strip():
                 missing.append(label)
-        valid_url = bool(re.match(r"^https?://[^\\s.]+(?:\\.[^\\s.]+)+", website.strip(), re.I)) if website else False
+        valid_url = bool(re.match(r"^https?://[^\s.]+(?:\.[^\s.]+)+", website.strip(), re.I)) if website else False
         if missing:
             st.error("Please complete all required fields: " + ", ".join(missing))
         elif not valid_url:
