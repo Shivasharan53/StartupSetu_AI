@@ -2656,11 +2656,11 @@ def startup_profile_page(s, u):
         for i, founder in enumerate(founder_profiles, start=1):
             for field_label in ("linkedin_url", "website_url"):
                 url_value = founder[field_label]
-                if url_value and not re.match(r"^https?://[^\\s.]+(?:\\.[^\\s.]+)+", url_value, re.I):
+                if url_value and not re.match(r"^https?://[^\s.]+(?:\.[^\s.]+)+", url_value, re.I):
                     founder_url_errors.append(f"Founder {i} {field_label.replace('_', ' ')}")
-            if founder["email"] and not re.match(r"^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$", founder["email"]):
+            if founder["email"] and not re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$", founder["email"]):
                 founder_email_errors.append(f"Founder {i} email")
-            if founder["phone"] and not re.match(r"^\\+?[0-9][0-9\\s().-]{7,19}$", founder["phone"]):
+            if founder["phone"] and not re.match(r"^\+?[0-9][0-9\s().-]{7,19}$", founder["phone"]):
                 founder_phone_errors.append(f"Founder {i} phone")
         team_data = json.dumps({"founders": founder_profiles, "other_team_members": team.strip()})
         if missing or missing_founders:
