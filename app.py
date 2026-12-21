@@ -86,6 +86,34 @@ hr{border-color:var(--line)}
 [data-testid="stMain"] [data-testid="stMetricLabel"] *{color:#64748b!important}
 [data-testid="stMain"] [data-testid="stMetricValue"] *{color:#12366b!important}
 [data-testid="stSidebar"]{background:linear-gradient(180deg,#0b1f42 0%,#123b70 100%)!important}
+
+/* Refined sidebar and workspace menu */
+[data-testid="stSidebar"]{background:linear-gradient(165deg,#071936 0%,#102e5c 58%,#123e78 100%)!important}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p{color:#dceaff!important}
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"]{gap:7px!important;padding-top:8px!important}
+[data-testid="stSidebar"] [data-testid="stRadio"] label{
+ min-height:44px!important;padding:9px 13px!important;margin:2px 0!important;
+ border:1px solid transparent!important;border-radius:12px!important;
+ background:transparent!important;color:#eaf2ff!important;font-weight:650!important;
+ transition:background .18s ease,border-color .18s ease,transform .18s ease!important
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover{
+ background:#ffffff16!important;border-color:#ffffff30!important;transform:translateX(2px)
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked){
+ background:linear-gradient(100deg,#1768dc,#2589ed)!important;
+ border-color:#70b6ff!important;box-shadow:0 7px 18px #061a3d55!important;color:#fff!important
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] label p,
+[data-testid="stSidebar"] [data-testid="stRadio"] label span{color:inherit!important}
+[data-testid="stSidebar"] [data-testid="stRadio"] label [data-testid="stMarkdownContainer"] p{font-weight:700!important}
+[data-testid="stSidebar"] [data-testid="stButton"] button{min-height:44px!important;border-radius:12px!important}
+.workspace-page-heading{padding:4px 0 18px;margin-bottom:18px;border-bottom:1px solid #dce5f0}
+.workspace-page-kicker{font-size:.7rem;letter-spacing:.14em;font-weight:850;color:#2670c9;margin-bottom:7px}
+.workspace-page-heading h1{margin:0 0 5px!important;color:#142b4c!important;font-size:2rem!important}
+.workspace-page-heading p{margin:0;color:#52647d!important;font-size:1rem!important;line-height:1.55}
+@media(max-width:700px){.workspace-page-heading h1{font-size:1.55rem!important}}
+
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p{color:#dbeafe!important}
 [data-testid="stSidebar"] [data-testid="stRadio"] label{
  display:flex;align-items:center;min-height:42px;padding:7px 12px!important;
@@ -1285,6 +1313,18 @@ def login_page():
 
     st.markdown('<div class="site-section"></div>', unsafe_allow_html=True)
 
+def page_header(title, subtitle=""):
+    """Consistent page heading used across both workspaces."""
+    safe_title = str(title)
+    safe_subtitle = str(subtitle)
+    st.markdown(
+        f'<div class="workspace-page-heading">'
+        f'<div class="workspace-page-kicker">STARTUPSETU AI · WORKSPACE</div>'
+        f'<h1>{safe_title}</h1>'
+        f'<p>{safe_subtitle}</p></div>',
+        unsafe_allow_html=True
+    )
+
 def startup_dashboard(s, u):
     profile = get_startup(s, u["id"])
     applications = s.query(Application).filter_by(startup_id=profile.startup_id).all() if profile else []
@@ -1685,13 +1725,13 @@ def main():
             default="Dashboard"
             if "startup_nav" not in st.session_state: st.session_state.startup_nav=default
             if st.session_state.startup_nav not in pages: st.session_state.startup_nav=default
-            choice=st.radio("NAVIGATION",pages,key="startup_nav")
+            choice=st.radio("WORKSPACE MENU",pages,key="startup_nav")
         elif role=="incubator":
             pages=["Dashboard","Incubator Information","Programs & Cohorts","Startup Applications","Mentor Connect","Investor Connect","Partners & Documents","Funding & Traction"]
             default="Dashboard"
             if "incubator_nav" not in st.session_state: st.session_state.incubator_nav=default
             if st.session_state.incubator_nav not in pages: st.session_state.incubator_nav=default
-            choice=st.radio("NAVIGATION",pages,key="incubator_nav")
+            choice=st.radio("WORKSPACE MENU",pages,key="incubator_nav")
         else:
             st.error("Unknown account role. Contact the system administrator.")
             return
