@@ -1191,9 +1191,11 @@ hr{border-color:var(--brand-line)!important}
                     with db() as s:
                         user = None
                         if method == "Password":
-                            if not password_is_valid(secret_value):
-                                st.error("Password must be 8-32 characters and use only A-Z, a-z, 0-9, - _ # @ &.")
+                            if not secret_value:
+                                st.error("Enter your password.")
                             else:
+                                # Apply password complexity rules at registration/change time,
+                                # not during sign-in. Existing valid passwords must still verify.
                                 query = s.query(User).filter(User.user_role == account_role)
                                 user = (query.filter(User.email == identifier.strip().lower()).first()
                                         if "@" in identifier else query.filter(User.phone == identifier.strip()).first())
