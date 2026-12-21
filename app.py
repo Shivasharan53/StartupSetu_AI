@@ -2597,7 +2597,7 @@ def startup_profile_page(s, u):
             saved_founder = existing_founders[founder_index] if founder_index < len(existing_founders) and isinstance(existing_founders[founder_index], dict) else {}
             st.markdown(f"**Founder {founder_index + 1}**")
             founder_name = st.text_input("Name *", saved_founder.get("name", ""), key=f"founder_name_{founder_index}", placeholder="Full name")
-            founder_linkedin = st.text_input("LinkedIn URL (optional)", saved_founder.get("linkedin_url", ""), key=f"founder_linkedin_{founder_index}", placeholder="https://www.linkedin.com/in/username")
+            founder_linkedin = st.text_input("LinkedIn URL *", saved_founder.get("linkedin_url", ""), key=f"founder_linkedin_{founder_index}", placeholder="https://www.linkedin.com/in/username")
             founder_website = st.text_input("Website URL (optional)", saved_founder.get("website_url", ""), key=f"founder_website_{founder_index}", placeholder="https://example.com")
             founder_email = st.text_input("Email *", saved_founder.get("email", ""), key=f"founder_email_{founder_index}", placeholder="name@example.com")
             founder_phone = st.text_input("Phone Number *", saved_founder.get("phone", ""), key=f"founder_phone_{founder_index}", placeholder="+91 98765 43210")
@@ -2652,7 +2652,7 @@ def startup_profile_page(s, u):
         valid_url = bool(re.match(r"^https?://[^\s.]+(?:\.[^\s.]+)+", website.strip(), re.I)) if website else False
         valid_email = bool(re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$", contact_email.strip())) if contact_email else False
         valid_phone = bool(re.match(r"^\+?[0-9][0-9\s().-]{7,19}$", contact_phone.strip())) if contact_phone else False
-        missing_founders = [f"Founder {i} {label}" for i, founder in enumerate(founder_profiles, start=1) for label, key in (("full name", "name"), ("phone number", "phone"), ("email", "email")) if not founder[key]]
+        missing_founders = [f"Founder {i} {label}" for i, founder in enumerate(founder_profiles, start=1) for label, key in (("full name", "name"), ("phone number", "phone"), ("email", "email"), ("LinkedIn URL", "linkedin_url")) if not founder[key]]
         founder_url_errors = []
         founder_email_errors = []
         founder_phone_errors = []
