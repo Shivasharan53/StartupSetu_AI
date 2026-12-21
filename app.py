@@ -1136,6 +1136,33 @@ html,body,[class*="css"],.stApp{font-family:'DM Sans',sans-serif!important}
 [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) input[type="radio"]{accent-color:#124b91!important}
 hr{border-color:var(--brand-line)!important}
 
+
+/* Final login field and button correction: one clean blue button, white inputs. */
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) [data-baseweb="input"] > div,
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) [data-baseweb="base-input"]{
+  background:#ffffff!important;background-color:#ffffff!important;background-image:none!important;
+  border:1px solid #b8cbe2!important;box-shadow:none!important;border-radius:10px!important;
+}
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) [data-baseweb="input"] input,
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) input:not([type="radio"]){
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  color:#173b69!important;-webkit-text-fill-color:#173b69!important;caret-color:#173b69!important;
+  opacity:1!important;box-shadow:none!important;
+}
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) > [data-testid="column"]:nth-child(2) input::placeholder{
+  color:#71839b!important;-webkit-text-fill-color:#71839b!important;opacity:1!important;
+}
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stFormSubmitButton"] button,
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stFormSubmitButton"] button:hover{
+  background:#124b91!important;background-color:#124b91!important;background-image:none!important;
+  border:1px solid #124b91!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+  box-shadow:none!important;filter:none!important;border-radius:11px!important;
+}
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stFormSubmitButton"] button *,
+[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel) [data-testid="stFormSubmitButton"] button:hover *{
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;box-shadow:none!important;filter:none!important;
+}
 </style>
     """), unsafe_allow_html=True)
 
