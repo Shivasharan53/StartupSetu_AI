@@ -2625,11 +2625,19 @@ def startup_profile_page(s, u):
         for cofounder_index in range(cofounder_count):
             saved_cofounder = existing_cofounders[cofounder_index] if cofounder_index < len(existing_cofounders) and isinstance(existing_cofounders[cofounder_index], dict) else {}
             st.markdown(f"**Co-founder {cofounder_index + 1}**")
-            cofounder_name = st.text_input("Co-founder name", saved_cofounder.get("name", ""), key=f"cofounder_name_{cofounder_index}", placeholder="Full name")
-            cofounder_phone = st.text_input("Co-founder phone number", saved_cofounder.get("phone", ""), key=f"cofounder_phone_{cofounder_index}", placeholder="+91 98765 43210")
-            cofounder_email = st.text_input("Co-founder email", saved_cofounder.get("email", ""), key=f"cofounder_email_{cofounder_index}", placeholder="name@example.com")
-            cofounder_linkedin = st.text_input("Co-founder LinkedIn URL", saved_cofounder.get("linkedin_url", ""), key=f"cofounder_linkedin_{cofounder_index}", placeholder="https://www.linkedin.com/in/username")
-            cofounder_profile = {"name": cofounder_name.strip(), "phone": cofounder_phone.strip(), "email": cofounder_email.strip(), "linkedin_url": cofounder_linkedin.strip()}
+            cofounder_name = st.text_input("Name", saved_cofounder.get("name", ""), key=f"cofounder_name_{cofounder_index}", placeholder="Full name")
+            cofounder_phone = st.text_input("Phone Number", saved_cofounder.get("phone", ""), key=f"cofounder_phone_{cofounder_index}", placeholder="+91 98765 43210")
+            cofounder_email = st.text_input("Email", saved_cofounder.get("email", ""), key=f"cofounder_email_{cofounder_index}", placeholder="name@example.com")
+            cofounder_linkedin = st.text_input("LinkedIn URL", saved_cofounder.get("linkedin_url", ""), key=f"cofounder_linkedin_{cofounder_index}", placeholder="https://www.linkedin.com/in/username")
+            cofounder_website = st.text_input("Website URL", saved_cofounder.get("website_url", ""), key=f"cofounder_website_{cofounder_index}", placeholder="https://example.com")
+            cofounder_education = st.text_area("Educational background", saved_cofounder.get("education", ""), key=f"cofounder_education_{cofounder_index}", height=75, placeholder="Degree, institution and year")
+            cofounder_certification = st.text_area("Additional certificates", saved_cofounder.get("certifications", ""), key=f"cofounder_certification_{cofounder_index}", height=75, placeholder="Add details of any additional certificates")
+            cofounder_additional_information = st.text_area("Additional information", saved_cofounder.get("additional_information", ""), key=f"cofounder_additional_information_{cofounder_index}", height=75, placeholder="Add any other relevant information")
+            cofounder_cert_uploads = st.file_uploader("Upload certificates or supporting documents", type=["pdf", "png", "jpg", "jpeg"], accept_multiple_files=True, key=f"cofounder_cert_uploads_{cofounder_index}", help="Upload degree certificates, professional certifications, awards or experience documents.")
+            cofounder_experience = st.text_area("Experience", saved_cofounder.get("experience", ""), key=f"cofounder_experience_{cofounder_index}", height=90, placeholder="Relevant work experience, projects and achievements")
+            cofounder_company_work = st.text_area("Company work and responsibilities", saved_cofounder.get("company_work", ""), key=f"cofounder_company_work_{cofounder_index}", height=90, placeholder="What this co-founder works on in the company")
+            cofounder_roles = st.text_area("Key roles", saved_cofounder.get("key_roles", ""), key=f"cofounder_roles_{cofounder_index}", height=75, placeholder="For example: CEO, Product, Technology, Finance or Marketing")
+            cofounder_profile = {"name": cofounder_name.strip(), "phone": cofounder_phone.strip(), "email": cofounder_email.strip(), "linkedin_url": cofounder_linkedin.strip(), "website_url": cofounder_website.strip(), "education": cofounder_education.strip(), "certifications": cofounder_certification.strip(), "additional_information": cofounder_additional_information.strip(), "certification_files": saved_cofounder.get("certification_files", []), "experience": cofounder_experience.strip(), "company_work": cofounder_company_work.strip(), "key_roles": cofounder_roles.strip(), "new_certification_uploads": cofounder_cert_uploads}
             cofounder_profiles.append(cofounder_profile)
             if cofounder_index < cofounder_count - 1:
                 st.divider()
@@ -2713,6 +2721,18 @@ def startup_profile_page(s, u):
                         output_file.write(uploaded_file.getbuffer())
                     saved_files.append({"name": uploaded_file.name, "path": stored_path})
                 founder["certification_files"] = saved_files
+            cofounder_upload_dir = os.path.join("uploads", str(p.startup_id if p else u["id"]), "cofounder_certificates")
+            for cofounder_index, cofounder in enumerate(cofounder_profiles, start=1):
+                saved_files = list(cofounder.get("certification_files", []))
+                for uploaded_file in cofounder.pop("new_certification_uploads", []):
+                    os.makedirs(cofounder_upload_dir, exist_ok=True)
+                    safe_name = re.sub(r"[^A-Za-z0-9._-]", "_", os.path.basename(uploaded_file.name))
+                    stored_name = f"cofounder_{cofounder_index}_{datetime.now().strftime('%Y%m%d%H%M%S%f')}_{safe_name}"
+                    stored_path = os.path.join(cofounder_upload_dir, stored_name)
+                    with open(stored_path, "wb") as output_file:
+                        output_file.write(uploaded_file.getbuffer())
+                    saved_files.append({"name": uploaded_file.name, "path": stored_path})
+                cofounder["certification_files"] = saved_files
             team_data = json.dumps({"founders": founder_profiles, "co_founders": cofounder_profiles, "other_team_members": team.strip()})
             optional_urls = {"LinkedIn URL": linkedin_url, "Other social media URL": social_media_url}
             invalid_optional = [label for label, url in optional_urls.items() if url.strip() and not re.match(r"^https?://[^\\s.]+(?:\\.[^\\s.]+)+", url.strip(), re.I)]
