@@ -466,6 +466,45 @@ hr{border-color:var(--brand-line)!important}
 @media(max-width:900px){[data-testid="stMain"] .auth-brand-panel{min-height:360px!important}[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.auth-brand-panel)>[data-testid="column"]:nth-child(2){padding:20px!important}}
 
 
+/* FINAL DASHBOARD READABILITY FIX: apply to both Startup and Incubator views. */
+[data-testid="stMain"] .workspace-page-heading h1{
+ color:#142b4c!important;-webkit-text-fill-color:#142b4c!important;opacity:1!important
+}
+[data-testid="stMain"] .workspace-page-heading p{
+ color:#52647d!important;-webkit-text-fill-color:#52647d!important;opacity:1!important
+}
+[data-testid="stMain"] .dashboard-welcome,
+[data-testid="stMain"] .dashboard-welcome *{
+ opacity:1!important;visibility:visible!important
+}
+[data-testid="stMain"] .dashboard-welcome .dashboard-kicker,
+[data-testid="stMain"] .dashboard-welcome .welcome-next span{
+ color:#d9f2ff!important;-webkit-text-fill-color:#d9f2ff!important;font-weight:850!important
+}
+[data-testid="stMain"] .dashboard-welcome h2,
+[data-testid="stMain"] .dashboard-welcome h2 *,
+[data-testid="stMain"] .dashboard-welcome p,
+[data-testid="stMain"] .dashboard-welcome p *,
+[data-testid="stMain"] .dashboard-welcome .welcome-next b{
+ color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;opacity:1!important
+}
+[data-testid="stMain"] .dashboard-welcome h2{font-weight:850!important;text-shadow:none!important}
+[data-testid="stMain"] .dashboard-welcome p{font-weight:550!important;line-height:1.65!important}
+[data-testid="stMain"] .dash-stat,
+[data-testid="stMain"] .dash-stat *{
+ opacity:1!important;visibility:visible!important
+}
+[data-testid="stMain"] .dash-stat small{
+ color:#405675!important;-webkit-text-fill-color:#405675!important;font-weight:850!important
+}
+[data-testid="stMain"] .dash-stat strong{
+ color:#142b4c!important;-webkit-text-fill-color:#142b4c!important;font-weight:850!important
+}
+[data-testid="stMain"] .dash-stat em{
+ color:#52647d!important;-webkit-text-fill-color:#52647d!important;font-style:normal!important
+}
+
+
 </style>
 """, unsafe_allow_html=True)
 
