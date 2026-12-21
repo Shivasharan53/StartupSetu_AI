@@ -626,7 +626,10 @@ class StartupProfile(Base):
     year_registered = Column(Integer)
     brief_about = Column(Text)
     about = Column(Text); vision = Column(Text); mission = Column(Text)
-    website = Column(String(255)); founding_team = Column(Text)
+    website = Column(String(255))
+    linkedin_url = Column(String(255))
+    social_media_url = Column(String(255))
+    founding_team = Column(Text)
     domain = Column(String(100)); business_model = Column(String(50))
     created_at = Column(DateTime, default=datetime.utcnow)
 
@@ -761,6 +764,8 @@ with engine.begin() as conn:
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS startup_name VARCHAR(200)"))
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS year_registered INTEGER"))
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS brief_about TEXT"))
+    conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS linkedin_url VARCHAR(255)"))
+    conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS social_media_url VARCHAR(255)"))
     conn.execute(text("UPDATE startup_profiles SET startup_name = company_name WHERE startup_name IS NULL"))
 
 def db():
@@ -2425,6 +2430,8 @@ def startup_profile_page(s, u):
         model = st.selectbox("Business model *", ["Select a business model","B2B","B2C","B2B2C","B2G"],
             index=(["Select a business model","B2B","B2C","B2B2C","B2G"].index(p.business_model) if p and p.business_model in ["Select a business model","B2B","B2C","B2B2C","B2G"] else 0))
         website = st.text_input("Company website / public profile URL *", p.website if p else "", placeholder="https://example.com")
+        linkedin_url = st.text_input("LinkedIn URL", (p.linkedin_url or "") if p else "", placeholder="https://www.linkedin.com/company/your-startup")
+        social_media_url = st.text_input("Other social media URL", (p.social_media_url or "") if p else "", placeholder="https://instagram.com/your-startup")
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
         st.markdown("### 2. Problem, solution and market")
         about = st.text_area("Company overview and customer problem *", p.about if p else "", height=125,
@@ -2456,8 +2463,13 @@ def startup_profile_page(s, u):
         elif not valid_url:
             st.error("Enter a valid public URL starting with https:// or http://.")
         else:
+            optional_urls = {"LinkedIn URL": linkedin_url, "Other social media URL": social_media_url}
+            invalid_optional = [label for label, url in optional_urls.items() if url.strip() and not re.match(r"^https?://[^\\s.]+(?:\\.[^\\s.]+)+", url.strip(), re.I)]
+            if invalid_optional:
+                st.error("Enter valid URLs starting with https:// or http:// for: " + ", ".join(invalid_optional))
+                return
             values = dict(company_name=startup_name.strip(), registered_company=registered_company.strip(), startup_name=startup_name.strip(), year_registered=int(year_registered), brief_about=brief_about.strip(), about=about.strip(), vision=vision.strip(),
-                          mission=mission.strip(), website=website.strip(), founding_team=team.strip(),
+                          mission=mission.strip(), website=website.strip(), linkedin_url=linkedin_url.strip(), social_media_url=social_media_url.strip(), founding_team=team.strip(),
                           domain=domain, business_model=model)
             if p:
                 for key, value in values.items():
