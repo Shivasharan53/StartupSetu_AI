@@ -2603,10 +2603,12 @@ def startup_profile_page(s, u):
             founder_phone = st.text_input("Phone", saved_founder.get("phone", ""), key=f"founder_phone_{founder_index}", placeholder="+91 98765 43210")
             founder_education = st.text_area("Educational background", saved_founder.get("education", ""), key=f"founder_education_{founder_index}", height=75, placeholder="Degree, institution and year")
             founder_certification = st.text_area("Additional certifications or information", saved_founder.get("certifications", ""), key=f"founder_certification_{founder_index}", height=75, placeholder="Certifications, awards or other relevant information")
+            founder_cert_uploads = st.file_uploader("Upload certificates or supporting documents", type=["pdf", "png", "jpg", "jpeg"], accept_multiple_files=True, key=f"founder_cert_uploads_{founder_index}", help="Upload degree certificates, professional certifications, awards or experience documents.")
             founder_experience = st.text_area("Experience", saved_founder.get("experience", ""), key=f"founder_experience_{founder_index}", height=90, placeholder="Relevant work experience, projects and achievements")
             founder_company_work = st.text_area("Company work and responsibilities", saved_founder.get("company_work", ""), key=f"founder_company_work_{founder_index}", height=90, placeholder="What this founder works on in the company")
             founder_roles = st.text_area("Key roles", saved_founder.get("key_roles", ""), key=f"founder_roles_{founder_index}", height=75, placeholder="For example: CEO, Product, Technology, Finance or Marketing")
-            founder_profiles.append({"name": founder_name.strip(), "linkedin_url": founder_linkedin.strip(), "website_url": founder_website.strip(), "email": founder_email.strip(), "phone": founder_phone.strip(), "education": founder_education.strip(), "certifications": founder_certification.strip(), "experience": founder_experience.strip(), "company_work": founder_company_work.strip(), "key_roles": founder_roles.strip()})
+            founder_profiles.append({"name": founder_name.strip(), "linkedin_url": founder_linkedin.strip(), "website_url": founder_website.strip(), "email": founder_email.strip(), "phone": founder_phone.strip(), "education": founder_education.strip(), "certifications": founder_certification.strip(), "certification_files": saved_founder.get("certification_files", []), "experience": founder_experience.strip(), "company_work": founder_company_work.strip(), "key_roles": founder_roles.strip()})
+            founder_profiles[-1]["new_certification_uploads"] = founder_cert_uploads
             if founder_index < founder_count - 1:
                 st.divider()
         st.markdown("### Other Team Members")
@@ -2662,7 +2664,6 @@ def startup_profile_page(s, u):
                 founder_email_errors.append(f"Founder {i} email")
             if founder["phone"] and not re.match(r"^\+?[0-9][0-9\s().-]{7,19}$", founder["phone"]):
                 founder_phone_errors.append(f"Founder {i} phone")
-        team_data = json.dumps({"founders": founder_profiles, "other_team_members": team.strip()})
         if missing or missing_founders:
             st.error("Please complete all required fields: " + ", ".join(missing + missing_founders))
         elif not valid_url:
@@ -2678,6 +2679,19 @@ def startup_profile_page(s, u):
         elif founder_phone_errors:
             st.error("Enter valid phone numbers for: " + ", ".join(founder_phone_errors))
         else:
+            founder_upload_dir = os.path.join("uploads", str(p.startup_id if p else u["id"]), "founder_certificates")
+            for founder_index, founder in enumerate(founder_profiles, start=1):
+                saved_files = list(founder.get("certification_files", []))
+                for uploaded_file in founder.pop("new_certification_uploads", []):
+                    os.makedirs(founder_upload_dir, exist_ok=True)
+                    safe_name = re.sub(r"[^A-Za-z0-9._-]", "_", os.path.basename(uploaded_file.name))
+                    stored_name = f"founder_{founder_index}_{datetime.now().strftime('%Y%m%d%H%M%S%f')}_{safe_name}"
+                    stored_path = os.path.join(founder_upload_dir, stored_name)
+                    with open(stored_path, "wb") as output_file:
+                        output_file.write(uploaded_file.getbuffer())
+                    saved_files.append({"name": uploaded_file.name, "path": stored_path})
+                founder["certification_files"] = saved_files
+            team_data = json.dumps({"founders": founder_profiles, "other_team_members": team.strip()})
             optional_urls = {"LinkedIn URL": linkedin_url, "Other social media URL": social_media_url}
             invalid_optional = [label for label, url in optional_urls.items() if url.strip() and not re.match(r"^https?://[^\\s.]+(?:\\.[^\\s.]+)+", url.strip(), re.I)]
             if invalid_optional:
