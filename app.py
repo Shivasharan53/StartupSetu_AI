@@ -830,6 +830,9 @@ html,body,[class*="css"],.stApp{font-family:'DM Sans',sans-serif!important}
 hr{border-color:var(--brand-line)!important}
 
 </style>
+    """), unsafe_allow_html=True)
+
+    st.markdown("""
     <div class="workspace-topbar"><a class="workspace-home" href="/" target="_self">⌂&nbsp; Back to Home</a></div>
     <main class="workspace-shell">
       <section class="workspace-hero">
@@ -838,7 +841,7 @@ hr{border-color:var(--brand-line)!important}
         <p>One platform. Two workspaces. Choose where you want to get started.</p>
       </section>
     </main>
-    """), unsafe_allow_html=True)
+    """, unsafe_allow_html=True)
 
     startup_col, incubator_col = st.columns(2, gap="large")
     with startup_col:
