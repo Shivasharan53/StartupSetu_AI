@@ -1768,8 +1768,8 @@ def incubator_profile_page(s,u):
     if save:
         required={"Organization name":name,"About and mission":about,"Office location":location,"Website":website,"Focus domains":domains,"Programmes and support":programs,"Contact email":contact}
         missing=[label for label,value in required.items() if not value or not value.strip()]
-        valid_url=bool(re.match(r"^https?://[^\\s.]+(?:\\.[^\\s.]+)+",website.strip(),re.I)) if website else False
-        valid_email=bool(re.match(r"^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",contact.strip())) if contact else False
+        valid_url=bool(re.match(r"^https?://[^\s.]+(?:\.[^\s.]+)+",website.strip(),re.I)) if website else False
+        valid_email=bool(re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$",contact.strip())) if contact else False
         if missing: st.error("Please complete all required fields: "+", ".join(missing))
         elif not valid_url: st.error("Enter a valid official website starting with https:// or http://.")
         elif not valid_email: st.error("Enter a valid official contact email address.")
