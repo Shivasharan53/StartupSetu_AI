@@ -2578,12 +2578,14 @@ def startup_profile_page(s, u):
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
         st.markdown("### 8. Founders")
         existing_founders = []
+        existing_cofounders = []
         existing_team_notes = ""
         if p and p.founding_team:
             try:
                 saved_team_data = json.loads(p.founding_team)
                 if isinstance(saved_team_data, dict):
                     existing_founders = saved_team_data.get("founders", [])
+                    existing_cofounders = saved_team_data.get("co_founders", [])
                     existing_team_notes = saved_team_data.get("other_team_members", "")
                 else:
                     existing_team_notes = p.founding_team
@@ -2611,6 +2613,20 @@ def startup_profile_page(s, u):
             founder_profiles.append({"name": founder_name.strip(), "linkedin_url": founder_linkedin.strip(), "website_url": founder_website.strip(), "email": founder_email.strip(), "phone": founder_phone.strip(), "education": founder_education.strip(), "certifications": founder_certification.strip(), "additional_information": founder_additional_information.strip(), "certification_files": saved_founder.get("certification_files", []), "experience": founder_experience.strip(), "company_work": founder_company_work.strip(), "key_roles": founder_roles.strip()})
             founder_profiles[-1]["new_certification_uploads"] = founder_cert_uploads
             if founder_index < founder_count - 1:
+                st.divider()
+        st.markdown("### Co-founder Details")
+        cofounder_count = st.selectbox("Number of co-founders", [0, 1, 2, 3, 4, 5],
+            index=min(len(existing_cofounders), 5), key="cofounder_count")
+        cofounder_profiles = []
+        for cofounder_index in range(cofounder_count):
+            saved_cofounder = existing_cofounders[cofounder_index] if cofounder_index < len(existing_cofounders) and isinstance(existing_cofounders[cofounder_index], dict) else {}
+            st.markdown(f"**Co-founder {cofounder_index + 1}**")
+            cofounder_name = st.text_input("Co-founder name", saved_cofounder.get("name", ""), key=f"cofounder_name_{cofounder_index}", placeholder="Full name")
+            cofounder_phone = st.text_input("Co-founder phone number", saved_cofounder.get("phone", ""), key=f"cofounder_phone_{cofounder_index}", placeholder="+91 98765 43210")
+            cofounder_email = st.text_input("Co-founder email", saved_cofounder.get("email", ""), key=f"cofounder_email_{cofounder_index}", placeholder="name@example.com")
+            cofounder_linkedin = st.text_input("Co-founder LinkedIn URL", saved_cofounder.get("linkedin_url", ""), key=f"cofounder_linkedin_{cofounder_index}", placeholder="https://www.linkedin.com/in/username")
+            cofounder_profiles.append({"name": cofounder_name.strip(), "phone": cofounder_phone.strip(), "email": cofounder_email.strip(), "linkedin_url": cofounder_linkedin.strip()})
+            if cofounder_index < cofounder_count - 1:
                 st.divider()
         st.markdown("### Other Team Members")
         team = st.text_area("Other team members and their roles", existing_team_notes, height=110,
@@ -2692,7 +2708,7 @@ def startup_profile_page(s, u):
                         output_file.write(uploaded_file.getbuffer())
                     saved_files.append({"name": uploaded_file.name, "path": stored_path})
                 founder["certification_files"] = saved_files
-            team_data = json.dumps({"founders": founder_profiles, "other_team_members": team.strip()})
+            team_data = json.dumps({"founders": founder_profiles, "co_founders": cofounder_profiles, "other_team_members": team.strip()})
             optional_urls = {"LinkedIn URL": linkedin_url, "Other social media URL": social_media_url}
             invalid_optional = [label for label, url in optional_urls.items() if url.strip() and not re.match(r"^https?://[^\\s.]+(?:\\.[^\\s.]+)+", url.strip(), re.I)]
             if invalid_optional:
