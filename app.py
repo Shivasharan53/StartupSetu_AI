@@ -2647,15 +2647,13 @@ def startup_profile_page(s, u):
         })
         st.markdown("</div>",unsafe_allow_html=True)
         st.caption("* Required. Do not enter passwords, bank details, or confidential personal information.")
-        save = st.button("Save company profile", use_container_width=True, type="primary")
-        # Match the company-profile save action to the dashboard's blue navigation buttons.
+        save = st.button("Save company profile", use_container_width=True, type="primary", key="save_company_profile")
+        # Target only the company-profile save button, overriding the app-wide orange button theme.
         st.markdown("""<style>
-        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button,
-        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button:hover,
-        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button:focus,
-        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button:focus-visible,
-        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button:active {
-            appearance: none !important;
+        [data-testid="stMain"] .st-key-save_company_profile [data-testid="stButton"] > button,
+        [data-testid="stMain"] .st-key-save_company_profile [data-testid="stButton"] > button:focus,
+        [data-testid="stMain"] .st-key-save_company_profile [data-testid="stButton"] > button:focus-visible,
+        [data-testid="stMain"] .st-key-save_company_profile [data-testid="stButton"] > button:active {
             background: #1768dc !important;
             background-color: #1768dc !important;
             background-image: none !important;
@@ -2663,18 +2661,18 @@ def startup_profile_page(s, u):
             border-radius: 10px !important;
             color: #ffffff !important;
             box-shadow: none !important;
-            outline: none !important;
             min-height: 46px !important;
         }
-        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button:hover {
+        [data-testid="stMain"] .st-key-save_company_profile [data-testid="stButton"] > button:hover {
             background: #1257bd !important;
             background-color: #1257bd !important;
+            background-image: none !important;
             border-color: #1257bd !important;
         }
-        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button *,
-        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button p,
-        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button span,
-        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] > button div {
+        [data-testid="stMain"] .st-key-save_company_profile [data-testid="stButton"] > button *,
+        [data-testid="stMain"] .st-key-save_company_profile [data-testid="stButton"] > button p,
+        [data-testid="stMain"] .st-key-save_company_profile [data-testid="stButton"] > button span,
+        [data-testid="stMain"] .st-key-save_company_profile [data-testid="stButton"] > button div {
             background: transparent !important;
             background-color: transparent !important;
             background-image: none !important;
