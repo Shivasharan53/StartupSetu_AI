@@ -629,6 +629,7 @@ class StartupProfile(Base):
     about = Column(Text); vision = Column(Text); mission = Column(Text)
     primary_problem = Column(Text); secondary_problem = Column(Text)
     solution = Column(Text); market = Column(Text)
+    tam = Column(Text); sam = Column(Text); som = Column(Text)
     problem_list = Column(Text)
     website = Column(String(255))
     linkedin_url = Column(String(255))
@@ -781,6 +782,9 @@ with engine.begin() as conn:
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS problem_list TEXT"))
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS solution TEXT"))
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS market TEXT"))
+    conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS tam TEXT"))
+    conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS sam TEXT"))
+    conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS som TEXT"))
     conn.execute(text("UPDATE startup_profiles SET startup_name = company_name WHERE startup_name IS NULL"))
 
 def db():
@@ -2453,7 +2457,6 @@ def startup_profile_page(s, u):
         registered_company = st.text_input("Registered company name *", (p.registered_company or "") if p else "", placeholder="e.g. Pragyan AI Technologies Private Limited")
         startup_name = st.text_input("Startup name *", (p.startup_name or p.company_name or "") if p else "", placeholder="e.g. PragyanAI")
         year_registered = st.number_input("Year of registration *", min_value=0, max_value=2026, value=int(p.year_registered or 0) if p else 0, step=1, help="Enter the year shown on your company registration documents.")
-        brief_about = st.text_input("Brief about company *", p.brief_about if p else "", max_chars=300, placeholder="Briefly describe what your company does.")
         domain = st.selectbox("Industry / sector *",
             ["Select a sector","Agriculture & Food","AI, Data & Software","CleanTech & Sustainability","Education","FinTech","Healthcare","Manufacturing","Mobility & Logistics","Retail & Commerce","Social Impact","Other"],
             index=(["Select a sector","Agriculture & Food","AI, Data & Software","CleanTech & Sustainability","Education","FinTech","Healthcare","Manufacturing","Mobility & Logistics","Retail & Commerce","Social Impact","Other"].index(p.domain) if p and p.domain in ["Select a sector","Agriculture & Food","AI, Data & Software","CleanTech & Sustainability","Education","FinTech","Healthcare","Manufacturing","Mobility & Logistics","Retail & Commerce","Social Impact","Other"] else 0))
@@ -2463,26 +2466,24 @@ def startup_profile_page(s, u):
         linkedin_url = st.text_input("LinkedIn URL", (p.linkedin_url or "") if p else "", placeholder="https://www.linkedin.com/company/your-startup")
         social_media_url = st.text_input("Other social media URL", (p.social_media_url or "") if p else "", placeholder="https://instagram.com/your-startup")
         st.markdown("### 3. Problem")
-        st.caption("Add the main problem first. Use Add another problem to include more problems.")
-        for problem_index in range(st.session_state["profile_problem_count"]):
-            default_problem = saved_problems[problem_index] if problem_index < len(saved_problems) else ""
-            problem_entries.append(st.text_area(
-                "Primary problem *" if problem_index == 0 else f"Problem {problem_index + 1}",
-                value=default_problem, height=100,
-                placeholder="Describe a problem your target customers face.",
-                key=f"profile_problem_entry_{problem_index}"
-            ))
-        add_problem = st.form_submit_button("＋ Add another problem", use_container_width=True)
+        primary_problem = st.text_area("Primary problem *", (p.primary_problem or p.about or (saved_problems[0] if saved_problems else "")) if p else "", height=100, placeholder="Describe the main problem your target customers face.")
+        secondary_problem = st.text_area("Secondary problem *", (p.secondary_problem or (saved_problems[1] if len(saved_problems) > 1 else "")) if p else "", height=100, placeholder="Describe the next important problem your customers face.")
+        problem_entries = [primary_problem, secondary_problem]
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
         st.markdown("### 4. Solution")
-        solution = st.text_area("Your solution *", (p.solution or p.mission or "") if p else "", height=120,
-            placeholder="Explain how your product or service solves the primary and secondary problems.")
+        solution = st.text_area("Solution *", (p.solution or p.mission or "") if p else "", height=120, placeholder="Explain how your product or service solves these problems.")
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
         st.markdown("### 5. Market")
-        market = st.text_area("Target market *", (p.market or "") if p else "", height=120,
-            placeholder="Describe your target customers, market segment, industry demand, and target location.")
+        st.caption("Enter an estimated value and its source for each market size.")
+        tam = st.text_input("TAM (Total Addressable Market) *", (p.tam or "") if p else "", placeholder="e.g. ₹10,000 crore | Source: ...")
+        sam = st.text_input("SAM (Serviceable Available Market) *", (p.sam or "") if p else "", placeholder="e.g. ₹2,000 crore | Source: ...")
+        som = st.text_input("SOM (Serviceable Obtainable Market) *", (p.som or "") if p else "", placeholder="e.g. ₹100 crore | Source: ...")
+        market = st.text_area("Target market description *", (p.market or "") if p else "", height=100, placeholder="Describe your target customers, segment and location.")
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
-        st.markdown("### 6. Company vision")
+        st.markdown("### 6. Brief About")
+        brief_about = st.text_area("Brief about your startup *", (p.brief_about or "") if p else "", height=75, max_chars=300, placeholder="In 1–2 lines, explain what your startup does and whom it serves.")
+        st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
+        st.markdown("### 7. Company vision")
         vision = st.text_area("Vision *", p.vision if p else "", height=90,
             placeholder="What long-term change do you want your company to create?")
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
@@ -2512,16 +2513,13 @@ def startup_profile_page(s, u):
             -webkit-text-fill-color: #ffffff !important;
         }
         </style>""", unsafe_allow_html=True)
-    if add_problem:
-        st.session_state["profile_problem_count"] += 1
-        st.rerun()
     if save:
         missing = []
         for label, value in [
             ("Registered company name", registered_company), ("Startup name", startup_name), ("Year of registration", str(year_registered) if year_registered > 0 else ""), ("Brief about company", brief_about), ("Industry / sector", domain if domain != "Select a sector" else ""),
             ("Business model", model if model != "Select a business model" else ""), ("Website / public profile URL", website),
             ("Contact person name", contact_person_name), ("Company contact email", contact_email), ("Company contact phone number", contact_phone),
-            ("Primary problem", problem_entries[0] if problem_entries else ""), ("Your solution", solution), ("Target market", market),
+            ("Primary problem", primary_problem), ("Secondary problem", secondary_problem), ("Solution", solution), ("TAM", tam), ("SAM", sam), ("SOM", som), ("Target market description", market), ("Brief about startup", brief_about),
             ("Vision", vision), ("Founders and team", team)
         ]:
             if not value or not value.strip():
@@ -2543,7 +2541,7 @@ def startup_profile_page(s, u):
             if invalid_optional:
                 st.error("Enter valid URLs starting with https:// or http:// for: " + ", ".join(invalid_optional))
                 return
-            values = dict(company_name=startup_name.strip(), registered_company=registered_company.strip(), startup_name=startup_name.strip(), year_registered=int(year_registered), brief_about=brief_about.strip(), about=(problem_entries[0].strip() if problem_entries else ""), primary_problem=(problem_entries[0].strip() if problem_entries else ""), secondary_problem=(problem_entries[1].strip() if len(problem_entries) > 1 else ""), problem_list=json.dumps([item.strip() for item in problem_entries if item.strip()]), solution=solution.strip(), market=market.strip(), vision=vision.strip(),
+            values = dict(company_name=startup_name.strip(), registered_company=registered_company.strip(), startup_name=startup_name.strip(), year_registered=int(year_registered), brief_about=brief_about.strip(), about=primary_problem.strip(), primary_problem=primary_problem.strip(), secondary_problem=secondary_problem.strip(), problem_list=json.dumps([primary_problem.strip(), secondary_problem.strip()]), solution=solution.strip(), market=market.strip(), tam=tam.strip(), sam=sam.strip(), som=som.strip(), brief_about=brief_about.strip(), vision=vision.strip(),
                           mission=solution.strip(), website=website.strip(), linkedin_url=linkedin_url.strip(), social_media_url=social_media_url.strip(), contact_person_name=contact_person_name.strip(), contact_email=contact_email.strip(), contact_phone=contact_phone.strip(), founding_team=team.strip(),
                           domain=domain, business_model=model)
             if p:
