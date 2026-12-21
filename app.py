@@ -626,7 +626,7 @@ class StartupProfile(Base):
     startup_name = Column(String(200))
     year_registered = Column(Integer)
     brief_about = Column(Text)
-    solution_brief = Column(Text); solution_type = Column(String(30))
+    solution_brief = Column(Text); solution_type = Column(String(30)); solution_problem_scope = Column(String(30))
     about = Column(Text); vision = Column(Text); mission = Column(Text); goals = Column(Text)
     primary_problem = Column(Text); secondary_problem = Column(Text)
     solution = Column(Text); market = Column(Text)
@@ -775,6 +775,7 @@ with engine.begin() as conn:
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS brief_about TEXT"))
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS solution_brief TEXT"))
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS solution_type VARCHAR(30)"))
+    conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS solution_problem_scope VARCHAR(30)"))
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS linkedin_url VARCHAR(255)"))
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS social_media_url VARCHAR(255)"))
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS contact_person_name VARCHAR(150)"))
@@ -2552,9 +2553,10 @@ def startup_profile_page(s, u):
         problem_entries = [primary_problem, secondary_problem]
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
         st.markdown("### 4. Solution")
-        solution_brief = st.text_area("Brief About Solution *", (p.solution_brief or "") if p else "", height=120, placeholder="Briefly explain your proposed solution, how it works, and how it addresses the primary and secondary problems.")
+        solution_problem_scope = st.selectbox("Which problem does your solution address? *", ["Primary Problem", "Secondary Problem", "Both Problems"], index=["Primary Problem", "Secondary Problem", "Both Problems"].index(p.solution_problem_scope) if p and p.solution_problem_scope in ["Primary Problem", "Secondary Problem", "Both Problems"] else 0, help="Choose whether your solution addresses the primary problem, secondary problem, or both.")
+        solution_brief = st.text_area("Brief About Solution *", (p.solution_brief or "") if p else "", height=120, placeholder="Briefly explain what your solution does and how it addresses the selected problem.")
         solution_type = st.selectbox("Type of Solution *", ["Product", "Service", "Both"], index=["Product", "Service", "Both"].index(p.solution_type) if p and p.solution_type in ["Product", "Service", "Both"] else 0, help="Select the type that best describes your solution.")
-        solution = st.text_area("Detailed Solution *", (p.solution or p.mission or "") if p else "", height=160, placeholder="Describe the solution in detail, including its key features, delivery method, and how customers will use it.")
+        solution = st.text_area("Detailed Solution *", (p.solution or p.mission or "") if p else "", height=160, placeholder="Explain how your product or service solves the selected problem. Include key features, how it works, and how customers will use it.")
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
         st.markdown("### 5. Market")
         st.caption("Enter an estimated value and its source for each market size.")
@@ -2628,7 +2630,7 @@ def startup_profile_page(s, u):
             if invalid_optional:
                 st.error("Enter valid URLs starting with https:// or http:// for: " + ", ".join(invalid_optional))
                 return
-            values = dict(company_name=startup_name.strip(), registered_company=registered_company.strip(), startup_name=startup_name.strip(), year_registered=int(year_registered), brief_about=brief_about.strip(), about=primary_problem.strip(), primary_problem=primary_problem.strip(), secondary_problem=secondary_problem.strip(), problem_list=json.dumps([primary_problem.strip(), secondary_problem.strip()]), solution=solution.strip(), solution_brief=solution_brief.strip(), solution_type=solution_type, market=market.strip(), tam=tam.strip(), sam=sam.strip(), som=som.strip(), vision=vision.strip(), mission=mission.strip(), goals=goals.strip(), website=website.strip(), linkedin_url=linkedin_url.strip(), social_media_url=social_media_url.strip(), contact_person_name=contact_person_name.strip(), contact_email=contact_email.strip(), contact_phone=contact_phone.strip(), founding_team=team.strip(),
+            values = dict(company_name=startup_name.strip(), registered_company=registered_company.strip(), startup_name=startup_name.strip(), year_registered=int(year_registered), brief_about=brief_about.strip(), about=primary_problem.strip(), primary_problem=primary_problem.strip(), secondary_problem=secondary_problem.strip(), problem_list=json.dumps([primary_problem.strip(), secondary_problem.strip()]), solution=solution.strip(), solution_brief=solution_brief.strip(), solution_type=solution_type, solution_problem_scope=solution_problem_scope, market=market.strip(), tam=tam.strip(), sam=sam.strip(), som=som.strip(), vision=vision.strip(), mission=mission.strip(), goals=goals.strip(), website=website.strip(), linkedin_url=linkedin_url.strip(), social_media_url=social_media_url.strip(), contact_person_name=contact_person_name.strip(), contact_email=contact_email.strip(), contact_phone=contact_phone.strip(), founding_team=team.strip(),
                           domain=domain, business_model=model)
             if p:
                 for key, value in values.items():
