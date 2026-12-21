@@ -1233,7 +1233,6 @@ hr{border-color:var(--brand-line)!important}
 
 
 def login_page():
-    """Render the public landing page or route visitors to account access."""
     auth_page = st.query_params.get("auth")
     if auth_page == "start":
         role_selection_page()
@@ -1241,82 +1240,562 @@ def login_page():
     if auth_page in ("startup", "incubator"):
         account_access_page(auth_page)
         return
-
-    landing_html = r"""
+    # Public landing page inspired by DERBI Foundation's section flow, with original StartupSetu AI content.
+    st.markdown("""
     <style>
-    .site-nav{position:sticky;top:0;z-index:99;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 20px;min-height:76px;box-sizing:border-box;background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border:1px solid #e4eaf2;border-radius:16px;box-shadow:0 10px 26px #091c3d12;margin-bottom:22px}
-    .site-logo{display:flex;align-items:center;flex:0 0 205px;width:205px;min-width:0}
-    .site-logo img{display:block;width:100%;max-width:205px;max-height:64px;object-fit:contain}
-    .site-links{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,1vw,16px);flex:1;min-width:0}
-    .site-links a{white-space:nowrap;font-size:14px;font-weight:800;color:#26364b!important;text-decoration:none;padding:10px 2px}
-    .site-links a:hover{color:#ef4b16!important}
-    .site-links a:last-child{background:linear-gradient(135deg,#ff7a24,#f04416);color:#fff!important;padding:12px 22px;border-radius:10px}
-    .site-hero{position:relative;isolation:isolate;overflow:hidden;min-height:450px;padding:clamp(42px,7vw,86px);border-radius:24px;margin:12px 0 30px;color:#fff;background:radial-gradient(circle at 78% 20%,#ff5a24 0,transparent 19%),radial-gradient(circle at 85% 85%,#0bb6c5 0,transparent 25%),linear-gradient(120deg,#10072f 0%,#142d61 54%,#087b91 100%);display:flex;align-items:center;box-shadow:0 25px 55px #101d4928}
-    .site-hero-inner{position:relative;max-width:760px;z-index:2}
+    .site-nav{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:10px 20px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border:1px solid #ffffff;border-radius:18px;box-shadow:0 12px 30px #091c3d18,0 3px 7px #091c3d0b;margin-bottom:22px}
+    .site-logo{display:flex;align-items:center;min-width:0;flex:0 0 200px}
+    .site-logo img{width:200px;height:auto;max-height:68px;object-fit:contain;display:block}
+    .site-links{display:flex;align-items:center;justify-content:center;flex:1;flex-wrap:nowrap;gap:clamp(15px,1.35vw,21px);min-width:0}
+    .site-links a{white-space:nowrap;font-size:15px;font-weight:800;letter-spacing:.015em;color:#26364b!important;text-decoration:none;transition:color .2s,transform .2s;padding:10px 2px}
+    .site-links a:hover{color:#ef4b16!important;transform:translateY(-2px)}
+    .site-links a:last-child{background:linear-gradient(135deg,#ff7a24,#f04416);color:#fff!important;font-size:14px;padding:12px 23px;border-radius:11px;box-shadow:0 7px 16px #f0441640;font-weight:900}
+    .site-links a:last-child:hover{color:#fff!important;transform:translateY(-2px);box-shadow:0 10px 20px #f0441655}
+    @media(max-width:1050px){.site-nav{gap:12px;padding:10px 14px}.site-logo{flex-basis:155px}.site-logo img{width:155px}.site-links{gap:9px}.site-links a{font-size:14px}.site-links a:last-child{font-size:13px;padding:10px 17px}}
+    @media(max-width:760px){.site-nav{align-items:flex-start;flex-direction:column}.site-links{width:100%;overflow-x:auto;padding:6px 2px 10px;justify-content:flex-start;gap:16px}.site-links a{font-size:14px}}
+    .site-hero{position:relative;isolation:isolate;overflow:hidden;min-height:480px;padding:66px 5.5%;border-radius:26px;margin:12px 0 34px;color:#fff;background:radial-gradient(circle at 78% 20%,#ff5a24 0,transparent 19%),radial-gradient(circle at 85% 85%,#0bb6c5 0,transparent 25%),linear-gradient(120deg,#10072f 0%,#142d61 54%,#087b91 100%);display:flex;align-items:center;box-shadow:0 30px 65px #101d4933,inset 0 1px 0 #ffffff55;transform-style:preserve-3d}
+    .site-hero:before{content:"";position:absolute;z-index:-1;width:390px;height:390px;right:8%;top:30px;border-radius:50%;background:linear-gradient(145deg,#ffffff38,#ffffff05);border:1px solid #ffffff45;box-shadow:inset -25px -30px 55px #050d3c55,0 35px 80px #020a2b66;transform:rotateX(58deg) rotateZ(-28deg);filter:blur(.2px)}
+    .site-hero:after{content:"";position:absolute;z-index:-1;width:230px;height:230px;right:19%;top:105px;border-radius:35%;background:linear-gradient(135deg,#ff6b35,#ff3d16 55%,#b6255d);box-shadow:18px 24px 0 #07183a55,0 28px 55px #0008,inset 8px 8px 18px #ffffff55;transform:rotate(28deg) rotateX(18deg)}
+    .site-hero-inner{position:relative;max-width:760px;z-index:2;text-shadow:0 2px 20px #06102b55}
     .site-kicker{font-size:.72rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#078a91;margin-bottom:13px}
     .site-hero .site-kicker{color:#72e0d8}
-    .site-hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem)!important;line-height:1.12;color:#fff!important;margin:0 0 18px}
+    .site-hero h1{font-size:2.9rem!important;line-height:1.12;color:#fff!important;max-width:760px;margin:0 0 18px;text-shadow:0 5px 18px #0005}
     .site-hero p{font-size:1.08rem;line-height:1.75;color:#e7f2ff!important;max-width:650px}
-    .home-intro{margin:25px 0 12px;padding:30px clamp(20px,4vw,38px);border:1px solid #e4eaf2;border-radius:20px;background:linear-gradient(135deg,#fff,#f1f6fb);box-shadow:0 10px 28px #12234b0c}
+    .site-section{padding:30px 0 22px;scroll-margin-top:100px}
+    .site-section h2{font-size:1.8rem!important;margin:4px 0 15px}
+    .site-lead{font-size:1rem;line-height:1.8;max-width:950px}
+    .site-card{height:100%;min-height:190px;position:relative;display:flow-root;box-sizing:border-box;margin-bottom:30px;background:linear-gradient(145deg,#ffffff,#f5f8ff);border:1px solid #ffffff;border-radius:19px;padding:23px;box-shadow:0 16px 30px #102a5614,0 5px 10px #102a560b,inset 0 1px 0 #fff;transform:perspective(900px) rotateX(2deg);transition:transform .25s ease,box-shadow .25s ease}
+    .site-card:hover{transform:perspective(900px) translateY(-5px) rotateX(3deg) rotateY(-1deg);box-shadow:0 25px 45px #102a5626,0 8px 15px #102a5612}
+    .stAlert{background:#eef4ff!important;border:1px solid #d5e2f5!important;border-radius:14px!important;box-shadow:0 8px 20px #102a560c!important}
+    .stAlert p,.stAlert div{color:#233957!important}
+    [data-testid="stAlert"]{background:#eef4ff!important}
+    /* About section navigation and content panels */
+    .about-page{display:none}
+    .about-page:target{display:block}
+    body:has(#about-company:target) .about-page,
+    body:has(#about-vision:target) .about-page,
+    body:has(#about-team:target) .about-page,
+    body:has(#about-members:target) .about-page,
+    body:has(#about-links:target) .about-page{display:block}
+    body:has(#about:target) .site-hero,
+    body:has(#about-company:target) .site-hero,
+    body:has(#about-vision:target) .site-hero,
+    body:has(#about-team:target) .site-hero,
+    body:has(#about-members:target) .site-hero,
+    body:has(#about-links:target) .site-hero,
+    body:has(#about:target) .home-intro,
+    body:has(#about-company:target) .home-intro,
+    body:has(#about-vision:target) .home-intro,
+    body:has(#about-team:target) .home-intro,
+    body:has(#about-members:target) .home-intro,
+    body:has(#about-links:target) .home-intro{display:none}
+    .about-subnav{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start;padding:18px;background:#fff;border:1px solid #e3eaf3;border-radius:16px;margin:18px 0 26px}
+    .about-subnav a{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border-radius:10px;background:#edf3fb;color:#19365d!important;text-decoration:none;font-weight:800;font-size:.92rem}
+    .about-subnav a:hover{background:#173d78;color:#fff!important}
+    .about-content{display:none;padding:26px 28px;margin:18px 0;background:#fff;border:1px solid #e3eaf3;border-radius:18px;box-shadow:0 12px 28px #102a560d}
+    .about-content:target{display:block}
+    .about-content h2{font-size:1.65rem!important;color:#17365d!important;margin:0 0 14px}
+    .about-content h3{font-size:1.12rem!important;color:#17365d!important;margin:18px 0 8px}
+    .about-content p,.about-content li{color:#526780;line-height:1.75}
+    .about-content .about-back{display:inline-block;margin-top:12px;color:#ef4b16!important;font-weight:800;text-decoration:none}
+    .about-team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+    .about-team-card{padding:20px;border:1px solid #e4ebf5;border-radius:14px;background:#f7faff}
+    .about-team-card strong{display:block;color:#17365d;margin-bottom:6px}
+    @media(max-width:800px){.about-team-grid{grid-template-columns:1fr}.about-content{padding:20px}}
+    /* About opens as a submenu; content appears only after a submenu item is selected */
+    .about-page{display:none;padding:18px 2% 42px}
+    .about-page:target{display:block}
+    .about-subnav{display:flex;align-items:center;justify-content:space-around;gap:10px;flex-wrap:wrap;padding:22px 16px;margin:0 0 26px;background:#fff;border:1px solid #e3eaf3;border-radius:16px;box-shadow:0 10px 26px #102a5612}
+    .about-subnav a{color:#26364b!important;text-decoration:none;font-weight:850;font-size:1rem;padding:13px 18px;border-radius:9px;white-space:nowrap}
+    .about-subnav a:hover{background:#eaf2ff;color:#ef4b16!important}
+    .about-content{display:none;scroll-margin-top:110px;margin:0;padding:26px 10px;background:transparent;border:0;box-shadow:none}
+    .about-content:target{display:block}
+    body:has(#about:target) .site-hero{display:none}
+    .about-page{padding:34px 2% 48px;margin:30px 0 36px;background:linear-gradient(145deg,#f8fbff,#edf3fa);border:1px solid #e4ebf5;border-radius:24px;box-shadow:0 18px 38px #102a5612}
+    .about-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:330px;overflow:hidden;margin:0 0 28px;padding:56px 6%;border-radius:20px;background:linear-gradient(90deg,rgba(7,20,43,.82),rgba(7,20,43,.42),rgba(7,20,43,.12)),url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85") center 42%/cover no-repeat;box-shadow:0 18px 38px #102a5628}
+    .about-hero-copy{position:relative;z-index:1;max-width:700px;color:#fff}
+    .about-hero-kicker{font-size:.82rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#79e4e4;margin:0 0 14px}
+    .about-hero h1{font-size:clamp(2.8rem,5vw,4.6rem)!important;line-height:1.05!important;font-weight:850!important;color:#fff!important;margin:0 0 14px;text-shadow:0 3px 18px #0007}
+    .about-hero h1{position:relative!important;display:block!important;width:fit-content;max-width:100%;left:0;animation:about-title-left-right 2.6s ease-in-out infinite alternate!important}
+    @keyframes about-title-left-right{from{left:0}to{left:64px}}
+    @media(max-width:700px){.about-hero h1{animation-name:about-title-mobile!important}}
+    @keyframes about-title-mobile{from{left:0}to{left:24px}}
+    @media(prefers-reduced-motion:reduce){.about-hero h1{animation:none!important;left:0}}
+    .about-hero p{font-size:1.08rem;line-height:1.7;color:#f2f7ff!important;max-width:650px;margin:0}
+    @media(max-width:700px){.about-hero{min-height:260px;padding:38px 7%;background-position:center}.about-hero h1{font-size:2.5rem!important}.about-hero p{font-size:.98rem}}
+
+    .about-heading{padding:12px 14px 24px}
+    .about-heading .site-kicker{color:#087f91}
+    .about-heading h2{font-size:2rem!important;color:#172e50;margin:8px 0}
+    .about-heading p{color:#526780;max-width:820px;line-height:1.7}
+    .about-subnav{display:flex;align-items:center;justify-content:space-around;gap:12px;flex-wrap:wrap;padding:18px 14px;margin:4px 0 28px;background:#fff;border:1px solid #e3eaf3;border-radius:16px;box-shadow:0 9px 22px #102a5610}
+    .about-subnav a{color:#26364b!important;text-decoration:none;font-weight:850;font-size:.9rem;padding:10px 14px;border-radius:9px;white-space:nowrap}
+    .about-subnav a:hover{background:#eaf2ff;color:#ef4b16!important}
+    .about-us-page{padding:8px 10px 28px}
+    .about-us-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:300px;padding:48px 5%;border-radius:22px;background:radial-gradient(circle at 82% 20%,#ff7a32 0%,transparent 24%),linear-gradient(115deg,#101d3d 0%,#173d78 58%,#087f91 100%);box-shadow:0 22px 44px #102a5630;color:#fff}
+    .about-us-hero-copy{position:relative;z-index:2;max-width:680px}.about-us-hero-copy span,.about-strategy>div>span,.about-purpose-card>span{font-size:.76rem;letter-spacing:.16em;font-weight:900;color:#71e0d5}
+    .about-us-hero-copy h2{font-size:2.6rem!important;color:#fff!important;margin:12px 0}.about-us-hero-copy p{max-width:620px;color:#e5eefc;line-height:1.8;font-size:1.05rem}
+    .about-us-orbit{position:relative;flex:0 0 190px;width:190px;height:190px;border:1px solid #ffffff44;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 55px #35c9d855,inset 0 0 30px #ffffff18}
+    .about-us-orbit-core{width:112px;height:112px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,#ff8b42,#ef4b16);font-size:2.1rem;font-weight:900;color:#fff;box-shadow:0 18px 30px #07142e66;transform:rotate(-10deg)}
+    .about-us-orbit i,.about-us-orbit b{position:absolute;width:13px;height:13px;border-radius:50%;background:#7ce5da;box-shadow:0 0 18px #7ce5da}.about-us-orbit i{top:15px;right:32px}.about-us-orbit b{bottom:18px;left:23px;background:#ffb36f}
+    .about-purpose-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:30px 0}
+    .about-purpose-card{padding:30px;border-radius:18px;background:linear-gradient(145deg,#fff,#f0f5fc);border:1px solid #e1eaf5;box-shadow:0 15px 30px #102a5614;min-height:190px}
+    .about-purpose-card>span{color:#087f91}.about-purpose-card h3{color:#17365d;font-size:1.35rem;margin:12px 0}.about-purpose-card p{color:#526780;line-height:1.75;margin:0}
+    .about-strategy{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center;padding:34px;border-radius:20px;background:linear-gradient(130deg,#101d3d,#183c70);box-shadow:0 18px 34px #102a5626;color:white;margin:26px 0}
+    .about-strategy h3{font-size:1.8rem;color:white;margin:10px 0}.about-strategy p{color:#cbd9ee}
+    .about-strategy ol{margin:0;padding-left:26px;color:#f0f5ff;line-height:2.1}.about-strategy li{padding-left:8px}
+    @media(max-width:850px){.about-us-hero{padding:32px 24px;min-height:250px}.about-us-orbit{flex-basis:120px;width:120px;height:120px}.about-us-orbit-core{width:76px;height:76px;font-size:1.5rem}.about-purpose-grid,.about-strategy{grid-template-columns:1fr}.about-us-hero-copy h2{font-size:2rem!important}}
+    .about-content{scroll-margin-top:100px;margin:20px 10px;padding:26px 28px;background:#fff;border:1px solid #e5ebf3;border-radius:18px;box-shadow:0 12px 28px #102a560d}
+    .about-content h3{color:#17365d;margin:0 0 10px;font-size:1.25rem}
+    .about-content p{color:#526780;line-height:1.75;margin:0}
+    @media(max-width:850px){.about-page{padding:22px 10px}.about-subnav{justify-content:flex-start}.about-content{padding:20px;margin:16px 4px}}
+    .site-section{clear:both;padding:38px 0 28px;scroll-margin-top:100px}
+    @media(max-width:850px){.site-card{min-height:0;margin-bottom:22px}}
+    .site-card h3{font-size:1.08rem;margin:0 0 9px;color:#172e50}
+    .site-card p{line-height:1.65;margin-bottom:0}
+    .impact-card{background:linear-gradient(145deg,#fff,#eaf1ff);border:1px solid #fff;border-radius:16px;padding:18px 12px;text-align:center;min-height:105px;box-shadow:0 12px 24px #102a5618,inset 0 1px 0 #fff;transform:perspective(700px) rotateX(5deg)}
+    .impact-card strong{display:block;font-size:1.35rem;color:#153b70;font-family:'Manrope',sans-serif}
+    .impact-card span{font-size:.76rem;font-weight:700;color:#64748b}
+    .empty-state{display:flex;align-items:center;gap:18px;width:100%;box-sizing:border-box;padding:24px 26px;margin:18px 0 30px;border:1px solid #dce7f5;border-radius:18px;background:linear-gradient(135deg,#f7faff 0%,#edf4ff 55%,#f9fbff 100%);box-shadow:0 12px 28px #102a5614,inset 0 1px 0 #fff;color:#193454!important}
+    .empty-state strong{display:block;color:#17365d!important;font-size:1rem;font-weight:800;margin-bottom:6px}
+    .empty-state p{color:#526780!important;font-size:.92rem;line-height:1.6;margin:0}
+    .empty-state-icon{display:flex;align-items:center;justify-content:center;flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#173b70,#087f91);color:#fff;font-size:1.45rem;box-shadow:0 7px 16px #123b7040}
+    .scheme-card{border-top:4px solid #ef4b16}
+    .quote-card{background:#f0f5fb;border-radius:22px;padding:22px;height:100%;box-shadow:0 14px 28px #102a5618}
+    .site-footer{background:linear-gradient(130deg,#0d1235,#123e70);color:#e8effa;padding:30px;border-radius:20px;margin-top:28px;box-shadow:0 20px 42px #102a562b,inset 0 1px 0 #ffffff35}
+    .site-footer p{color:#d5dfef!important}
+    @media(max-width:1050px){.site-nav{gap:18px;padding:12px 16px}.site-logo{flex-basis:170px;min-width:160px}.site-logo img{width:170px}.site-links{gap:12px}.site-links a{font-size:.82rem}}\n    @media(max-width:850px){.site-nav{align-items:flex-start;flex-direction:column}.site-logo img{width:180px}.site-links{justify-content:flex-start;flex-wrap:wrap;gap:14px}.site-links a{font-size:.9rem}.site-hero{padding:38px 25px;min-height:350px}.site-hero:before{right:-12%;top:55%;width:250px;height:250px}.site-hero:after{right:9%;top:58%;width:125px;height:125px}.site-hero h1{font-size:2.15rem!important}.site-section{padding-top:20px}}
+
+    .home-intro{
+      margin:26px 0 12px;
+      padding:30px 38px;
+      border:1px solid rgba(26,45,83,.08);
+      border-radius:22px;
+      background:linear-gradient(135deg,#ffffff 0%,#f1f6fb 100%);
+      box-shadow:0 12px 32px rgba(18,35,75,.07);
+    }
     .home-intro-copy{max-width:900px;margin:0 auto;text-align:center}
-    .home-intro h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2;color:#172554;margin:10px 0 12px;font-weight:800}
-    .home-intro p{font-size:1rem;line-height:1.75;color:#526176;margin:0 auto;max-width:780px}
-    .site-section{padding:24px 0 18px;scroll-margin-top:100px}
-    .site-section h3{color:#17365d;margin-top:14px}
-    .site-cta{display:inline-flex;padding:12px 20px;border-radius:10px;background:linear-gradient(135deg,#ff7a24,#ef4b16);color:#fff!important;text-decoration:none!important;font-weight:850}
-    @media(max-width:850px){.site-nav{align-items:flex-start;flex-direction:column;gap:8px}.site-logo{flex:0 0 auto;width:180px}.site-links{width:100%;flex-wrap:wrap;justify-content:flex-start;gap:8px 18px}.site-links a{font-size:13px}.site-hero{min-height:350px;padding:38px 25px}}
-    @media(max-width:560px){.site-nav{padding:12px}.site-links a{padding:8px 2px}.site-hero{min-height:300px}}
-    </style>
+    .home-intro h2{font-size:clamp(25px,3vw,34px);line-height:1.2;color:#172554;margin:10px 0 12px;font-weight:800}
+    .home-intro p{font-size:16px;line-height:1.75;color:#526176;margin:0 auto;max-width:780px}
+    /* Final desktop navigation alignment: compact logo-to-menu spacing and no trailing blank area. */
+    .site-nav{
+      justify-content:flex-start!important;
+      gap:18px!important;
+      padding:12px 20px!important;
+      min-height:76px;
+      box-sizing:border-box;
+    }
+    .site-logo{
+      flex:0 0 205px!important;
+      width:205px;
+      min-width:205px!important;
+      margin:0!important;
+    }
+    .site-logo img{
+      display:block;
+      width:205px!important;
+      max-width:100%;
+      max-height:64px;
+      object-fit:contain;
+    }
+    .site-links{
+      flex:1 1 auto!important;
+      width:auto;
+      min-width:0;
+      margin:0!important;
+      display:flex;
+      align-items:center;
+      justify-content:space-between!important;
+      gap:clamp(8px,1vw,16px)!important;
+      flex-wrap:nowrap!important;
+    }
+    .site-links a{
+      flex:0 0 auto;
+      font-size:14px!important;
+      line-height:1.2;
+      font-weight:750!important;
+      letter-spacing:.01em;
+      padding:10px 1px!important;
+    }
+    .site-links a:last-child{
+      font-size:14px!important;
+      padding:12px 22px!important;
+      margin-left:2px;
+      border-radius:10px;
+    }
+    @media(max-width:1100px) and (min-width:851px){
+      .site-nav{gap:12px!important;padding:10px 14px!important}
+      .site-logo{flex-basis:165px!important;width:165px;min-width:165px!important}
+      .site-logo img{width:165px!important}
+      .site-links{gap:7px!important}
+      .site-links a{font-size:12px!important}
+      .site-links a:last-child{font-size:12px!important;padding:10px 15px!important}
+    }
+    @media(max-width:850px){
+      .site-nav{align-items:flex-start!important;flex-direction:column!important;gap:8px!important}
+      .site-logo{flex:0 0 auto!important;width:180px;min-width:0!important}
+      .site-logo img{width:180px!important}
+      .site-links{width:100%;flex:0 0 auto!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:8px 18px!important;margin:0!important}
+      .site-links a{font-size:13px!important}
+    }
+
+    /* About navigation: vertical zigzag cards with a subtle 3D lift */
+    .about-page{
+      perspective:1400px;
+      padding:34px 3% 48px;
+      background:linear-gradient(145deg,#f8fbff 0%,#edf3fb 100%);
+      border:1px solid #e1eaf5;
+      border-radius:26px;
+      box-shadow:0 22px 48px #102a5618,inset 0 1px 0 #fff;
+    }
+    .about-heading{max-width:900px;margin:0 auto 20px;text-align:center}
+    .about-heading h2{font-size:clamp(1.8rem,3vw,2.35rem)!important;line-height:1.18}
+    .about-heading p{margin:0 auto;font-size:1rem}
+    .about-subnav{
+      display:flex!important;
+      flex-direction:column!important;
+      align-items:stretch!important;
+      justify-content:flex-start!important;
+      gap:14px!important;
+      max-width:900px;
+      margin:24px auto 34px!important;
+      padding:8px 0!important;
+      background:transparent!important;
+      border:0!important;
+      box-shadow:none!important;
+    }
+    .about-subnav a{
+      display:flex!important;
+      align-items:center;
+      width:min(78%,650px);
+      min-height:62px;
+      box-sizing:border-box;
+      padding:16px 24px!important;
+      border:1px solid #dce7f5;
+      border-radius:15px!important;
+      background:linear-gradient(145deg,#fff 0%,#edf4ff 100%)!important;
+      color:#17365d!important;
+      font-size:1rem!important;
+      font-weight:850!important;
+      text-decoration:none!important;
+      white-space:normal!important;
+      box-shadow:0 10px 0 #d8e3f2,0 16px 26px #102a5618,inset 0 1px 0 #fff;
+      transform:perspective(900px) rotateX(3deg) translateZ(0);
+      transition:transform .22s ease,box-shadow .22s ease,background .22s ease;
+    }
+    .about-subnav a:nth-child(odd){align-self:flex-start}
+    .about-subnav a:nth-child(even){align-self:flex-end}
+    .about-subnav a:hover{
+      background:linear-gradient(135deg,#173d78,#087f91)!important;
+      color:#fff!important;
+      border-color:#2b6da0;
+      transform:perspective(900px) translateY(-5px) rotateX(0) rotateY(-2deg);
+      box-shadow:0 5px 0 #0d315d,0 22px 34px #102a5630;
+    }
+    .about-content{
+      max-width:980px;
+      margin:24px auto!important;
+      padding:32px 36px!important;
+      border:1px solid #e0e9f5!important;
+      border-radius:22px!important;
+      background:linear-gradient(145deg,#fff 0%,#f4f8ff 100%)!important;
+      box-shadow:0 9px 0 #dce6f3,0 22px 42px #102a561a,inset 0 1px 0 #fff!important;
+      transform:perspective(1200px) rotateX(1deg);
+      animation:aboutPanelIn .35s ease both;
+    }
+    .about-content h2{font-size:1.8rem!important;margin-bottom:18px!important}
+    .about-content h3{font-size:1.16rem!important}
+    .about-content p,.about-content li{font-size:1rem;line-height:1.8}
+    .about-team-grid{gap:18px}
+    .about-team-card{
+      min-height:115px;
+      border:1px solid #dce7f5;
+      border-radius:16px;
+      background:linear-gradient(145deg,#fff,#eef4fc);
+      box-shadow:0 7px 0 #dce6f3,0 13px 24px #102a5614;
+      transition:transform .2s ease,box-shadow .2s ease;
+    }
+    .about-team-card:hover{
+      transform:translateY(-5px) rotateY(-2deg);
+      box-shadow:0 4px 0 #dce6f3,0 20px 30px #102a5620;
+    }
+    .about-back{
+      padding:10px 15px;
+      border-radius:9px;
+      background:#fff2eb;
+    }
+    @keyframes aboutPanelIn{
+      from{opacity:0;transform:perspective(1200px) translateY(12px) rotateX(3deg)}
+      to{opacity:1;transform:perspective(1200px) translateY(0) rotateX(1deg)}
+    }
+    @media(max-width:700px){
+      .about-subnav a{width:94%;min-height:54px;padding:14px 17px!important}
+      .about-content{padding:22px 20px!important}
+      .about-team-grid{grid-template-columns:1fr}
+    }
+    .about-main-kicker{font-size:1rem!important;letter-spacing:.2em!important;font-weight:900!important;color:#087f91!important;margin-bottom:18px!important}
+    .about-heading h2{font-size:clamp(2.15rem,4vw,3rem)!important;font-weight:850!important;line-height:1.15!important}
+    .about-heading p{font-size:1.12rem!important;line-height:1.8!important}
+    .about-home-link,.about-home-nav{
+      display:inline-flex!important;align-items:center;justify-content:center;
+      margin:16px 8px 0;padding:12px 20px!important;border-radius:12px!important;
+      color:#fff!important;background:linear-gradient(135deg,#ff7a24,#ef4b16)!important;
+      font-size:1rem!important;font-weight:850!important;text-decoration:none!important;
+      box-shadow:0 6px 0 #c83c12,0 12px 22px #ef4b1630!important;
+      transition:transform .2s ease,box-shadow .2s ease;
+    }
+    .about-home-link:hover,.about-home-nav:hover{
+      color:#fff!important;transform:translateY(-3px);
+      box-shadow:0 3px 0 #c83c12,0 16px 26px #ef4b1640!important;
+    }
+    .about-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+    .about-actions .about-back{margin:0!important}
+    .about-back-home{color:#fff!important;background:linear-gradient(135deg,#ff7a24,#ef4b16)!important;padding:11px 17px!important;border-radius:10px;text-decoration:none!important}
+    .about-content:target{display:block!important;scroll-margin-top:28px}
+    .about-content h2{font-size:clamp(1.7rem,3vw,2.2rem)!important;font-weight:850!important}
+    .about-content h3{font-size:1.3rem!important;font-weight:800!important}
+    .about-content p,.about-content li{font-size:1.06rem!important;line-height:1.85!important}
+    @media(max-width:700px){
+      .about-heading h2{font-size:2rem!important}
+      .about-heading p{font-size:1rem!important}
+      .about-home-link{font-size:.95rem!important}
+      .about-actions{flex-direction:column;align-items:flex-start}
+    }
+
+    /* About page full-bleed layout: remove the outer white panel and side gutters. */
+    [data-testid="stMain"] .block-container:has(#about:target),
+    [data-testid="stMain"] .block-container:has(#about-company:target),
+    [data-testid="stMain"] .block-container:has(#about-vision:target),
+    [data-testid="stMain"] .block-container:has(#about-team:target),
+    [data-testid="stMain"] .block-container:has(#about-members:target),
+    [data-testid="stMain"] .block-container:has(#about-links:target){
+      max-width:none!important;
+      padding-left:0!important;
+      padding-right:0!important;
+    }
+    .about-page{
+      width:100%!important;
+      box-sizing:border-box!important;
+      margin:0!important;
+      padding:0 0 42px!important;
+      background:transparent!important;
+      border:0!important;
+      border-radius:0!important;
+      box-shadow:none!important;
+    }
+    .about-hero{
+      width:100vw!important;
+      min-height:calc(100vh - 105px)!important;
+      box-sizing:border-box!important;
+      margin:0 0 28px calc(50% - 50vw)!important;
+      padding:clamp(48px,8vh,100px) clamp(28px,8vw,120px)!important;
+      border-radius:0!important;
+      background-position:center!important;
+    }
+    .about-subnav,.about-content{
+      margin-left:clamp(16px,4vw,64px)!important;
+      margin-right:clamp(16px,4vw,64px)!important;
+    }
+    @media(max-width:700px){
+      .about-hero{min-height:72vh!important;padding:42px 24px!important}
+    }
+
+    /* About navigation stays in one full-width row; content cards form the zigzag layout */
+    .about-page{width:100%!important;max-width:none!important;box-sizing:border-box!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:28px clamp(16px,3vw,48px) 54px!important}
+    .about-subnav{width:100%!important;max-width:none!important;box-sizing:border-box!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:24px 0 34px!important;padding:18px!important;background:#fff!important;border:1px solid #e2eaf5!important;border-radius:18px!important;box-shadow:0 12px 30px #142b4c12!important}
+    .about-subnav a{flex:1 1 175px!important;text-align:center!important;border-radius:12px!important;padding:15px 12px!important;background:#edf4ff!important;color:#18345b!important;font-weight:850!important}
+    .about-subnav a:hover{background:#173d78!important;color:#fff!important}
+    .about-content{display:none!important;position:relative;box-sizing:border-box!important;width:76%!important;max-width:none!important;padding:30px 34px!important;margin:28px 0!important;border:1px solid transparent!important;border-radius:22px!important;box-shadow:0 18px 36px #142b4c16,0 5px 12px #142b4c0b!important;transition:transform .25s ease,box-shadow .25s ease!important;scroll-margin-top:110px}
+    .about-content:target{display:block!important}
+    .about-content:hover{transform:translateY(-5px);box-shadow:0 24px 42px #142b4c22!important}
+    #about-company{margin-left:0!important;margin-right:auto!important;background:linear-gradient(135deg,#e5f3ff,#f7fbff)!important;border-color:#b9dcff!important;border-left:7px solid #1688e8!important}
+    #about-vision{margin-left:auto!important;margin-right:0!important;background:linear-gradient(135deg,#fff0e2,#fffaf5)!important;border-color:#ffd2a8!important;border-right:7px solid #f07824!important}
+    #about-team{margin-left:0!important;margin-right:auto!important;background:linear-gradient(135deg,#e5f8ed,#f7fff9)!important;border-color:#b8e8ca!important;border-left:7px solid #19a45b!important}
+    #about-members{margin-left:auto!important;margin-right:0!important;background:linear-gradient(135deg,#f2e9ff,#fcf9ff)!important;border-color:#ddc7ff!important;border-right:7px solid #8950dc!important}
+    #about-links{margin-left:0!important;margin-right:auto!important;background:linear-gradient(135deg,#ffe8f1,#fff8fb)!important;border-color:#ffc5dc!important;border-left:7px solid #e83e86!important}
+    .about-content h2{font-size:clamp(1.55rem,2.4vw,2rem)!important;font-weight:850!important;margin-bottom:18px!important}
+    .about-content h3{font-size:1.15rem!important;font-weight:800!important}
+    .about-content p,.about-content li{font-size:1.02rem!important;line-height:1.85!important;color:#354963!important}
+    .about-team-card{background:#ffffffc9!important;border-radius:16px!important;box-shadow:0 8px 18px #142b4c0b!important}
+    .about-home-wrap{display:flex!important;justify-content:center!important;align-items:center!important;margin:48px auto 10px!important}
+    .about-home-button{display:inline-flex;align-items:center;justify-content:center;min-width:230px;padding:17px 32px;border-radius:999px;background:linear-gradient(110deg,#142e63,#5425a8)!important;color:#fff!important;text-decoration:none!important;font-size:1.05rem;font-weight:850;box-shadow:0 12px 26px #30206c40,0 4px 0 #f07824;transition:transform .2s ease,box-shadow .2s ease}
+    .about-home-button:hover{transform:translateY(-4px);box-shadow:0 18px 32px #30206c55,0 4px 0 #f07824}
+    .about-impact{margin:56px 0 0;padding:42px clamp(20px,4vw,56px);border-radius:24px;background:linear-gradient(125deg,#102b59,#164b78 58%,#087f91);color:#fff;box-shadow:0 20px 44px #102a5630}
+    .about-impact .site-kicker,.about-impact h2{color:#fff!important}
+    .about-impact h2{font-size:clamp(1.7rem,3vw,2.4rem)!important;margin:10px 0 24px!important}
+    .about-impact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .about-impact .impact-card{min-height:112px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:18px;background:#ffffff18;border:1px solid #ffffff35;border-radius:17px;color:#fff;text-align:center;backdrop-filter:blur(8px)}
+    .about-impact .impact-card strong{font-size:2rem;color:#fff}
+    .about-impact .impact-card span{font-size:.92rem;color:#e7f5ff}
+    .about-impact .site-footer{margin-top:28px;padding:22px 0 0;border-top:1px solid #ffffff35;color:#e7f5ff}
+    @media(max-width:760px){.about-impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:430px){.about-impact-grid{grid-template-columns:1fr}}
+    @media(max-width:760px){.about-content{width:94%!important;padding:22px!important;margin:20px auto!important}.about-subnav{justify-content:center!important}.about-subnav a{flex:1 1 135px!important}}
+    
+/* PRAGYAN AI BRAND SYSTEM: shared by Startup and Incubator workspaces */
+:root{
+ --brand-purple:#160b3d;--brand-purple-2:#28105c;--brand-orange:#ff4b12;
+ --brand-orange-2:#ff762e;--brand-cream:#fffaf4;--brand-ink:#211747;
+ --brand-muted:#655d78;--brand-line:#eadfd8;--brand-panel:#ffffff;
+}
+html,body,[class*="css"],.stApp{font-family:'DM Sans',sans-serif!important}
+.stApp,[data-testid="stAppViewContainer"],[data-testid="stMain"]{
+ background:var(--brand-cream)!important;color:var(--brand-ink)!important
+}
+[data-testid="stMain"] .block-container{background:transparent!important}
+[data-testid="stMain"] h1,[data-testid="stMain"] h2,[data-testid="stMain"] h3,
+[data-testid="stMain"] h4,[data-testid="stMain"] [data-testid="stMarkdownContainer"] strong{
+ color:var(--brand-purple)!important
+}
+[data-testid="stMain"] p,[data-testid="stMain"] li,[data-testid="stMain"] label,
+[data-testid="stMain"] .stCaption,[data-testid="stMain"] small{
+ color:var(--brand-muted)!important;opacity:1!important
+}
+[data-testid="stMain"] [data-testid="stAlert"],
+[data-testid="stMain"] [data-testid="stNotification"],
+[data-testid="stMain"] [data-testid="stExpander"],
+[data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stMain"] [data-testid="stForm"],
+[data-testid="stMain"] [data-testid="stMetric"]{
+ background:#fff!important;color:var(--brand-ink)!important;
+ border:1px solid var(--brand-line)!important;border-radius:15px!important;
+ box-shadow:0 5px 18px #160b3d0c!important
+}
+[data-testid="stMain"] [data-testid="stAlert"] *,
+[data-testid="stMain"] [data-testid="stNotification"] *{
+ color:var(--brand-ink)!important;opacity:1!important
+}
+[data-testid="stMain"] [data-testid="stMetricLabel"] *,
+[data-testid="stMain"] [data-testid="stMetricValue"] *{opacity:1!important}
+[data-testid="stMain"] [data-testid="stMetricValue"] *{color:var(--brand-purple)!important}
+[data-testid="stMain"] input,[data-testid="stMain"] textarea,
+[data-testid="stMain"] [data-baseweb="select"]>div,
+[data-testid="stMain"] [data-baseweb="input"]>div{
+ background:#fff!important;color:var(--brand-ink)!important;
+ border:1px solid #d8cbdc!important;border-radius:10px!important
+}
+[data-testid="stMain"] input::placeholder,[data-testid="stMain"] textarea::placeholder{
+ color:#81788f!important;opacity:1!important
+}
+[data-testid="stSidebar"]{
+ background:linear-gradient(180deg,#10072e 0%,#1c0d49 65%,#2a1058 100%)!important;
+ border-right:1px solid #3b2866!important
+}
+[data-testid="stSidebar"] *{color:#fff!important;opacity:1!important}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p{color:#f7efff!important}
+[data-testid="stSidebar"] [data-testid="stButton"] button{
+ background:#ffffff0c!important;color:#fff!important;border:1px solid #ffffff35!important;
+ border-radius:11px!important;min-height:43px!important;font-weight:700!important
+}
+[data-testid="stSidebar"] [data-testid="stButton"] button:hover{
+ background:#ffffff20!important;border-color:var(--brand-orange)!important
+}
+[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"]{
+ background:linear-gradient(100deg,var(--brand-orange),#ff762e)!important;
+ color:#fff!important;border-color:#ff9a69!important;box-shadow:0 7px 18px #08021f66!important
+}
+[data-testid="stMain"] .stButton>button,[data-testid="stMain"] .stFormSubmitButton>button{
+ background:linear-gradient(105deg,var(--brand-orange),#ff762e)!important;
+ border:1px solid var(--brand-orange)!important;color:#fff!important;
+ border-radius:10px!important;font-weight:800!important
+}
+[data-testid="stMain"] .stButton>button *,[data-testid="stMain"] .stFormSubmitButton>button *{
+ color:#fff!important;opacity:1!important
+}
+[data-testid="stMain"] .stButton>button:hover,[data-testid="stMain"] .stFormSubmitButton>button:hover{
+ background:var(--brand-purple)!important;border-color:var(--brand-purple)!important
+}
+.hero,[data-testid="stMain"] .hero{
+ background:linear-gradient(112deg,#160b3d 0%,#28105c 68%,#4b1b75 100%)!important;
+ border:1px solid #4c327a!important;box-shadow:0 12px 30px #160b3d20!important
+}
+[data-testid="stMain"] .hero h1,[data-testid="stMain"] .hero h2,
+[data-testid="stMain"] .hero h3,[data-testid="stMain"] .hero p,
+[data-testid="stMain"] .hero .eyebrow{color:#fff!important;opacity:1!important}
+[data-testid="stMain"] .hero strong,.hero strong{color:#ff7a42!important}
+.workspace-page-heading{border-bottom:1px solid var(--brand-line)!important}
+.workspace-page-kicker,.section-kicker{color:#d94a1b!important}
+.status{background:#fff0e8!important;color:#a8330b!important;border:1px solid #ffd0ba!important}
+hr{border-color:var(--brand-line)!important}
+
+</style>
     <div class="site-nav">
       <div class="site-logo"><img src="data:image/png;base64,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" alt="PragyanAI logo"></div>
-      <nav class="site-links" aria-label="Main navigation">
-        <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#programs">PROGRAMS</a>
-        <a href="#funding">FUNDING</a><a href="#portfolio">PORTFOLIO</a>
-        <a href="#partners">PARTNERS</a><a href="#pitch">PITCH TO US</a><a href="?auth=start">LOGIN</a>
+      <nav class="site-links">
+        <a href="#home">HOME</a><a href="#about">ABOUT</a>
+        <a href="#programs">PROGRAMS</a><a href="#funding">FUNDING</a>
+        <a href="#portfolio">PORTFOLIO</a><a href="#partners">PARTNERS</a>
+        <a href="#pitch">PITCH TO US</a><a href="?auth=start" target="_self">LOGIN</a>
       </nav>
     </div>
+    <section id="about" class="about-page">
+      <div class="about-hero">
+        <div class="about-hero-copy">
+          <div class="about-hero-kicker">STARTUPSETU AI · PRAGYAN AI</div>
+          <h1>About Us</h1>
+          <p>Building connections that help startups grow through incubation, mentorship, funding and a stronger innovation ecosystem.</p>
+        </div>
+      </div>
+      <nav class="about-subnav" aria-label="About navigation">
+        <a href="#about-company">Company Profile</a>
+        <a href="#about-vision">Vision &amp; Mission</a>
+        <a href="#about-team">Founding Team</a>
+        <a href="#about-members">Other Team Members</a>
+        <a href="#about-links">Website &amp; Social Media</a>
+        
+      </nav>
+      <section id="about-company" class="about-content">
+        <h2>Company Profile</h2>
+        <h3>About StartupSetu AI</h3>
+        <p>StartupSetu AI is an AI-enabled digital facilitation platform powered by Pragyan AI. It is designed to connect startups with incubators, programs, mentors, investors, funding opportunities and ecosystem support through one connected platform.</p>
+      </section>
+      <section id="about-vision" class="about-content">
+        <h2>Vision &amp; Mission</h2>
+        <h3>Our Vision</h3>
+        <p>To build a connected and accessible startup ecosystem where every promising idea can find the guidance, opportunities and support needed to grow.</p>
+        <h3>Our Mission</h3>
+        <p>To simplify startup discovery and incubation by bringing founders, incubators, mentors, investors and support resources together on one digital platform.</p>
+      </section>
+      <section id="about-team" class="about-content">
+        <h2>Founding Team</h2>
+        <p>The founding team leads the platform's vision, strategy and development. Verified names, roles and biographies can be published here once the organization confirms the details.</p>
+        <div class="about-team-grid">
+          <div class="about-team-card"><strong>Founder</strong><span>Profile details to be added.</span></div>
+          <div class="about-team-card"><strong>Co-Founder</strong><span>Profile details to be added.</span></div>
+          <div class="about-team-card"><strong>Leadership</strong><span>Profile details to be added.</span></div>
+        </div>
+      </section>
+      <section id="about-members" class="about-content">
+        <h2>Other Team Members</h2>
+        <p>Meet the people supporting platform operations, technology, startup engagement and ecosystem partnerships. Team names, designations and profile information can be added here after confirmation.</p>
+        <div class="about-team-grid">
+          <div class="about-team-card"><strong>Technology Team</strong><span>Team profiles to be added.</span></div>
+          <div class="about-team-card"><strong>Startup Support Team</strong><span>Team profiles to be added.</span></div>
+          <div class="about-team-card"><strong>Operations &amp; Partnerships</strong><span>Team profiles to be added.</span></div>
+        </div>
+      </section>
+      <section id="about-links" class="about-content">
+        <h2>Website &amp; Social Media Links</h2>
+        <p>Official website and verified social media links will be displayed here. Add the organization's confirmed URLs before publishing this section.</p>
+      </section>
+      <div class="about-home-wrap"><a class="about-home-button" href="#home">⌂ &nbsp; Back to Home</a></div>
+    </section>
     <div id="home"></div>
     <section class="site-hero"><div class="site-hero-inner">
       <div class="site-kicker">STARTUPSETU AI · PRAGYAN AI</div>
       <h1>Transforming startup ideas into scalable ventures.</h1>
       <p>Connect with the right incubators, discover funding opportunities, meet mentors and build the support network your startup needs, all in one place.</p>
     </div></section>
-    <section class="home-intro"><div class="home-intro-copy">
-      <div class="site-kicker">WELCOME TO STARTUPSETU AI</div>
-      <h2>One platform. Every step of your startup journey.</h2>
-      <p>StartupSetu AI connects founders with incubators, mentors and opportunities. Discover the right support, share your startup journey and track your progress in one place.</p>
-    </div></section>
-    <section id="about" class="site-section"><div class="home-intro-copy">
-      <div class="site-kicker">WHO WE ARE</div><h2>About StartupSetu AI</h2>
-      <p>StartupSetu AI is an AI-enabled digital facilitation platform powered by Pragyan AI. It connects startups with incubators, programmes, mentors, investors and ecosystem opportunities through one connected platform.</p>
-    </div><div class="home-intro">
-      <h3>Our vision</h3><p>To build a connected and accessible startup ecosystem where every promising idea can find the guidance, opportunities and support needed to grow.</p>
-      <h3>Our mission</h3><p>To simplify startup discovery and incubation by bringing founders, incubators, mentors, investors and support resources together on one digital platform.</p>
-    </div></section>
-    <section id="programs" class="site-section"><div class="home-intro-copy">
-      <div class="site-kicker">GROW WITH THE RIGHT SUPPORT</div><h2>Programmes built around founder needs</h2>
-      <p>Discover incubation and acceleration pathways, mentorship, founder development and ecosystem support as these opportunities are published by participating incubators.</p>
-    </div></section>
-    <section id="funding" class="site-section"><div class="home-intro-copy">
-      <div class="site-kicker">FUNDING ACCESS</div><h2>Find relevant funding opportunities</h2>
-      <p>Explore grant listings, funding resources and investor connections. Availability and eligibility depend on each opportunity provider.</p>
-    </div></section>
-    <section id="portfolio" class="site-section"><div class="home-intro-copy">
-      <div class="site-kicker">STARTUP PORTFOLIO</div><h2>Make your startup visible</h2>
-      <p>Create a company profile and pitch so incubators can understand your idea, product, team and progress.</p>
-    </div></section>
-    <section id="partners" class="site-section"><div class="home-intro-copy">
-      <div class="site-kicker">ECOSYSTEM PARTNERS</div><h2>Connect across the innovation ecosystem</h2>
-      <p>StartupSetu AI brings founders and incubators together and supports connections with mentors, investors and ecosystem partners.</p>
-    </div></section>
-    <section id="pitch" class="site-section"><div class="home-intro"><div class="home-intro-copy">
-      <div class="site-kicker">READY TO BUILD?</div><h2>Bring your idea to StartupSetu AI</h2>
-      <p>Create a startup account to build your profile, submit your pitch and explore incubator opportunities.</p>
-      <p><a class="site-cta" href="?auth=start">Get started with StartupSetu AI →</a></p>
-    </div></div></section>
-    """
-    st.markdown(landing_html, unsafe_allow_html=True)
+      <section class="home-intro">
+        <div class="home-intro-copy">
+          <div class="site-kicker">WELCOME TO STARTUPSETU AI</div>
+          <h2>One platform. Every step of your startup journey.</h2>
+          <p>StartupSetu AI connects founders with incubators, mentors and opportunities. Discover the right support, share your startup journey and track your progress in one place.</p>
+        </div>
+      </section>
+    """, unsafe_allow_html=True)
 
+    st.markdown('<div class="site-section"></div>', unsafe_allow_html=True)
 
 def page_header(title, subtitle=""):
     """Consistent page heading used across both workspaces."""
