@@ -2615,8 +2615,36 @@ def startup_profile_page(s, u):
             if founder_index < founder_count - 1:
                 st.divider()
         st.markdown("### Other Team Members")
-        team = st.text_area("Other team members and their roles", existing_team_notes, height=110,
-            placeholder="Add employees, advisors, their roles and key capabilities.")
+        saved_other_team = {}
+        if existing_team_notes:
+            try:
+                parsed_other_team = json.loads(existing_team_notes)
+                if isinstance(parsed_other_team, dict):
+                    saved_other_team = parsed_other_team
+                else:
+                    saved_other_team = {"brief": existing_team_notes}
+            except (TypeError, ValueError):
+                saved_other_team = {"brief": existing_team_notes}
+        team_brief = st.text_area("Brief", saved_other_team.get("brief", ""), height=75,
+            placeholder="Brief introduction of the employee, advisor or team member.")
+        team_experience = st.text_area("Experience", saved_other_team.get("experience", ""), height=75,
+            placeholder="Relevant work experience and achievements.")
+        team_candidate = st.text_input("Candidate", saved_other_team.get("candidate", ""),
+            placeholder="Candidate or team member name.")
+        team_recent_degree = st.text_input("Recent degree", saved_other_team.get("recent_degree", ""),
+            placeholder="Most recent degree, institution and year.")
+        team_internship = st.text_area("Internship", saved_other_team.get("internship", ""), height=75,
+            placeholder="Internship experience, organization and responsibilities.")
+        team_roles = st.text_area("Roles", saved_other_team.get("roles", ""), height=75,
+            placeholder="Roles and responsibilities in the company.")
+        team = json.dumps({
+            "brief": team_brief.strip(),
+            "experience": team_experience.strip(),
+            "candidate": team_candidate.strip(),
+            "recent_degree": team_recent_degree.strip(),
+            "internship": team_internship.strip(),
+            "roles": team_roles.strip(),
+        })
         st.markdown("</div>",unsafe_allow_html=True)
         st.caption("* Required. Do not enter passwords, bank details, or confidential personal information.")
         save = st.button("Save company profile", use_container_width=True, type="primary")
