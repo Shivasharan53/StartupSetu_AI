@@ -2487,7 +2487,7 @@ def startup_profile_page(s, u):
         vision = st.text_area("Vision *", p.vision if p else "", height=90,
             placeholder="What long-term change do you want your company to create?")
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
-        st.markdown("### 3. Founders and team")
+        st.markdown("### 8. Founders and team")
         team = st.text_area("Founders, roles and team capability *", p.founding_team if p else "", height=110,
             placeholder="List founder names, roles, relevant experience, and key team capabilities.")
         st.markdown("</div>",unsafe_allow_html=True)
@@ -2516,7 +2516,7 @@ def startup_profile_page(s, u):
     if save:
         missing = []
         for label, value in [
-            ("Registered company name", registered_company), ("Startup name", startup_name), ("Year of registration", str(year_registered) if year_registered > 0 else ""), ("Brief about company", brief_about), ("Industry / sector", domain if domain != "Select a sector" else ""),
+            ("Registered company name", registered_company), ("Startup name", startup_name), ("Year of registration", str(year_registered) if year_registered > 0 else ""), ("Industry / sector", domain if domain != "Select a sector" else ""),
             ("Business model", model if model != "Select a business model" else ""), ("Website / public profile URL", website),
             ("Contact person name", contact_person_name), ("Company contact email", contact_email), ("Company contact phone number", contact_phone),
             ("Primary problem", primary_problem), ("Secondary problem", secondary_problem), ("Solution", solution), ("TAM", tam), ("SAM", sam), ("SOM", som), ("Target market description", market), ("Brief about startup", brief_about),
