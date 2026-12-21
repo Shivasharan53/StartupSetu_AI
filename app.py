@@ -629,6 +629,9 @@ class StartupProfile(Base):
     website = Column(String(255))
     linkedin_url = Column(String(255))
     social_media_url = Column(String(255))
+    contact_person_name = Column(String(150))
+    contact_email = Column(String(255))
+    contact_phone = Column(String(30))
     founding_team = Column(Text)
     domain = Column(String(100)); business_model = Column(String(50))
     created_at = Column(DateTime, default=datetime.utcnow)
@@ -766,6 +769,9 @@ with engine.begin() as conn:
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS brief_about TEXT"))
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS linkedin_url VARCHAR(255)"))
     conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS social_media_url VARCHAR(255)"))
+    conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS contact_person_name VARCHAR(150)"))
+    conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS contact_email VARCHAR(255)"))
+    conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS contact_phone VARCHAR(30)"))
     conn.execute(text("UPDATE startup_profiles SET startup_name = company_name WHERE startup_name IS NULL"))
 
 def db():
@@ -2432,6 +2438,10 @@ def startup_profile_page(s, u):
         website = st.text_input("Company website / public profile URL *", p.website if p else "", placeholder="https://example.com")
         linkedin_url = st.text_input("LinkedIn URL", (p.linkedin_url or "") if p else "", placeholder="https://www.linkedin.com/company/your-startup")
         social_media_url = st.text_input("Other social media URL", (p.social_media_url or "") if p else "", placeholder="https://instagram.com/your-startup")
+        st.markdown("### Company contact details")
+        contact_person_name = st.text_input("Contact person name *", (p.contact_person_name or "") if p else "", placeholder="Founder or official company contact")
+        contact_email = st.text_input("Company contact email *", (p.contact_email or "") if p else "", placeholder="contact@yourcompany.com")
+        contact_phone = st.text_input("Company contact phone number *", (p.contact_phone or "") if p else "", placeholder="+91 98765 43210", help="Include the country code so people can call from anywhere.")
         st.markdown("</div><div class='profile-section'>",unsafe_allow_html=True)
         st.markdown("### 2. Problem, solution and market")
         about = st.text_area("Company overview and customer problem *", p.about if p else "", height=125,
@@ -2452,16 +2462,23 @@ def startup_profile_page(s, u):
         for label, value in [
             ("Registered company name", registered_company), ("Startup name", startup_name), ("Year of registration", str(year_registered) if year_registered > 0 else ""), ("Brief about company", brief_about), ("Industry / sector", domain if domain != "Select a sector" else ""),
             ("Business model", model if model != "Select a business model" else ""), ("Website / public profile URL", website),
+            ("Contact person name", contact_person_name), ("Company contact email", contact_email), ("Company contact phone number", contact_phone),
             ("Company overview and customer problem", about), ("Vision", vision), ("Mission and solution", mission),
             ("Founders and team", team)
         ]:
             if not value or not value.strip():
                 missing.append(label)
         valid_url = bool(re.match(r"^https?://[^\s.]+(?:\.[^\s.]+)+", website.strip(), re.I)) if website else False
+        valid_email = bool(re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$", contact_email.strip())) if contact_email else False
+        valid_phone = bool(re.match(r"^\+?[0-9][0-9\s().-]{7,19}$", contact_phone.strip())) if contact_phone else False
         if missing:
             st.error("Please complete all required fields: " + ", ".join(missing))
         elif not valid_url:
             st.error("Enter a valid public URL starting with https:// or http://.")
+        elif not valid_email:
+            st.error("Enter a valid company contact email address.")
+        elif not valid_phone:
+            st.error("Enter a valid phone number with country code, for example +91 98765 43210.")
         else:
             optional_urls = {"LinkedIn URL": linkedin_url, "Other social media URL": social_media_url}
             invalid_optional = [label for label, url in optional_urls.items() if url.strip() and not re.match(r"^https?://[^\\s.]+(?:\\.[^\\s.]+)+", url.strip(), re.I)]
@@ -2469,7 +2486,7 @@ def startup_profile_page(s, u):
                 st.error("Enter valid URLs starting with https:// or http:// for: " + ", ".join(invalid_optional))
                 return
             values = dict(company_name=startup_name.strip(), registered_company=registered_company.strip(), startup_name=startup_name.strip(), year_registered=int(year_registered), brief_about=brief_about.strip(), about=about.strip(), vision=vision.strip(),
-                          mission=mission.strip(), website=website.strip(), linkedin_url=linkedin_url.strip(), social_media_url=social_media_url.strip(), founding_team=team.strip(),
+                          mission=mission.strip(), website=website.strip(), linkedin_url=linkedin_url.strip(), social_media_url=social_media_url.strip(), contact_person_name=contact_person_name.strip(), contact_email=contact_email.strip(), contact_phone=contact_phone.strip(), founding_team=team.strip(),
                           domain=domain, business_model=model)
             if p:
                 for key, value in values.items():
