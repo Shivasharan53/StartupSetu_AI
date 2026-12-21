@@ -954,6 +954,83 @@ html,body,[class*="css"],.stApp{font-family:'DM Sans',sans-serif!important}
 .status{background:#fff0e8!important;color:#a8330b!important;border:1px solid #ffd0ba!important}
 hr{border-color:var(--brand-line)!important}
 
+
+/* Button hierarchy: distinct visual treatments by action, with readable labels. */
+[data-testid="stMain"] .stButton>button{
+  background:linear-gradient(135deg,#2463eb,#174b91)!important;
+  background-image:linear-gradient(135deg,#2463eb,#174b91)!important;
+  border:1px solid #1d56c7!important;border-radius:12px!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  min-height:44px!important;padding:10px 17px!important;
+  font-weight:750!important;box-shadow:0 4px 10px #174b911c!important;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease!important
+}
+[data-testid="stMain"] .stButton>button *{
+  background:transparent!important;color:inherit!important;
+  -webkit-text-fill-color:inherit!important;opacity:1!important
+}
+[data-testid="stMain"] .stButton>button:hover{
+  background:linear-gradient(135deg,#174bba,#10386f)!important;
+  border-color:#174bba!important;transform:translateY(-1px)!important;
+  box-shadow:0 7px 15px #174b912b!important
+}
+/* Low-priority utility actions: light surface and blue outline. */
+[data-testid="stMain"] .st-key-startup_login_refresh [data-testid="stButton"]>button,
+[data-testid="stMain"] .st-key-incubator_login_refresh [data-testid="stButton"]>button,
+[data-testid="stMain"] .st-key-startup_register_refresh [data-testid="stButton"]>button,
+[data-testid="stMain"] .st-key-incubator_register_refresh [data-testid="stButton"]>button{
+  background:#fff!important;background-image:none!important;color:#2457a6!important;
+  -webkit-text-fill-color:#2457a6!important;border:1px solid #b8cbea!important;
+  box-shadow:none!important
+}
+[data-testid="stMain"] .st-key-startup_login_refresh [data-testid="stButton"]>button *,
+[data-testid="stMain"] .st-key-incubator_login_refresh [data-testid="stButton"]>button *,
+[data-testid="stMain"] .st-key-startup_register_refresh [data-testid="stButton"]>button *,
+[data-testid="stMain"] .st-key-incubator_register_refresh [data-testid="stButton"]>button *{
+  color:#2457a6!important;-webkit-text-fill-color:#2457a6!important
+}
+/* Dashboard shortcuts use a quieter, card-like button treatment. */
+[data-testid="stMain"] .st-key-dash_profile [data-testid="stButton"]>button,
+[data-testid="stMain"] .st-key-dash_incubators [data-testid="stButton"]>button,
+[data-testid="stMain"] .st-key-dash_docs [data-testid="stButton"]>button,
+[data-testid="stMain"] .st-key-dash_empty_explore [data-testid="stButton"]>button,
+[data-testid="stMain"] .st-key-inc_dash_programs [data-testid="stButton"]>button,
+[data-testid="stMain"] .st-key-inc_dash_mentors [data-testid="stButton"]>button,
+[data-testid="stMain"] .st-key-inc_dash_apps [data-testid="stButton"]>button{
+  background:#fff!important;background-image:none!important;color:#174b91!important;
+  -webkit-text-fill-color:#174b91!important;border:1px solid #c9d8ee!important;
+  border-radius:12px!important;box-shadow:0 3px 10px #17345d0b!important;
+  text-align:left!important
+}
+[data-testid="stMain"] .st-key-dash_profile [data-testid="stButton"]>button *,
+[data-testid="stMain"] .st-key-dash_incubators [data-testid="stButton"]>button *,
+[data-testid="stMain"] .st-key-dash_docs [data-testid="stButton"]>button *,
+[data-testid="stMain"] .st-key-dash_empty_explore [data-testid="stButton"]>button *,
+[data-testid="stMain"] .st-key-inc_dash_programs [data-testid="stButton"]>button *,
+[data-testid="stMain"] .st-key-inc_dash_mentors [data-testid="stButton"]>button *,
+[data-testid="stMain"] .st-key-inc_dash_apps [data-testid="stButton"]>button *{
+  color:#174b91!important;-webkit-text-fill-color:#174b91!important
+}
+[data-testid="stMain"] .st-key-topbar_signout [data-testid="stButton"]>button{
+  background:#fff!important;background-image:none!important;color:#b42318!important;
+  -webkit-text-fill-color:#b42318!important;border:1px solid #f0b8b4!important;
+  box-shadow:none!important
+}
+[data-testid="stMain"] .st-key-topbar_signout [data-testid="stButton"]>button *{
+  color:#b42318!important;-webkit-text-fill-color:#b42318!important
+}
+[data-testid="stMain"] [data-testid="stFormSubmitButton"]>button{
+  background:linear-gradient(135deg,#1768d8,#174b91)!important;
+  background-image:linear-gradient(135deg,#1768d8,#174b91)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border:1px solid #174b91!important;border-radius:12px!important;
+  min-height:46px!important;font-weight:800!important;box-shadow:0 5px 13px #174b9126!important
+}
+[data-testid="stMain"] [data-testid="stFormSubmitButton"]>button *{
+  background:transparent!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important;opacity:1!important
+}
+
 </style>
     """), unsafe_allow_html=True)
 
