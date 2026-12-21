@@ -2596,17 +2596,17 @@ def startup_profile_page(s, u):
         for founder_index in range(founder_count):
             saved_founder = existing_founders[founder_index] if founder_index < len(existing_founders) and isinstance(existing_founders[founder_index], dict) else {}
             st.markdown(f"**Founder {founder_index + 1}**")
-            founder_name = st.text_input("Full Name *", saved_founder.get("name", ""), key=f"founder_name_{founder_index}", placeholder="Full name")
+            founder_name = st.text_input("Name *", saved_founder.get("name", ""), key=f"founder_name_{founder_index}", placeholder="Full name")
             founder_linkedin = st.text_input("LinkedIn URL (optional)", saved_founder.get("linkedin_url", ""), key=f"founder_linkedin_{founder_index}", placeholder="https://www.linkedin.com/in/username")
             founder_website = st.text_input("Website URL (optional)", saved_founder.get("website_url", ""), key=f"founder_website_{founder_index}", placeholder="https://example.com")
             founder_email = st.text_input("Email *", saved_founder.get("email", ""), key=f"founder_email_{founder_index}", placeholder="name@example.com")
             founder_phone = st.text_input("Phone Number *", saved_founder.get("phone", ""), key=f"founder_phone_{founder_index}", placeholder="+91 98765 43210")
-            founder_education = st.text_area("Educational background (optional)", saved_founder.get("education", ""), key=f"founder_education_{founder_index}", height=75, placeholder="Degree, institution and year")
-            founder_certification = st.text_area("Additional certifications or information (optional)", saved_founder.get("certifications", ""), key=f"founder_certification_{founder_index}", height=75, placeholder="Certifications, awards or other relevant information")
+            founder_education = st.text_area("Educational background", saved_founder.get("education", ""), key=f"founder_education_{founder_index}", height=75, placeholder="Degree, institution and year")
+            founder_certification = st.text_area("Additional certifications or information", saved_founder.get("certifications", ""), key=f"founder_certification_{founder_index}", height=75, placeholder="Certifications, awards or other relevant information")
             founder_cert_uploads = st.file_uploader("Upload certificates or supporting documents", type=["pdf", "png", "jpg", "jpeg"], accept_multiple_files=True, key=f"founder_cert_uploads_{founder_index}", help="Upload degree certificates, professional certifications, awards or experience documents.")
-            founder_experience = st.text_area("Experience (optional)", saved_founder.get("experience", ""), key=f"founder_experience_{founder_index}", height=90, placeholder="Relevant work experience, projects and achievements")
-            founder_company_work = st.text_area("Company work and responsibilities (optional)", saved_founder.get("company_work", ""), key=f"founder_company_work_{founder_index}", height=90, placeholder="What this founder works on in the company")
-            founder_roles = st.text_area("Key roles (optional)", saved_founder.get("key_roles", ""), key=f"founder_roles_{founder_index}", height=75, placeholder="For example: CEO, Product, Technology, Finance or Marketing")
+            founder_experience = st.text_area("Experience", saved_founder.get("experience", ""), key=f"founder_experience_{founder_index}", height=90, placeholder="Relevant work experience, projects and achievements")
+            founder_company_work = st.text_area("Company work and responsibilities", saved_founder.get("company_work", ""), key=f"founder_company_work_{founder_index}", height=90, placeholder="What this founder works on in the company")
+            founder_roles = st.text_area("Key roles", saved_founder.get("key_roles", ""), key=f"founder_roles_{founder_index}", height=75, placeholder="For example: CEO, Product, Technology, Finance or Marketing")
             founder_profiles.append({"name": founder_name.strip(), "linkedin_url": founder_linkedin.strip(), "website_url": founder_website.strip(), "email": founder_email.strip(), "phone": founder_phone.strip(), "education": founder_education.strip(), "certifications": founder_certification.strip(), "certification_files": saved_founder.get("certification_files", []), "experience": founder_experience.strip(), "company_work": founder_company_work.strip(), "key_roles": founder_roles.strip()})
             founder_profiles[-1]["new_certification_uploads"] = founder_cert_uploads
             if founder_index < founder_count - 1:
