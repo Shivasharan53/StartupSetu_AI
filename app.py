@@ -23,7 +23,7 @@ from sqlalchemy.orm import declarative_base, relationship, sessionmaker
 
 load_dotenv(override=True)
 st.set_page_config(page_title="StartupSetu AI", page_icon="🚀", layout="wide",
-                   initial_sidebar_state="expanded")
+                   initial_sidebar_state="collapsed")
 
 # Visual identity: inspired by polished public innovation portals, not a copy.
 st.markdown("""
@@ -504,6 +504,44 @@ hr{border-color:var(--brand-line)!important}
  color:#52647d!important;-webkit-text-fill-color:#52647d!important;font-style:normal!important
 }
 
+
+
+/* Role-based top navigation. The old sidebar is no longer used. */
+section[data-testid="stSidebar"], [data-testid="collapsedControl"]{display:none!important}
+[data-testid="stAppViewContainer"] [data-testid="stMain"]{margin-left:0!important}
+.workspace-topbar{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:14px 18px;margin:0 0 12px;border:1px solid #dbe6f3;border-radius:15px;
+ background:linear-gradient(110deg,#102a56 0%,#174b91 65%,#087eae 100%);
+ box-shadow:0 8px 22px #102a5618;color:#fff
+}
+.workspace-topbar-brand{display:flex;align-items:center;gap:12px}
+.workspace-topbar-logo{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#168bff,#55d4f2);font-size:23px}
+.workspace-topbar-name{font-size:1.05rem;font-weight:850;color:#fff;line-height:1.2}
+.workspace-topbar-sub{font-size:.65rem;letter-spacing:.16em;color:#bcecff;font-weight:800;margin-top:3px}
+.workspace-topbar-account{text-align:right;color:#fff;font-size:.86rem}
+.workspace-topbar-account strong{color:#fff}
+[data-testid="stMain"] [data-testid="stRadio"] [role="radiogroup"]{
+ display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;margin:0 0 20px;
+ border:1px solid #dce6f2;border-radius:13px;background:#fff;
+ box-shadow:0 4px 14px #17365d0a
+}
+[data-testid="stMain"] [data-testid="stRadio"] [role="radiogroup"] label{
+ display:flex;align-items:center;min-height:38px;padding:7px 12px!important;
+ border:1px solid #dce6f2;border-radius:9px!important;background:#f7faff;
+ color:#29476e!important;font-weight:700!important
+}
+[data-testid="stMain"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked){
+ background:linear-gradient(100deg,#1768dc,#2589ed)!important;
+ border-color:#70b6ff!important;color:#fff!important;box-shadow:0 4px 10px #1768dc24
+}
+[data-testid="stMain"] [data-testid="stRadio"] [role="radiogroup"] label p{color:inherit!important}
+@media(max-width:700px){
+ .workspace-topbar{align-items:flex-start;padding:12px;gap:8px}
+ .workspace-topbar-account{font-size:.76rem}
+ [data-testid="stMain"] [data-testid="stRadio"] [role="radiogroup"]{gap:5px;padding:8px}
+ [data-testid="stMain"] [data-testid="stRadio"] [role="radiogroup"] label{padding:6px 9px!important}
+}
 
 </style>
 """, unsafe_allow_html=True)
@@ -2665,37 +2703,55 @@ def main():
     u=current_user()
     if not u:
         login_page(); return
+
     role=u["role"].lower()
-    with st.sidebar:
-        if role=="startup":
-            nav_key="startup_nav"
-            pages=[("▦","Dashboard"),("🏢","Company Profile"),("▤","Startup Pitch"),("⌕","Incubator Discovery"),("▣","My Applications"),("▤","Documents"),("♧","Government Grants"),("◇","Investors"),("▣","Job Openings")]
-            role_icon="🚀"; role_title="Startup Workspace"; role_sub="FOUNDER ACCOUNT"
-            rename={"Company Profile":"Company Details","Incubator Discovery":"Incubator Directory","Documents":"Onboarding Documents"}
-        elif role=="incubator":
-            nav_key="incubator_nav"
-            pages=[("▦","Dashboard"),("🏢","Incubator Profile"),("▤","Programs & Cohorts"),("▣","Startup Applications"),("♧","Mentor Connect"),("◇","Investor Connect"),("▤","Partners & Documents"),("▥","Funding & Traction")]
-            role_icon="🏛️"; role_title="Incubator Workspace"; role_sub="INCUBATOR ADMIN"
-            rename={"Incubator Profile":"Incubator Information"}
-        else:
-            st.error("Unknown account role. Contact the system administrator."); return
-        st.markdown(f"<div class='sidebar-brand'><div class='sidebar-logo'>{role_icon}</div><div><div class='sidebar-brand-name'>StartupSetu AI</div><div class='sidebar-brand-sub'>PRAGYAN AI</div></div></div>",unsafe_allow_html=True)
-        st.markdown(f"<div class='sidebar-role'>{role_icon} &nbsp; {role_title}</div>",unsafe_allow_html=True)
-        st.markdown(f"**{u['name']}**")
-        st.caption(role_sub)
-        if nav_key not in st.session_state: st.session_state[nav_key]="Dashboard"
-        if st.session_state[nav_key] not in [label for _,label in pages]: st.session_state[nav_key]="Dashboard"
-        st.markdown("<div class='sidebar-section'>YOUR WORKSPACE</div>",unsafe_allow_html=True)
-        for icon,label in pages:
-            active=st.session_state[nav_key]==label
-            if st.button(f"{'●' if active else icon}   {label}",key=f"{nav_key}_{label}",use_container_width=True,type="primary" if active else "secondary"):
-                st.session_state[nav_key]=label
-                st.rerun()
-        choice=st.session_state[nav_key]
-        choice=rename.get(choice,choice)
-        st.markdown("---")
-        if st.button("↩  Sign out",use_container_width=True,key="sidebar_signout"):
-            st.session_state.clear(); st.rerun()
+    if role=="startup":
+        nav_key="startup_nav"
+        pages=[("▦","Dashboard"),("🏢","Company Profile"),("▤","Startup Pitch"),("⌕","Incubator Discovery"),("▣","My Applications"),("▤","Documents"),("♧","Government Grants"),("◇","Investors"),("▣","Job Openings")]
+        role_icon="🚀"; role_title="Startup Workspace"; role_sub="FOUNDER ACCOUNT"
+        rename={"Company Profile":"Company Details","Incubator Discovery":"Incubator Directory","Documents":"Onboarding Documents"}
+    elif role=="incubator":
+        nav_key="incubator_nav"
+        pages=[("▦","Dashboard"),("🏢","Incubator Profile"),("▤","Programs & Cohorts"),("▣","Startup Applications"),("♧","Mentor Connect"),("◇","Investor Connect"),("▤","Partners & Documents"),("▥","Funding & Traction")]
+        role_icon="🏛️"; role_title="Incubator Workspace"; role_sub="INCUBATOR ADMIN"
+        rename={"Incubator Profile":"Incubator Information"}
+    else:
+        st.error("Unknown account role. Contact the system administrator."); return
+
+    page_labels=[label for _,label in pages]
+    icon_map={label:icon for icon,label in pages}
+    if nav_key not in st.session_state or st.session_state[nav_key] not in page_labels:
+        st.session_state[nav_key]="Dashboard"
+
+    brand_col, account_col = st.columns([5, 2], vertical_alignment="center")
+    with brand_col:
+        st.markdown(
+            f"<div class='workspace-topbar'><div class='workspace-topbar-brand'>"
+            f"<div class='workspace-topbar-logo'>{role_icon}</div><div>"
+            f"<div class='workspace-topbar-name'>StartupSetu AI</div>"
+            f"<div class='workspace-topbar-sub'>PRAGYAN AI · {role_title.upper()}</div>"
+            f"</div></div></div>",
+            unsafe_allow_html=True
+        )
+    with account_col:
+        st.markdown(
+            f"<div class='workspace-topbar-account'><strong>{u['name']}</strong><br>{role_sub}</div>",
+            unsafe_allow_html=True
+        )
+        if st.button("↩ Sign out",key="topbar_signout",use_container_width=True):
+            st.session_state.clear()
+            st.rerun()
+
+    st.radio(
+        "Workspace",
+        options=page_labels,
+        format_func=lambda label:f"{icon_map[label]}  {label}",
+        key=nav_key,
+        horizontal=True,
+        label_visibility="collapsed"
+    )
+    choice=rename.get(st.session_state[nav_key],st.session_state[nav_key])
+
     try:
         with db() as s:
             if role=="startup":
