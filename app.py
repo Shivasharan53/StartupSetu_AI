@@ -598,7 +598,7 @@ def get_incubator(s, uid):
     return s.query(Incubator).filter_by(user_id=uid).first()
 
 def role_selection_page():
-    st.html("""
+    st.markdown(dedent("""
     <style>
     .block-container{max-width:100%!important;padding:1.6rem 3vw 3rem!important}
     .workspace-shell{width:100%;max-width:1380px;margin:0 auto;perspective:1500px}
@@ -748,7 +748,7 @@ hr{border-color:var(--brand-line)!important}
         <p>One platform. Two workspaces. Choose where you want to get started.</p>
       </section>
     </main>
-    """)
+    """), unsafe_allow_html=True)
 
     startup_col, incubator_col = st.columns(2, gap="large")
     with startup_col:
@@ -851,7 +851,7 @@ def issue_otp(destination, channel, state_key):
 
 def account_access_page(account_role):
     role_title = account_role.title()
-    st.html("""
+    st.markdown(dedent("""
     <style>
     [data-testid="stMain"] .block-container{max-width:1440px!important;padding:1.5rem clamp(1rem,3vw,3rem) 3rem!important}
     .auth-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 22px;max-width:1380px}
@@ -1075,7 +1075,7 @@ hr{border-color:var(--brand-line)!important}
       <a href="?auth=start" target="_self">← Back to Workspace</a>
       <a href="/" target="_self">⌂ Back to Home</a>
     </nav>
-    """)
+    """), unsafe_allow_html=True)
 
     left_auth, right_auth = st.columns([0.92, 1.08], gap="large")
     with left_auth:
@@ -1242,7 +1242,7 @@ def login_page():
         account_access_page(auth_page)
         return
     # Public landing page inspired by DERBI Foundation's section flow, with original StartupSetu AI content.
-    st.html(dedent("""
+    st.markdown(dedent("""
     <style>
     .site-nav{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:10px 20px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border:1px solid #ffffff;border-radius:18px;box-shadow:0 12px 30px #091c3d18,0 3px 7px #091c3d0b;margin-bottom:22px}
     .site-logo{display:flex;align-items:center;min-width:0;flex:0 0 200px}
@@ -1952,7 +1952,7 @@ hr{border-color:var(--brand-line)!important}
           <p>StartupSetu AI connects founders with incubators, mentors and opportunities. Discover the right support, share your startup journey and track your progress in one place.</p>
         </div>
       </section>
-    """))
+    """), unsafe_allow_html=True)
 
     st.markdown('<div class="site-section"></div>', unsafe_allow_html=True)
 
