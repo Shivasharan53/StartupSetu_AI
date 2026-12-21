@@ -2492,6 +2492,26 @@ def startup_profile_page(s, u):
         st.markdown("</div>",unsafe_allow_html=True)
         st.caption("* Required. Do not enter passwords, bank details, or confidential personal information.")
         save = st.form_submit_button("Save company profile", use_container_width=True)
+        # Keep both profile form actions visually consistent: one solid blue, no orange frame or gradient.
+        st.markdown("""<style>
+        [data-testid="stMain"] .st-key-profile [data-testid="stFormSubmitButton"] button,
+        [data-testid="stMain"] .st-key-profile [data-testid="stFormSubmitButton"] button:hover,
+        [data-testid="stMain"] .st-key-profile [data-testid="stFormSubmitButton"] button:focus,
+        [data-testid="stMain"] .st-key-profile [data-testid="stFormSubmitButton"] button:active {
+            background: #174f9b !important;
+            background-image: none !important;
+            border: 1px solid #174f9b !important;
+            color: #ffffff !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+        [data-testid="stMain"] .st-key-profile [data-testid="stFormSubmitButton"] button * {
+            background: transparent !important;
+            background-image: none !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+        }
+        </style>""", unsafe_allow_html=True)
     if add_problem:
         st.session_state["profile_problem_count"] += 1
         st.rerun()
