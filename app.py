@@ -2528,22 +2528,7 @@ def startup_profile_page(s, u):
         saved_problems = [item for item in [p.primary_problem or p.about, p.secondary_problem] if item]
     st.session_state.setdefault("profile_problem_count", max(2, len(saved_problems)))
     problem_entries = []
-    initial_cofounder_count = 0
-    if p and p.founding_team:
-        try:
-            initial_team_data = json.loads(p.founding_team)
-            if isinstance(initial_team_data, dict):
-                initial_cofounder_count = min(len(initial_team_data.get("co_founders", [])), 5)
-        except (TypeError, ValueError):
-            initial_cofounder_count = 0
-    cofounder_count = st.selectbox(
-        "Number of co-founders",
-        [0, 1, 2, 3, 4, 5],
-        index=initial_cofounder_count,
-        key="cofounder_count",
-        help="Select the number of co-founders to display their individual profile fields.",
-    )
-    with st.form("profile", clear_on_submit=False):
+    if True:
         st.markdown('<div class="profile-section">',unsafe_allow_html=True)
         st.markdown("### 1. Company contact details")
         contact_person_name = st.text_input("Contact person name *", (p.contact_person_name or "") if p else "", placeholder="Founder or official company contact")
@@ -2629,6 +2614,13 @@ def startup_profile_page(s, u):
             founder_profiles[-1]["new_certification_uploads"] = founder_cert_uploads
             if founder_index < founder_count - 1:
                 st.divider()
+        cofounder_count = st.selectbox(
+            "Number of co-founders",
+            [0, 1, 2, 3, 4, 5],
+            index=min(len(existing_cofounders), 5),
+            key="cofounder_count",
+            help="Select the number of co-founders to display their individual profile fields.",
+        )
         st.markdown("### Co-founder Details")
         cofounder_profiles = []
         for cofounder_index in range(cofounder_count):
@@ -2655,10 +2647,10 @@ def startup_profile_page(s, u):
             placeholder="Add employees, advisors, their roles and key capabilities.")
         st.markdown("</div>",unsafe_allow_html=True)
         st.caption("* Required. Do not enter passwords, bank details, or confidential personal information.")
-        save = st.form_submit_button("Save company profile", use_container_width=True)
+        save = st.button("Save company profile", use_container_width=True, type="primary")
         # Keep both profile form actions visually consistent: one solid blue, no orange frame or gradient.
         st.markdown("""<style>
-        [data-testid="stMain"] .st-key-profile [data-testid="stFormSubmitButton"] button,
+        [data-testid="stMain"] .st-key-profile [data-testid="stButton"] button,
         [data-testid="stMain"] .st-key-profile [data-testid="stFormSubmitButton"] button:hover,
         [data-testid="stMain"] .st-key-profile [data-testid="stFormSubmitButton"] button:focus,
         [data-testid="stMain"] .st-key-profile [data-testid="stFormSubmitButton"] button:active {
