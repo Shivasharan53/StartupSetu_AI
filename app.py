@@ -620,7 +620,9 @@ class StartupProfile(Base):
     __tablename__ = "startup_profiles"
     startup_id = Column(Integer, primary_key=True)
     user_id = Column(Integer, ForeignKey("users.user_id"), unique=True)
-    company_name = Column(String(200), nullable=False)
+    company_name = Column(String(200), nullable=False)  # Backward-compatible display name (startup name)
+    registered_company = Column(String(200))
+    startup_name = Column(String(200))
     about = Column(Text); vision = Column(Text); mission = Column(Text)
     website = Column(String(255)); founding_team = Column(Text)
     domain = Column(String(100)); business_model = Column(String(50))
@@ -753,6 +755,9 @@ with engine.begin() as conn:
     ))
     conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS phone VARCHAR(20)"))
     conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS ix_users_phone_unique ON users(phone) WHERE phone IS NOT NULL"))
+    conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS registered_company VARCHAR(200)"))
+    conn.execute(text("ALTER TABLE startup_profiles ADD COLUMN IF NOT EXISTS startup_name VARCHAR(200)"))
+    conn.execute(text("UPDATE startup_profiles SET startup_name = company_name WHERE startup_name IS NULL"))
 
 def db():
     return SessionLocal()
@@ -2406,7 +2411,8 @@ def startup_profile_page(s, u):
     with st.form("profile", clear_on_submit=False):
         st.markdown('<div class="profile-section">',unsafe_allow_html=True)
         st.markdown("### 1. Company identity")
-        company = st.text_input("Registered company / startup name *", p.company_name if p else "", placeholder="e.g. Pragyan AI Technologies Private Limited")
+        registered_company = st.text_input("Registered company name *", (p.registered_company or "") if p else "", placeholder="e.g. Pragyan AI Technologies Private Limited")
+        startup_name = st.text_input("Startup name *", (p.startup_name or p.company_name or "") if p else "", placeholder="e.g. PragyanAI")
         domain = st.selectbox("Industry / sector *",
             ["Select a sector","Agriculture & Food","AI, Data & Software","CleanTech & Sustainability","Education","FinTech","Healthcare","Manufacturing","Mobility & Logistics","Retail & Commerce","Social Impact","Other"],
             index=(["Select a sector","Agriculture & Food","AI, Data & Software","CleanTech & Sustainability","Education","FinTech","Healthcare","Manufacturing","Mobility & Logistics","Retail & Commerce","Social Impact","Other"].index(p.domain) if p and p.domain in ["Select a sector","Agriculture & Food","AI, Data & Software","CleanTech & Sustainability","Education","FinTech","Healthcare","Manufacturing","Mobility & Logistics","Retail & Commerce","Social Impact","Other"] else 0))
@@ -2431,7 +2437,7 @@ def startup_profile_page(s, u):
     if save:
         missing = []
         for label, value in [
-            ("Registered company name", company), ("Industry / sector", domain if domain != "Select a sector" else ""),
+            ("Registered company name", registered_company), ("Startup name", startup_name), ("Industry / sector", domain if domain != "Select a sector" else ""),
             ("Business model", model if model != "Select a business model" else ""), ("Website / public profile URL", website),
             ("Company overview and customer problem", about), ("Vision", vision), ("Mission and solution", mission),
             ("Founders and team", team)
@@ -2444,7 +2450,7 @@ def startup_profile_page(s, u):
         elif not valid_url:
             st.error("Enter a valid public URL starting with https:// or http://.")
         else:
-            values = dict(company_name=company.strip(), about=about.strip(), vision=vision.strip(),
+            values = dict(company_name=startup_name.strip(), registered_company=registered_company.strip(), startup_name=startup_name.strip(), about=about.strip(), vision=vision.strip(),
                           mission=mission.strip(), website=website.strip(), founding_team=team.strip(),
                           domain=domain, business_model=model)
             if p:
