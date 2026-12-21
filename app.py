@@ -598,7 +598,7 @@ def get_incubator(s, uid):
     return s.query(Incubator).filter_by(user_id=uid).first()
 
 def role_selection_page():
-    st.markdown("""
+    st.html("""
     <style>
     .block-container{max-width:100%!important;padding:1.6rem 3vw 3rem!important}
     .workspace-shell{width:100%;max-width:1380px;margin:0 auto;perspective:1500px}
@@ -634,8 +634,8 @@ def role_selection_page():
     .workspace-card .step{font-size:.72rem;letter-spacing:.16em;font-weight:900;color:#c6f7f5;position:relative}
     .workspace-card .workspace-icon{font-size:4rem;display:block;margin:22px 0 12px;position:relative;
       filter:drop-shadow(0 12px 10px #001b3c88);animation:iconFloat 3.2s ease-in-out infinite}
-    .workspace-card h2{font-size:1.85rem!important;margin:5px 0 14px!important;color:#fff!important;position:relative}
-    .workspace-card p{font-size:1rem;line-height:1.7;color:#edf7ff!important;margin:0 auto;max-width:450px;position:relative}
+    .workspace-card h2,.workspace-card h2 *{font-size:1.85rem!important;margin:5px 0 14px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;position:relative}
+    .workspace-card p,.workspace-card p *{font-size:1rem;line-height:1.7;color:#edf7ff!important;-webkit-text-fill-color:#edf7ff!important;margin:0 auto;max-width:450px;position:relative}
     .workspace-login{display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,390px);
       min-height:58px;margin:auto auto 0;padding:12px 20px;border-radius:999px;color:#fff!important;
       text-decoration:none!important;font-size:1.04rem;font-weight:900;position:relative;
@@ -748,7 +748,7 @@ hr{border-color:var(--brand-line)!important}
         <p>One platform. Two workspaces. Choose where you want to get started.</p>
       </section>
     </main>
-    """, unsafe_allow_html=True)
+    """)
 
     startup_col, incubator_col = st.columns(2, gap="large")
     with startup_col:
